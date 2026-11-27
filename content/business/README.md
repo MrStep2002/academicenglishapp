@@ -18,7 +18,7 @@ The 122 topic entries in the planning inventory become 121 word entries here: sh
 Definitions, examples and Chinese translations are original teaching content checked against the scope of Section 1 on pages 11–12 of the official syllabus:
 https://www.cambridgeinternational.org/Images/718123-2027-2029-syllabus.pdf
 
-The `similar` column keeps related or potentially overlapping terms out of each other's generated distractors. The `accept` column allows exact equivalent terms, including internal growth / organic growth and business growth / growth / expansion. The other CSVs currently contain headings only, so the app offers vocabulary activities without unfinished question rows.
+The `similar` column keeps related or potentially overlapping terms out of each other's generated distractors. The `accept` column allows exact equivalent terms, including internal growth / organic growth and business growth / growth / expansion. Section 1 now also has 363 Fill the Gap questions in `gaps.csv`: one definition, one essay-style sentence and one business-context sentence for each of the 121 keywords. Every question has four options and a stable link to its vocabulary entry. Distractors vary between the three contexts; 18 questions include a deliberate word-form contrast. Some source sentences have been adapted to avoid multiple defensible answers. The review copy is `assets/Section-1-Fill-the-Gap-review.csv`, which flags those adaptations and grammar contrasts. The complete source sentence bank remains in `assets/Business-0264-sentence-bank.csv` and `.xlsx`. Other Section 1 game CSVs still contain headings only.
 
 Validate from the repository root:
 
