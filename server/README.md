@@ -152,6 +152,8 @@ sudo bash /opt/aea/server/update.sh
 
 ## Data and backups
 
+- A teacher's Staff Room subject choices are saved on their own teacher row in the same database.
+  The server adds the nullable column automatically on startup. Existing teachers see all subjects until they choose their own.
 - Database: `/var/lib/aea/aea.db`. A copy is made every day in `/var/lib/aea/backups/` (the last 14 are kept).
 - Stored per student: the fun name, the class, a password hash, and the progress the games save. No real names, no emails.
 - Logins last 180 days on a device for students, 30 days for teachers.

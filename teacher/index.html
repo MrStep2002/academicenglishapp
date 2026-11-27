@@ -113,6 +113,21 @@
   .share-line label { font-weight: 700; }
   .share-line input[type=text] { width: 13em; padding: 6px 10px; }
   .share-line .who { display: inline-flex; align-items: center; gap: 6px; }
+  html.aea-staffed.aea-crumbed .aea-crumbs-slot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
+  #staff-subjects-button { background: var(--sh-card); color: var(--sh-ink); border: 1px solid var(--sh-line); min-height: 36px; padding: 0 12px; font-family: var(--sh-body); }
+  #staff-subjects-button:hover { background: var(--sh-soft); }
+  #staff-subjects-button[hidden], #staff-subjects [hidden] { display: none; }
+  #staff-subjects { width: min(390px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 0; overflow: auto;
+    margin: auto; color: var(--sh-ink); background: var(--sh-card); border: 1px solid var(--sh-line); border-radius: 14px;
+    box-shadow: 0 18px 48px var(--sh-shadow); font: 400 16px/1.4 var(--sh-body); }
+  #staff-subjects::backdrop { background: rgba(15, 20, 42, .48); }
+  #staff-subjects .aea-pick-head { padding-top: 20px; }
+  #staff-subjects fieldset { border: 0; margin: 0; padding: 4px 14px 10px; min-width: 0; }
+  #staff-subjects ul { list-style: none; padding: 4px 0 0; margin: 0; border-top: 1px solid var(--sh-line2); }
+  #staff-subjects .aea-pick-foot { gap: 8px; }
+  #staff-subjects [role=status]:not(:empty) { margin: 0 20px 10px; }
+  .staff-saved-topics { flex-basis: 100%; }
+  .mt-bar .field[hidden] { display: none; }
 </style>
 </head>
 <body class="aea-staff">
@@ -121,18 +136,33 @@
      view: four lists (Classes, Starters, Handouts, Board Games), and Reports and Suggestions for the admin only. -->
 <main class="home">
   <span id="me" class="note" data-staff-top></span>
+  <button type="button" id="staff-subjects-button" class="btn small alt" aria-haspopup="dialog" aria-controls="staff-subjects" hidden>Subjects I teach</button>
   <header class="intro">
     <h1 id="title">Staff Room</h1>
   </header>
   <div id="view" aria-live="polite"><p class="note">Loading…</p></div>
   <noscript><p>Please turn on JavaScript.</p></noscript>
 </main>
+<dialog id="staff-subjects" aria-labelledby="staff-subjects-title" aria-describedby="staff-subjects-desc">
+  <form>
+    <div class="aea-pick-head"><h2 id="staff-subjects-title">Subjects I teach</h2></div>
+    <p class="aea-pick-lead" id="staff-subjects-desc">Choose the subjects to show when you set up Staff Room games.</p>
+    <fieldset aria-label="Subjects">
+      <div class="aea-pick-row"><input type="checkbox" id="staff-subjects-all"><label for="staff-subjects-all"><span class="nm">All subjects</span></label></div>
+      <ul></ul>
+    </fieldset>
+    <p class="note" role="status" aria-live="polite"></p>
+    <div class="aea-pick-foot"><button type="button" data-retry class="btn small alt" hidden>Try again</button>
+      <button type="button" data-cancel class="btn small alt">Cancel</button><button type="submit" class="aea-pick-done">Save subjects</button></div>
+  </form>
+</dialog>
 <script src="../en/engine/crossword.js?v=2026-11-09a"></script>
-<script src="board.js?v=2026-11-11a"></script>
-<script src="starters.js?v=2026-11-11a"></script>
+<script src="../en/engine/subjects.js?v=2026-11-25f"></script>
+<script src="subjects.js?v=2026-11-27d"></script>
+<script src="board.js?v=2026-11-27d"></script>
+<script src="starters.js?v=2026-11-27d"></script>
 <script src="handouts.js?v=2026-11-11a"></script>
 <script src="homework.js?v=2026-11-11a"></script>
-<script src="../en/engine/subjects.js?v=2026-11-11d"></script>
 <script src="../en/engine/shell.js?v=2026-11-11b" data-staff></script>
 <script>
 /* The Staff Room (the teacher page; named 9 Nov 2026): make classes and student logins, print login cards, see each student's
@@ -161,6 +191,7 @@ var IDLE = 2 * 3600e3, KEEP = 30 * 864e5;   // logged out after 2 hours without 
 var view = document.getElementById('view'), title = document.getElementById('title'), me = document.getElementById('me');
 // #me (the teacher's name, Change password and Log out) goes in the top bar: shell.js data-staff moves it there
 var isAdmin = false;   // from the server (login and the classes list): Reports and Suggestions
+var subjectPicker = window.AEA_STAFF_SUBJECTS, subjectToken = null, loadingSubjects = false;
 var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
 var setAuth = function(a){ try { if (a) localStorage.setItem(TKEY, JSON.stringify(a)); else localStorage.removeItem(TKEY); } catch (e) {} };
 var auth = function(){
@@ -174,13 +205,17 @@ var auth = function(){
 var stillHere = function(){ var a = auth(); if (a && !a.keep) { a.until = Date.now() + IDLE; setAuth(a); } };
 var lastCards = null;   // passwords just made: only kept on this page until it is left
 
-function call(path, body){
+function call(path, body, signal){
   var a = auth(), headers = {'Content-Type': 'application/json'};
   if (a && a.token) headers.Authorization = 'Bearer ' + a.token;
-  return fetch(API + path, {method: body ? 'POST' : 'GET', headers: headers, body: body ? JSON.stringify(body) : undefined})
+  return fetch(API + path, {method: body ? 'POST' : 'GET', headers: headers, body: body ? JSON.stringify(body) : undefined, signal: signal})
     .catch(function(){ throw new Error("Can't reach the server. Check your internet connection and try again."); })
     .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(out){
-      if (r.status === 401 && path !== '/api/teacher/login') { setAuth(null); route(); throw new Error('Please log in again.'); }
+      if (r.status === 401 && path !== '/api/teacher/login') {
+        var current = auth();
+        if (a && (!current || current.token === a.token)) { setAuth(null); route(); }
+        throw new Error('Please log in again.');
+      }
       if (!r.ok) throw new Error(out.error || ('Server error ' + r.status));
       stillHere();
       return out; }); });
@@ -188,7 +223,28 @@ function call(path, body){
 var fail = function(id){ return function(x){ var e = document.getElementById(id || 'err'); if (e) { e.textContent = x.message; e.hidden = false; } var b = view.querySelector('button[disabled]'); if (b) b.disabled = false; }; };
 // The heading, the tab's name and the path in the top bar (Staff Room / this page): the path is the way back
 var setTitle = function(t){ title.textContent = t; document.title = (t === 'Staff Room' ? '' : t + ' · ') + 'Staff Room · Academic English App';
-  if (window.AEA_SHELL && AEA_SHELL.crumbs) AEA_SHELL.crumbs(t === 'Staff Room' ? [{label: 'Staff Room'}] : [{label: 'Staff Room', href: '#/'}, {label: t}]); };
+  if (window.AEA_SHELL && AEA_SHELL.crumbs) AEA_SHELL.crumbs(t === 'Staff Room' ? [{label: 'Staff Room'}] : [{label: 'Staff Room', href: '#/'}, {label: t}]);
+  subjectPicker.placeButton(); };
+
+// Only a server-confirmed copy is kept with this login, so a temporary outage can use this teacher's last choices.
+function rememberSubjects(token, groups){
+  var a = auth();
+  if (!a || a.token !== token) return;
+  if (JSON.stringify(a.subjectGroups) !== JSON.stringify(groups)) { a.subjectGroups = groups; setAuth(a); }
+  subjectPicker.setGroups(groups);
+}
+async function readSubjects(token){
+  if (auth()?.token !== token) throw new Error('Please log in again.');
+  var profile = await call('/api/me', null, AbortSignal.timeout?.(8000));
+  if (!Object.hasOwn(profile, 'subjectGroups')) throw new Error('The login server needs the Staff Room update before it can save your subjects.');
+  return profile.subjectGroups;
+}
+subjectPicker.init({auth: auth, read: readSubjects, remember: rememberSubjects, expired: route,
+  save: async function(token, groups){
+    if (auth()?.token !== token) throw new Error('Please log in again.');
+    var result = await call('/api/teacher/preferences', {subjectGroups: groups}, AbortSignal.timeout?.(10000));
+    return result.subjectGroups;
+  }});
 
 // "today 14:05", "yesterday", "3 days ago"
 function when(t){
@@ -218,7 +274,15 @@ function showLogin(msg){
     e.preventDefault(); this.querySelector('button').disabled = true; document.getElementById('err').hidden = true;
     var keep = document.getElementById('keep').checked;
     call('/api/teacher/login', {username: document.getElementById('u').value, password: document.getElementById('p').value})
-      .then(function(r){ isAdmin = !!r.admin; setAuth({token: r.token, name: r.name, keep: keep, until: Date.now() + (keep ? KEEP : IDLE)}); route(); }).catch(fail());
+      .then(function(r){
+        isAdmin = !!r.admin;
+        var a = {token: r.token, name: r.name, keep: keep, until: Date.now() + (keep ? KEEP : IDLE)};
+        if (Object.hasOwn(r, 'subjectGroups')) {
+          a.subjectGroups = r.subjectGroups; subjectToken = a.token; loadingSubjects = false;
+          subjectPicker.setGroups(r.subjectGroups); subjectPicker.signedIn(true);
+        }
+        setAuth(a); route();
+      }).catch(fail());
   };
 }
 // The teacher's name in the phone menu (shell.js draws it from the login kept here): redrawn when it changes
@@ -560,17 +624,27 @@ function showGames(id){
       '<div class="spread" style="margin-bottom:14px"><a class="backlink" href="#/">← Staff Room</a></div>' + classTabs(id, 'games') +
       '<form class="card" id="f" style="margin-bottom:18px"><h2>New class game</h2>' +
       '<div class="grid2">' +
-        '<div class="field"><label for="g-sub">Subject</label><select id="g-sub">' + r.subjects.map(function(s){ return '<option value="' + esc(s.key) + '">' + esc(s.name) + '</option>'; }).join('') + '</select></div>' +
+        '<div class="field"><label for="g-sub">Subject</label><select id="g-sub"></select></div>' +
         '<div class="field"><label for="g-min">Minutes</label><input type="number" id="g-min" min="1" max="60" value="10"></div>' +
         '<div class="field"><label for="g-score">Score needed to pass</label><input type="number" id="g-score" min="0" max="10000" value="0"></div>' +
         '<div class="field"><label for="g-due">Due (optional)</label><input type="datetime-local" id="g-due"></div>' +
       '</div>' +
       '<p class="note">Every student plays the same mix of five games (quick, longer, arcade, longer, quick), at their own level for the subject but never below the lowest level on the Students tab, in English or the Chinese version. Score: +1 for each right answer, −1 for each wrong one. The clock keeps running once they start. Below the score needed, they can play again; after the due time they can still play, marked late.</p>' +
       '<p class="err" id="err" role="alert" hidden></p>' +
+      '<p class="note" id="g-empty" hidden>No class games are available for your selected subjects yet. Use “Subjects I teach” to choose another subject.</p>' +
       '<div><button class="btn" type="submit">Set the game</button></div></form>' +
       (r.games.length ? '<div class="games-list">' + r.games.map(card).join('') + '</div>' : '<p class="note">No class games yet.</p>');
+    var select = document.getElementById('g-sub'), setGame = select.form.querySelector('[type=submit]');
+    function drawSubjects(){
+      var previous = select.value, choices = subjectPicker.filtered(r.subjects);
+      select.replaceChildren(...choices.map(s => new Option(s.name, s.key, false, s.key === previous)));
+      select.disabled = setGame.disabled = !choices.length;
+      document.getElementById('g-empty').hidden = !!choices.length;
+    }
+    drawSubjects(); subjectPicker.watch(select, drawSubjects);
     document.getElementById('f').onsubmit = function(e){
-      e.preventDefault(); this.querySelector('button').disabled = true; document.getElementById('err').hidden = true;
+      e.preventDefault(); if (!select.value) return;
+      this.querySelector('button').disabled = true; document.getElementById('err').hidden = true;
       call('/api/teacher/classes/' + id + '/games', {subject: document.getElementById('g-sub').value, minutes: +document.getElementById('g-min').value,
         minScore: +document.getElementById('g-score').value || 0, due: fromInput(document.getElementById('g-due').value)})
         .then(function(r2){ location.hash = '#/game/' + r2.game.id; }).catch(fail());
@@ -803,7 +877,22 @@ function route(){
   stopLive();
   if (window.AEA_BOARD) AEA_BOARD.stop();
   if (window.AEA_START) AEA_START.stop();
-  if (!auth()) return showLogin();
+  var a = auth();
+  if (!a) { subjectToken = null; loadingSubjects = false; subjectPicker.signedIn(false); return showLogin(); }
+  if (a.token !== subjectToken) {
+    subjectToken = a.token; loadingSubjects = !Object.hasOwn(a, 'subjectGroups'); subjectPicker.signedIn(false);
+    view.innerHTML = '<p class="note">Opening your Staff Room…</p>'; me.textContent = ''; setTitle('Staff Room');
+    subjectPicker.setGroups(a.subjectGroups);
+    readSubjects(a.token).then(function(groups){ rememberSubjects(a.token, groups); })
+      .catch(function(){ /* The games can still open with this login's cached choices. The picker retries before editing. */ })
+      .finally(function(){
+        if (subjectToken !== a.token) return;
+        if (auth()?.token !== a.token) return route();
+        subjectPicker.signedIn(true);
+        if (loadingSubjects) { loadingSubjects = false; route(); }
+      });
+  }
+  if (loadingSubjects) return;
   var h = location.hash, m;
   if (h === '#/new') return showNew();
   if (h === '#/password') return showPassword();
@@ -820,6 +909,12 @@ function route(){
   showClasses();
 }
 addEventListener('hashchange', route);
+addEventListener('storage', function(e){
+  if (e.key !== TKEY && e.key !== null) return;
+  var a = auth();
+  if ((a?.token || null) !== subjectToken) route();
+  else if (a && !loadingSubjects) subjectPicker.setGroups(a.subjectGroups);
+});
 // A link to the view's own address (e.g. Done after resetting a password) still redraws the view
 document.addEventListener('click', function(e){
   var a = e.target.closest && e.target.closest('a[href^="#"]');

@@ -13,6 +13,13 @@
 <link rel="stylesheet" href="../../engine/fonts.css">
 <link rel="stylesheet" href="../../engine/styles.css?v=2026-11-11d">
 <link rel="stylesheet" href="../../../css/site.css?v=2026-11-11a">
+<style>
+  .recall-actions { flex-wrap: wrap; align-items: center; gap: 8px; }
+  .recall-actions .pick-n, .recall-actions .mem-note { flex: 1 0 100%; }
+  #app[data-view] .recall-actions .btn { padding-inline: 15px; }
+  #app[data-view] .recall-actions .btn.alt { padding-inline: 10px; font-size: 14px; }
+  .recall-actions .btn.alt:disabled { opacity: .5; cursor: default; }
+</style>
 </head>
 <body>
 <!-- Recall (10 Nov 2026, teacher): see RECALL and TOTAL RECALL in en/engine/app.js; passages in content/english/reading-comprehension/recall.csv -->
@@ -23,6 +30,6 @@
 <script src="../../engine/account.js?v=2026-11-08v"></script>
 <script src="../../engine/subjects.js?v=2026-11-11d"></script>
 <script src="../../engine/shell.js?v=2026-11-11b"></script>
-<script src="../../engine/app.js?v=2026-11-11g"></script>
+<script src="../../engine/app.js?v=2026-11-27a"></script>
 </body>
 </html>

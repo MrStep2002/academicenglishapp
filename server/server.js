@@ -212,7 +212,11 @@ route('POST', '/api/logout', req => { const u = who(req); db.prepare('DELETE FRO
 
 route('GET', '/api/me', req => {
   const u = who(req);
-  if (u.role === 'teacher') { const t = db.prepare('SELECT name, login FROM teachers WHERE id = ?').get(u.id); return {role: 'teacher', name: t.name, username: t.login}; }
+  if (u.role === 'teacher') {
+    const t = db.prepare('SELECT name, login, subject_groups FROM teachers WHERE id = ?').get(u.id);
+    if (!t) throw new Oops(401, 'Please log in again.');
+    return {role: 'teacher', name: t.name, username: t.login, subjectGroups: parse(t.subject_groups)};
+  }
   const s = db.prepare('SELECT id, name FROM students WHERE id = ?').get(u.id);
   if (!s) throw new Oops(401, 'Please log in again.');
   return {role: 'student', name: s.name, className: classNames(s.id)};
@@ -231,7 +235,21 @@ route('POST', '/api/teacher/login', async (req, body) => {
   if (tooMany('t:' + key, 10) || tooMany('ip:' + ip, 100)) throw new Oops(429, 'Too many tries. Wait 15 minutes and try again.');
   const t = db.prepare('SELECT * FROM teachers WHERE login = ?').get(key);
   if (!t || !(await checkPassword(body.password, t.pass))) { failed('t:' + key); failed('ip:' + ip); throw new Oops(401, 'That username and password don\'t match.'); }
-  return {token: startSession('teacher', t.id), role: 'teacher', name: t.name, admin: isAdmin(t.id)};
+  return {token: startSession('teacher', t.id), role: 'teacher', name: t.name, admin: isAdmin(t.id), subjectGroups: parse(t.subject_groups)};
+});
+
+// Staff Room preferences belong to the authenticated teacher. The site supplies the subject group keys.
+route('POST', '/api/teacher/preferences', (req, body) => {
+  const u = who(req, 'teacher'), groups = body?.subjectGroups;
+  if (groups !== null && !(Array.isArray(groups) && groups.length > 0 && groups.length <= 64 &&
+      groups.every(key => typeof key === 'string' && /^[a-z][a-z0-9-]{0,39}$/.test(key)))) {
+    throw new Oops(400, 'Choose at least one subject or select All subjects.');
+  }
+  const subjectGroups = groups === null ? null : [...new Set(groups)].sort();
+  const result = db.prepare('UPDATE teachers SET subject_groups = ? WHERE id = ?')
+    .run(subjectGroups === null ? null : JSON.stringify(subjectGroups), u.id);
+  if (!result.changes) throw new Oops(401, 'Please log in again.');
+  return {subjectGroups};
 });
 
 route('POST', '/api/teacher/password', async (req, body) => {

@@ -694,6 +694,9 @@ html.aea-shelled #app[data-view="progress"] { gap: 26px; }
 #app[data-view="topic"] .games-row { margin-top: 0; }
 /* Three across, lined up with the columns above (8 Nov 2026, teacher: the descriptions fit on two lines); fewer when narrower */
 #app[data-view="topic"] .games-grid { grid-template-columns: repeat(auto-fill, minmax(max(280px, calc((100% - 56px) / 3)), 1fr)); gap: 24px 28px; }
+#app[data-view="topic"] .col-games .games-grid { align-items: stretch; }
+#app[data-view="topic"] .col-games .games-grid .game p { min-block-size: 2lh; }
+#app[data-view="topic"] .col-games .games-grid .game .best { margin-top: auto; }
 #app[data-view="topic"] .col-note { font-size: 15px; color: var(--sh-muted); }
 
 /* The word list */

@@ -1,5 +1,132 @@
 # Business
 
-No content yet: this folder is for the Business topics (made 11 Nov 2026).
+Cambridge IGCSE Business 0264, for examinations in 2027–2029.
 
-To start: copy the files you need from `content/templates/` into this folder and add rows. "Adding a topic" in `content/README.md` says how to give it a page.
+The six unit folders are numbered 1–6. Page addresses, saved-progress keys and word ids remain stable.
+
+## Understanding business activity
+
+`1-understanding-business-activity/words.csv` contains 121 vocabulary entries covering Section 1. Each entry has an original English definition, a practical example and a Simplified Chinese translation. The English and Chinese pages share this file:
+
+- `en/business-activity/`
+- `zh/business-activity/`
+
+The five subsections are recorded in `group` and `syllabus`. These tags organise the content; this topic uses the standard vocabulary games and does not add science-style topic selectors. Levels A2, B1 and B2 describe language demands, not predicted IGCSE grades.
+
+The 122 topic entries in the planning inventory become 121 word entries here: shareholder has one stable id and is tagged to both 1.4 and 1.5. The teacher-only `note` column distinguishes syllabus-named concepts from supporting vocabulary. Keep ids stable when revising wording.
+
+Definitions, examples and Chinese translations are original teaching content checked against the scope of Section 1 on pages 11–12 of the official syllabus:
+https://www.cambridgeinternational.org/Images/718123-2027-2029-syllabus.pdf
+
+The `similar` column keeps related or potentially overlapping terms out of each other's generated distractors. The `accept` column allows exact equivalent terms, including internal growth / organic growth and business growth / growth / expansion. The other CSVs currently contain headings only, so the app offers vocabulary activities without unfinished question rows.
+
+Validate from the repository root:
+
+```sh
+python3 tools/check_content.py content/business/1-understanding-business-activity
+```
+
+## People in business
+
+`2-people-in-business/words.csv` contains 154 entries covering Section 2, with original English definitions, business examples and Simplified Chinese translations. Both language versions share the content:
+
+- `en/people-in-business/`
+- `zh/people-in-business/`
+
+The four groups cover 2.1 Human resource management, 2.2 Organisation and management, 2.3 Methods of communication and 2.4 Motivating employees. The planning inventory's 155 topic entries become 154 word entries because training is tagged to both 2.1 and 2.4. Language levels A2, B1 and B2 work in the same way as Section 1.
+
+Definitions distinguish redundancy from dismissal, authority from accountability, the different leadership styles, and the three motivation theories. The finance entry here describes the functional area, while Section 1's finance entry describes funding. Promotion here means career advancement.
+
+The `similar` column excludes potentially ambiguous distractors. The `accept` column links equivalent CV/resumé terms and singular/plural responsibility terms. Slash alternatives allow HRM, CV and accented/unaccented resumé spellings in Type it. Proper names are labelled as proper nouns. Legal concepts are general course vocabulary, with no country-specific wage rates or statutory entitlements.
+
+Scope checked against Section 2 on pages 13–15 of the official syllabus linked above. The other task files initially contain headings only, enabling the existing vocabulary activities without unfinished questions.
+
+```sh
+python3 tools/check_content.py content/business/2-people-in-business
+```
+
+## Marketing
+
+`3-marketing/words.csv` contains 148 vocabulary entries covering Section 3, with original English definitions, practical examples and Simplified Chinese translations. The pages share this content:
+
+- `en/marketing/`
+- `zh/marketing/`
+
+The ten groups cover 3.1 Marketing and the market, 3.2 Market research, the seven parts of 3.3 (product, price, place, promotion, ecommerce, marketing strategy, and entering overseas markets), and 3.4 Legal controls. Language levels A2, B1 and B2 follow the earlier sections.
+
+Competition has two separate stable ids and labelled senses: market rivalry (3.1) and a promotional contest (3.3.4). Growth means the product-life-cycle stage, place means distribution decisions, and promotion means encouraging purchases. These meanings differ from some uses in earlier sections.
+
+Related or overlapping terms are excluded from generated distractors through `similar`. Exact or commonly equivalent expressions are linked through `accept`: direct to customers / direct selling and customer protection / consumer protection. Slash alternatives support USP, R&D, e-commerce, markup and numerical spellings of four Ps in Type it. All Chinese clues avoid English answer text.
+
+The pricing examples distinguish a mark-up on cost from a profit margin on revenue. Primary/secondary research and data are defined separately, and research accuracy is distinguished from reliability. Legal terms describe general course concepts without asserting country-specific refund rules or remedies.
+
+Scope checked against Section 3 on pages 15–17 of the official syllabus linked above. Other task CSVs contain headings only, so the existing vocabulary activities can be used immediately.
+
+```sh
+python3 tools/check_content.py content/business/3-marketing
+```
+
+## Operations management
+
+`4-operations-management/words.csv` contains 127 vocabulary entries covering Section 4, each with an original English definition, practical example and Simplified Chinese translation. The English and Chinese pages share the content:
+
+- `en/operations-management/`
+- `zh/operations-management/`
+
+Six groups cover 4.1 Production, 4.2 Technology, 4.3 Sustainable production, 4.4 Costs, scale and break-even, 4.5 Quality, and 4.6 Location. The planning inventory's 129 topic entries become 127 entries because automation and productivity each have one id tagged to both 4.1 and 4.2. Language levels A2, B1 and B2 follow the earlier sections.
+
+Definitions distinguish mechanisation from automation, efficiency from productivity, and quality control from quality assurance. Sustainability definitions avoid implying that biodegradable materials break down under every condition or that environmentally friendly products cause no harm.
+
+Worked examples cover labour productivity, total and average costs, contribution per unit, break-even output, margin of safety, capacity utilisation, revenue, profit and loss. Margin of safety uses actual sales volume minus break-even sales volume. Variable cost per unit is distinct from total variable cost. Fixed costs are defined for a given time period and activity range.
+
+Related terms are excluded from generated distractors through `similar`. The `accept` column links equivalent expressions, including average cost / cost per unit / unit cost, revenue / total revenue, break-even output / break-even point, and Kaizen / continuous improvement. Slash alternatives support stock, tertiary sector, JIT, CAM, alternative hyphenation, and British/American spellings in Type it.
+
+Scope checked against Section 4 on pages 17–19 and the formulas on page 23 of the official syllabus linked above. Other task CSVs initially contain headings only, enabling the existing vocabulary activities.
+
+```sh
+python3 tools/check_content.py content/business/4-operations-management
+```
+
+## Financial information and decisions
+
+`5-financial-information-and-decisions/words.csv` contains 113 entries covering Section 5, each with an original English definition, practical example and Simplified Chinese translation. The pages share the content:
+
+- `en/financial-information-and-decisions/`
+- `zh/financial-information-and-decisions/`
+
+Five groups cover 5.1 Business finance, 5.2 Cash flow forecast, 5.3 Profit and loss, 5.4 Statement of financial position, and 5.5 Analysis of accounts. The inventory's 119 topic entries become 113 entries by sharing working capital, bank loan, cash, overdraft, non-current asset and liquidity across their relevant subsection tags. Language levels A2, B1 and B2 follow the earlier sections.
+
+Definitions distinguish cash from profit, profitability from liquidity, and cost of sales from other expenses. Loans and owners' contributions are not sales revenue. Working capital is not simply money in the bank. Non-current assets are held for long-term use, and only loan amounts due beyond one year belong in non-current liabilities.
+
+The examples use the syllabus formulas: gross profit = revenue minus cost of sales; profit = gross profit minus expenses; working capital = current assets minus current liabilities; ROCE = profit divided by capital employed times 100. The acid test ratio excludes inventory. Interest examples explicitly use simple annual interest, rather than implying that every loan has that charging method.
+
+Related terms are excluded from generated distractors through `similar`. The `accept` column links bank overdraft / overdraft, security / collateral, revenue / total revenue / sales revenue, statement of profit or loss / income statement, statement of financial position / balance sheet, and expenses / operating expense. Slash alternatives allow familiar labels such as stock, debtors, creditors, fixed asset, quick ratio and ROCE in Type it. Contrast phrases from the planning bank are labelled as phrases.
+
+Scope checked against Section 5 on pages 19–21 and formulas on pages 23–24 of the official syllabus linked above. The other task CSVs initially contain headings only, enabling the existing vocabulary activities.
+
+```sh
+python3 tools/check_content.py content/business/5-financial-information-and-decisions
+```
+
+## External influences on business activity
+
+`6-external-influences/words.csv` contains 93 entries covering Section 6, each with an original English definition, practical example and Simplified Chinese translation. The pages share the content:
+
+- `en/external-influences/`
+- `zh/external-influences/`
+
+Five groups cover 6.1 Economic issues, 6.2 Business and the international economy, 6.3 Business and the environment, 6.4 Business and ethical issues, and 6.5 Pressure groups. The inventory's 94 topic entries become 93 entries because reputation has one id tagged to both 6.3 and 6.4. Language levels A2, B1 and B2 follow the earlier sections.
+
+Definitions distinguish inflation from a price level, tariffs from quotas, imports from exports, and host from home countries. A multinational owns or controls operations abroad rather than merely selling abroad. External costs and benefits affect third parties; they are not simply expenses or earnings of the business itself. Depreciation here means a fall in currency value, not a charge for an asset losing value. Child labour refers to harmful work or interference with education, and a fair wage is an ethical judgement distinct from a legal minimum.
+
+Exchange-rate examples state their price assumptions and explain direction of effects without requiring conversion calculations. Economic examples use conditional language where outcomes depend on other factors. Scope checked against Section 6 on pages 21–22 of the official syllabus linked above.
+
+The `similar` column excludes potentially ambiguous distractors. The `accept` column links environmental legal control / environmental regulation and social responsibility / corporate social responsibility. Slash alternatives support MNC, CSR, FTA and NIC, as well as selected British/American spellings in Type it. The other task CSVs initially contain headings only, enabling the existing vocabulary games.
+
+```sh
+python3 tools/check_content.py content/business/6-external-influences
+```
+
+## Vocabulary coverage across the six sections
+
+The six content packs contain 756 entries in total: Section 1 (121), Section 2 (154), Section 3 (148), Section 4 (127), Section 5 (113), Section 6 (93). Terms shared within a pack retain one id with the relevant subsection tags, except where separate senses need separate entries. Terms appearing in different packs remain separate entries for topic-specific progress. This completes the vocabulary packs for the six subject-content sections; it does not imply that every exam skill or question type has been authored.

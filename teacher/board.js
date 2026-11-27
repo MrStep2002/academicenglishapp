@@ -11,6 +11,7 @@
 (function(){
 'use strict';
 const ROOT = '../';   // this page is teacher/index.html
+const subjectPicker = window.AEA_STAFF_SUBJECTS;
 const K_SETS = 'aeaBoard:sets', K_GAMES = 'aeaBoard:games', K_SOUND = 'aeaBoard:sound';
 
 // ---------- what can be tested ----------
@@ -28,6 +29,12 @@ const TOPICS = [
   {key:'advertising', dir:'media/advertising', name:'Advertising'},
   {key:'chemistry', dir:'science/chemistry', name:'Chemistry'},
   {key:'physics', dir:'science/physics', name:'Physics'},
+  {key:'business-activity', dir:'business/1-understanding-business-activity', name:'Understanding business activity'},
+  {key:'people-in-business', dir:'business/2-people-in-business', name:'People in business'},
+  {key:'marketing', dir:'business/3-marketing', name:'Marketing'},
+  {key:'operations-management', dir:'business/4-operations-management', name:'Operations management'},
+  {key:'financial-information-and-decisions', dir:'business/5-financial-information-and-decisions', name:'Financial information and decisions'},
+  {key:'external-influences', dir:'business/6-external-influences', name:'External influences on business activity'},
   {key:'general', dir:'general', name:'Must-know general knowledge', only:['gk']}
 ];
 const dirOf = key => ((TOPICS.find(t => t.key === key) || {}).dir || key);
@@ -392,6 +399,25 @@ function list(){
 }
 
 // ---------- making or changing a board ----------
+// Hints, Don't Say It! and Crossword show a count on every offered topic. Fetch just those topics.
+function bindCountedTopics(box, topics, cfg, old, fetchData, draw){
+  let generation = 0, data = null;
+  const load = async () => {
+    const n = ++generation;
+    data = null; draw(data);
+    try {
+      const result = await fetchData([...box.querySelectorAll('input')].map(i => i.value));
+      if (n === generation && box.isConnected) { data = result; draw(data); }
+    } catch (x) {
+      if (n === generation && box.isConnected) {
+        const err = box.closest('form').querySelector('#err');
+        err.textContent = x.message + ' Check your internet connection and try again.'; err.hidden = false;
+      }
+    }
+  };
+  subjectPicker.chips(box, topics, cfg, () => { C.touch(); draw(data); }, {saved: old?.topics, counts: true, refresh: load});
+  return load;
+}
 function form(id, kind){
   const cats = kind === 'cats', old = id ? setOf(id) : null;
   if (id && !old) { location.hash = '#/board'; return; }
@@ -405,8 +431,7 @@ function form(id, kind){
     '<p style="margin:0 0 14px"><a class="backlink" href="#/board">← Saved board games</a></p>' +
     '<form class="card bg-form" id="bf" novalidate>' +
     '<div class="field"><label for="b-title">Name</label><input type="text" id="b-title" maxlength="80" placeholder="e.g. 8B Web design quiz" value="' + esc(cfg.title) + '"></div>' +
-    '<fieldset><legend>Topics</legend><div class="bg-chips" id="b-topics">' + TOPICS.map(t =>
-      '<label class="bg-chip"><input type="checkbox" value="' + t.key + '"' + (cfg.topics.includes(t.key) ? ' checked' : '') + '><span>' + esc(t.name) + '</span></label>').join('') + '</div></fieldset>' +
+    '<fieldset><legend>Topics</legend><div class="bg-chips" id="b-topics"></div></fieldset>' +
     '<fieldset><legend>Questions</legend><div class="bg-types" id="b-banks"></div>' +
     '<p class="note">Left out because they need more than one screen: Build the sentence, Spot the error, Complete the text, In your own words, Find the evidence and the reading passages.</p></fieldset>' +
     '<fieldset><legend>Levels</legend><div class="bg-chips" id="b-levels"></div></fieldset>' +
@@ -518,10 +543,11 @@ function form(id, kind){
     $$('#b-teams input').forEach((inp, i) => inp.oninput = () => { cfg.teams[i] = inp.value; });
     $$('#b-teams .bg-dice').forEach(b => b.onclick = () => { const i = +b.dataset.i; cfg.teams[i] = funName(cfg.teams.filter((_, k) => k !== i)); drawTeams(); });
   };
+  const topicBox = $('#b-topics');
   const loadChosen = () => { read(); drawCounts();
-    dataFor(cfg.topics).then(d => { Object.assign(data, d); read(); drawCounts(); })
-      .catch(x => { const e = $('#err'); e.textContent = x.message + ' Check your internet connection and try again.'; e.hidden = false; }); };
-  $$('#b-topics input').forEach(i => i.onchange = () => { C.touch(); loadChosen(); });
+    dataFor(cfg.topics).then(d => { if (topicBox.isConnected) { Object.assign(data, d); read(); drawCounts(); } })
+      .catch(x => { if (topicBox.isConnected) { const e = $('#err'); e.textContent = x.message + ' Check your internet connection and try again.'; e.hidden = false; } }); };
+  subjectPicker.chips(topicBox, TOPICS, cfg, () => { C.touch(); loadChosen(); }, {saved: old?.topics});
   ['#b-squares', '#b-surprise', '#b-rows', '#b-dd', '#b-final'].forEach(s => { if ($(s)) $(s).onchange = () => { read(); drawTotal(); kindsState(); }; });
   $$('#b-kinds input, #b-cols input').forEach(i => i.onchange = () => { read(); drawTotal(); });
   const kindsState = () => { if (cats) return; const off = $('#b-surprise').value === 'none'; $('#b-kinds').setAttribute('aria-disabled', off); $$('#b-kinds input').forEach(i => { i.disabled = off; }); };
@@ -1368,8 +1394,7 @@ function tabooForm(id, kind){
     '<p style="margin:0 0 14px"><a class="backlink" href="#/board">← Saved board games</a></p>' +
     '<form class="card bg-form" id="bf" novalidate>' +
     '<div class="field"><label for="b-title">Name</label><input type="text" id="b-title" maxlength="80" placeholder="e.g. 9A Representation words" value="' + esc(cfg.title) + '"></div>' +
-    '<fieldset><legend>Topics</legend><div class="bg-chips" id="b-topics">' + T_TOPICS.map(t =>
-      '<label class="bg-chip"><input type="checkbox" value="' + t.key + '"' + (cfg.topics.includes(t.key) ? ' checked' : '') + '><span>' + esc(t.name) + ' <small data-n="' + t.key + '">…</small></span></label>').join('') + '</div>' +
+    '<fieldset><legend>Topics</legend><div class="bg-chips" id="b-topics"></div>' +
       '<p class="note">' + (hints ? 'The words come from each topic\'s taboo.csv (and To Kill a Mockingbird\'s characters.csv). A word is ready once it has at least two hints.'
         : 'The words come from each topic\'s taboo.csv (and To Kill a Mockingbird\'s characters.csv). A word is ready once its forbidden words are written.') + '</p></fieldset>' +
     '<fieldset><legend>Levels</legend><div class="bg-chips" id="b-levels"></div></fieldset>' +
@@ -1433,13 +1458,12 @@ function tabooForm(id, kind){
     $$('#b-teams input').forEach((inp, i) => inp.oninput = () => { cfg.teams[i] = inp.value; });
     $$('#b-teams .bg-dice').forEach(b => b.onclick = () => { const i = +b.dataset.i; cfg.teams[i] = funName(cfg.teams.filter((_, k) => k !== i)); drawTeams(); });
   };
-  $$('#b-topics input').forEach(i => i.onchange = () => { C.touch(); read(); drawCounts(); });
+  const loadCounts = bindCountedTopics($('#b-topics'), T_TOPICS, cfg, old, tabooData, d => { data = d; read(); drawCounts(); });
   ['#b-t1', '#b-t2', '#b-t3', '#b-replay', '#b-turn', '#b-rounds'].forEach(q => { if ($(q)) $(q).onchange = () => { read(); drawCounts(); }; });
   $('#b-nteams').onchange = () => { cfg.teams = $$('#b-teams input').map(i => i.value); drawTeams(); read(); drawCounts(); };
   $('#b-renames').onclick = () => { cfg.teams = funNames(cfg.teams.length); drawTeams(); };
   drawTeams(); drawCounts();
-  tabooData(T_TOPICS.map(t => t.key)).then(d => { data = d; read(); drawCounts(); })
-    .catch(x => { const e = $('#err'); e.textContent = x.message + ' Check your internet connection and try again.'; e.hidden = false; });
+  loadCounts();
   let go = 'play';
   $$('#bf [type=submit]').forEach(b => b.onclick = () => { go = b.dataset.go; });
   $('#bf').onsubmit = e => {
@@ -1908,8 +1932,7 @@ function xwForm(id){
     '<p style="margin:0 0 14px"><a class="backlink" href="#/board">← Saved board games</a></p>' +
     '<form class="card bg-form" id="bf" novalidate>' +
     '<div class="field"><label for="b-title">Name</label><input type="text" id="b-title" maxlength="80" placeholder="e.g. 9A Representation crossword" value="' + esc(cfg.title) + '"></div>' +
-    '<fieldset><legend>Topics</legend><div class="bg-chips" id="b-topics">' + X_TOPICS.map(t =>
-      '<label class="bg-chip"><input type="checkbox" value="' + t.key + '"' + (cfg.topics.includes(t.key) ? ' checked' : '') + '><span>' + esc(t.name) + ' <small data-n="' + t.key + '">…</small></span></label>').join('') + '</div>' +
+    '<fieldset><legend>Topics</legend><div class="bg-chips" id="b-topics"></div>' +
       '<p class="note">The words come from each topic\'s words.csv. A word whose meaning contains the word itself is left out, because its clue would give it away.</p></fieldset>' +
     '<fieldset><legend>Levels</legend><div class="bg-chips" id="b-levels"></div></fieldset>' +
     '<p class="bg-total" id="b-total" aria-live="polite">Counting the words…</p>' +
@@ -1959,14 +1982,13 @@ function xwForm(id){
     $$('#b-teams input').forEach((inp, i) => inp.oninput = () => { cfg.teams[i] = inp.value; });
     $$('#b-teams .bg-dice').forEach(b => b.onclick = () => { const i = +b.dataset.i; cfg.teams[i] = funName(cfg.teams.filter((_, k) => k !== i)); drawTeams(); });
   };
-  $$('#b-topics input').forEach(i => i.onchange = () => { C.touch(); read(); drawCounts(); });
+  const loadCounts = bindCountedTopics($('#b-topics'), X_TOPICS, cfg, old, dataFor, d => { data = d; read(); drawCounts(); });
   ['#b-clues', '#b-n', '#b-secs'].forEach(q => { $(q).onchange = () => { read(); drawCounts(); }; });
   $('#b-nteams').onchange = () => { cfg.teams = $$('#b-teams input').map(i => i.value); drawTeams(); read(); drawCounts(); };
   $('#b-renames').onclick = () => { cfg.teams = funNames(cfg.teams.length); drawTeams(); };
   drawTeams(); drawCounts();
   if (!XWM()) { const e = $('#err'); e.textContent = 'The crossword maker didn\'t load. Reload the page and try again.'; e.hidden = false; }
-  dataFor(X_TOPICS.map(t => t.key)).then(d => { data = d; read(); drawCounts(); })
-    .catch(x => { const e = $('#err'); e.textContent = x.message + ' Check your internet connection and try again.'; e.hidden = false; });
+  loadCounts();
   let go = 'play';
   $$('#bf [type=submit]').forEach(b => b.onclick = () => { go = b.dataset.go; });
   $('#bf').onsubmit = e => {

@@ -22,6 +22,7 @@ const AREAS = [
   {key: 'media', name: 'Media', zh: '媒体', color: '#1a5cb0'},
   {key: 'maths', name: 'Maths', zh: '数学', color: '#9a4a00'},
   {key: 'sci',   name: 'Science', zh: '科学', color: '#11694a'},
+  {key: 'business', name: 'Business', zh: '商务', color: '#6c4493'},
   {key: 'every', name: 'Every subject', zh: '所有学科', color: 'var(--sh-ink, #151935)'}   // navy (white in dark mode)
 ];
 const SUBJECTS = [
@@ -42,6 +43,12 @@ const SUBJECTS = [
   {path: 'en/describing-people/index.html',     name: 'Media Descriptors',     area: 'media'},
   {path: 'en/advertising/index.html',           name: 'Advertising',           area: 'media'},
   {path: 'maths/index.html?from=en',            name: 'Maths',                 area: 'maths', circuit: false},
+  {path: 'en/business-activity/index.html', name: 'Understanding business activity', area: 'business'},
+  {path: 'en/people-in-business/index.html', name: 'People in business', area: 'business'},
+  {path: 'en/marketing/index.html', name: 'Marketing', area: 'business'},
+  {path: 'en/operations-management/index.html', name: 'Operations management', area: 'business'},
+  {path: 'en/financial-information-and-decisions/index.html', name: 'Financial information and decisions', area: 'business'},
+  {path: 'en/external-influences/index.html', name: 'External influences on business activity', area: 'business'},
   {path: 'en/chemistry/index.html',             name: 'Chemistry',             area: 'sci'},
   {path: 'en/physics/index.html',               name: 'Physics',               area: 'sci'},
   {path: '',                                    name: 'Biology',               area: 'sci', soon: true}
@@ -57,6 +64,12 @@ const ZH_SUBJECTS = [
   {path: 'zh/describing-people/index.html', name: 'Media Descriptors',    zh: '媒体描述词', area: 'media'},
   {path: 'zh/advertising/index.html',       name: 'Advertising',          zh: '广告',       area: 'media'},
   {path: 'maths/index.html?from=zh',        name: 'Maths',                zh: '数学',       area: 'maths', circuit: false},
+  {path: 'zh/business-activity/index.html', name: 'Understanding business activity', zh: '理解商业活动', area: 'business'},
+  {path: 'zh/people-in-business/index.html', name: 'People in business', zh: '企业中的人员', area: 'business'},
+  {path: 'zh/marketing/index.html', name: 'Marketing', zh: '市场营销', area: 'business'},
+  {path: 'zh/operations-management/index.html', name: 'Operations management', zh: '运营管理', area: 'business'},
+  {path: 'zh/financial-information-and-decisions/index.html', name: 'Financial information and decisions', zh: '财务信息与决策', area: 'business'},
+  {path: 'zh/external-influences/index.html', name: 'External influences on business activity', zh: '商业活动的外部影响', area: 'business'},
   {path: 'zh/chemistry/index.html',         name: 'Chemistry',            zh: '化学',       area: 'sci'},
   {path: 'zh/physics/index.html',           name: 'Physics',              zh: '物理',       area: 'sci'},
   {path: '',                                name: 'Biology',              zh: '生物',       area: 'sci', soon: true}

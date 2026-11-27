@@ -22,7 +22,13 @@ Every row has an **id** and a **level**. The games use the level to give each st
 | `english/reading-comprehension/` | English → Reading Comprehension: `close-reading.csv`, `big-idea.csv`, `notes.csv`, `recall.csv`, `total-recall.csv` |
 | `english/listening/` | English → Listening: `listening.csv` (the scripts are read aloud by the browser) |
 | `media/film/`, `media/documentary/`, `science/biology/` | Empty for now (11 Nov 2026): a README in each until there are files |
-| `business/`, `history/`, `geography/` | New subjects, empty for now (11 Nov 2026): a README in each until there are topic folders |
+| `business/1-understanding-business-activity/` | Business → Understanding business activity (Cambridge IGCSE 0264 Section 1), English and Chinese versions (`en/business-activity/`, `zh/business-activity/`). 121 words with definitions, examples and Simplified Chinese; see `business/README.md` |
+| `business/2-people-in-business/` | Business → People in business (Cambridge IGCSE 0264 Section 2), English and Chinese versions (`en/people-in-business/`, `zh/people-in-business/`). 154 words with definitions, examples and Simplified Chinese; see `business/README.md` |
+| `business/3-marketing/` | Business → Marketing (Cambridge IGCSE 0264 Section 3), English and Chinese versions (`en/marketing/`, `zh/marketing/`). 148 entries with definitions, examples and Simplified Chinese; see `business/README.md` |
+| `business/4-operations-management/` | Business → Operations management (Cambridge IGCSE 0264 Section 4), English and Chinese versions (`en/operations-management/`, `zh/operations-management/`). 127 entries with definitions, examples and Simplified Chinese; see `business/README.md` |
+| `business/5-financial-information-and-decisions/` | Business → Financial information and decisions (Cambridge IGCSE 0264 Section 5), English and Chinese versions (`en/financial-information-and-decisions/`, `zh/financial-information-and-decisions/`). 113 entries with definitions, examples and Simplified Chinese; see `business/README.md` |
+| `business/6-external-influences/` | Business → External influences on business activity (Cambridge IGCSE 0264 Section 6), English and Chinese versions (`en/external-influences/`, `zh/external-influences/`). 93 entries with definitions, examples and Simplified Chinese; see `business/README.md` |
+| `history/`, `geography/` | Empty for now: a README in each until there are topic folders |
 | `general/` | Must-know general knowledge for every topic (see below) |
 | `templates/` | The headings and one example row for every kind of file |
 

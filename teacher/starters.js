@@ -20,6 +20,7 @@
 'use strict';
 const B = window.AEA_BOARD && window.AEA_BOARD.lib;
 if (!B) return;
+const subjectPicker = window.AEA_STAFF_SUBJECTS;
 const {TOPICS, LEVELS, LEVEL_NAME, parseCSV, levelNum, band, dataFor, eligible, makeQ, topicName, esc, rich, shuffle, uid, getJ, setJ, K_SOUND} = B;
 const ROOT = '../';
 const K_START = 'aeaBoard:starter', K_GAPS = 'aeaBoard:gapfills';
@@ -411,8 +412,7 @@ function build(){
     '<p class="note st-lead">Something to do as students come in. Choose what goes on the board and put it on the projector. Students write their answers in their books, and every answer stays hidden until you show it.</p>' +
     (gone.length ? '<p class="warn st-gone">' + esc(gone.join(', ')) + (gone.length > 1 ? ' have their own starter pages' : ' has its own starter page') + ' now (in the Staff Room, under Starters), so ' + (gone.length > 1 ? 'they were' : 'it was') + ' taken off this board.</p>' : '') +
     '<div class="st-build"><div class="st-main">' +
-      '<section class="card st-sec"><h2>Topics</h2><div class="bg-chips" id="s-topics">' + TOPICS.map(t =>
-        '<label class="bg-chip"><input type="checkbox" value="' + t.key + '"' + (cfg.topics.includes(t.key) ? ' checked' : '') + '><span>' + esc(t.name) + '</span></label>').join('') + '</div>' +
+      '<section class="card st-sec"><h2>Topics</h2><div class="bg-chips" id="s-topics"></div>' +
         '<h2>Levels</h2><div class="bg-chips" id="s-levels">' + LEVELS.map(([n, name]) =>
         '<label class="bg-chip"><input type="checkbox" value="' + n + '"' + (cfg.levels.includes(n) ? ' checked' : '') + '><span>' + name + '</span></label>').join('') + '</div></section>' +
       '<section class="card st-sec"><div class="spread"><h2>What goes on the board</h2><span class="st-room" id="s-room" aria-live="polite"></span></div>' +
@@ -502,15 +502,17 @@ function build(){
         const m = C.view.querySelector('[data-bigmini="' + i + '"]'); if (m) m.textContent = q.value.trim() || 'Type your question below'; }; });
   };
   const drawAll = () => { drawActs(); drawMini(); drawBig(); };
+  const topicBox = $('#s-topics');
   const load = () => {
     failed = '';
     if (!cfg.topics.length) { drawAll(); return; }
     loading = true; drawAll();
     const want = cfg.topics.slice();
-    ensure(want).then(() => { if (want.join() === cfg.topics.join()) { loading = false; drawAll(); } })
-      .catch(x => { loading = false; failed = "Couldn't load the questions"; drawAll(); err(x.message + ' Check your internet connection and try again.'); });
+    ensure(want).then(() => { if (topicBox.isConnected && want.join() === cfg.topics.join()) { loading = false; drawAll(); } })
+      .catch(x => { if (!topicBox.isConnected || want.join() !== cfg.topics.join()) return;
+        loading = false; failed = "Couldn't load the questions"; drawAll(); err(x.message + ' Check your internet connection and try again.'); });
   };
-  $$('#s-topics input').forEach(i => i.onchange = () => { cfg.topics = $$('#s-topics input:checked').map(x => x.value); save(); load(); });
+  subjectPicker.chips(topicBox, TOPICS, cfg, edited => { if (edited) save(); load(); });
   $$('#s-levels input').forEach(i => i.onchange = () => { cfg.levels = $$('#s-levels input:checked').map(x => +x.value); save(); drawAll(); });
   $('#s-title').oninput = () => { cfg.title = $('#s-title').value.trim(); save(); };
   $('#s-secs').onchange = () => { cfg.secs = +$('#s-secs').value; save(); };
@@ -1111,15 +1113,15 @@ const MT_MIN = 4, MT_MAX = 8, MT_BEST = 6;
 function mtChoose(single){
   const back = single ? '#/starters/' + ONE.match.path : '#/starters';
   const cfg = single ? oneCfg('match') : cfgNow(), idx = single ? 0 : cfg.items.findIndex(it => it.k === 'match'), item = single ? cfg.item : cfg.items[idx];
-  const topics = cfg.topics.filter(t => !(TOPICS.find(x => x.key === t) || {}).only);
+  const eligibleTopics = cfg.topics.filter(t => !(TOPICS.find(x => x.key === t) || {}).only);
+  let topics = eligibleTopics.filter(subjectPicker.allows);
   if (idx < 0 || !topics.length) { location.hash = back; return; }
   C.setTitle(single ? 'Match Up: choose the words' : 'Match-up: choose the words'); C.header();
-  let picked = (item.pick || []).slice(), find = '', lv = cfg.levels.length ? cfg.levels.slice() : [1, 2, 3, 4, 5], topic = 'all';
+  let picked = (item.pick || []).filter(p => subjectPicker.allows(p.t)), find = '', lv = cfg.levels.length ? cfg.levels.slice() : [1, 2, 3, 4, 5], topic = 'all';
   C.view.innerHTML = '<p style="margin:0 0 14px"><a class="backlink" href="' + back + '">← ' + (single ? 'Match Up' : 'Build the Board') + '</a></p>' +
-    '<p class="note st-lead">Choose the words for today\'s Match-up from ' + esc(topics.map(topicName).join(', ')) + '. Six works best; you can choose from ' + MT_MIN + ' to ' + MT_MAX + '.</p>' +
+    '<p class="note st-lead">Choose the words for today\'s Match-up from <span id="mt-sources"></span>. Six works best; you can choose from ' + MT_MIN + ' to ' + MT_MAX + '.</p>' +
     '<div class="st-build"><div class="st-main"><section class="card st-sec">' +
-      '<div class="mt-bar">' + (topics.length > 1 ? '<div class="field"><label for="mt-topic">Topic</label><select id="mt-topic"><option value="all">All of them</option>' +
-        topics.map(t => '<option value="' + t + '">' + esc(topicName(t)) + '</option>').join('') + '</select></div>' : '') +
+      '<div class="mt-bar"><div class="field"><label for="mt-topic">Topic</label><select id="mt-topic"></select></div>' +
         '<div class="field"><label for="mt-find">Search</label><input type="text" id="mt-find" placeholder="A word, or part of a meaning"></div></div>' +
       '<div class="bg-chips" id="mt-levels">' + LEVELS.map(([n, name]) => '<label class="bg-chip"><input type="checkbox" value="' + n + '"' + (lv.includes(n) ? ' checked' : '') + '><span>' + name + '</span></label>').join('') + '</div>' +
       '<div class="mt-list" id="mt-list"><p class="note">Loading the words…</p></div></section></div>' +
@@ -1161,7 +1163,8 @@ function mtChoose(single){
   const sync = () => { const box = $('#mt-list'), list = box._list || [], full = picked.length >= MT_MAX;
     box.querySelectorAll('input[data-k]').forEach(i => { const on = has(list[+i.dataset.k]); i.checked = on; i.disabled = full && !on; i.closest('.mt-w').classList.toggle('on', on); }); };
   const draw = () => { drawPicked(); sync(); };
-  if ($('#mt-topic')) $('#mt-topic').onchange = () => { topic = $('#mt-topic').value; drawList(); };
+  const topicSelect = $('#mt-topic');
+  topicSelect.onchange = () => { topic = topicSelect.value; drawList(); };
   $('#mt-find').oninput = () => { find = $('#mt-find').value; drawList(); };
   $$('#mt-levels input').forEach(i => i.onchange = () => { lv = $$('#mt-levels input:checked').map(x => +x.value); drawList(); });
   $('#mt-clear').onclick = () => { picked = []; err(''); draw(); };
@@ -1175,8 +1178,20 @@ function mtChoose(single){
     if (pick) c.items[k].pick = pick; else delete c.items[k].pick; saveCfg(c); C.touch(); location.hash = '#/starters'; };
   $('#mt-use').onclick = () => { if (picked.length < MT_MIN) return err('Choose at least ' + MT_MIN + ' words.'); saveTo(picked); };
   $('#mt-random').onclick = () => saveTo(null);
-  drawPicked();
-  ensure(topics).then(drawList).catch(x => { $('#mt-list').innerHTML = '<p class="err">' + esc(x.message) + ' Check your internet connection and try again.</p>'; });
+  function drawTopics(){
+    topics = eligibleTopics.filter(subjectPicker.allows);
+    if (!topics.length) { location.hash = back; return; }
+    if (!topics.includes(topic)) topic = 'all';
+    picked = picked.filter(p => subjectPicker.allows(p.t));
+    $('#mt-sources').textContent = topics.map(topicName).join(', ');
+    topicSelect.replaceChildren(new Option('All of them', 'all'), ...topics.map(t => new Option(topicName(t), t)));
+    topicSelect.value = topic; topicSelect.parentElement.hidden = topics.length < 2;
+    drawPicked(); drawList();
+    ensure(topics).then(() => { if (topicSelect.isConnected) drawList(); }).catch(x => {
+      if (topicSelect.isConnected) $('#mt-list').innerHTML = '<p class="err">' + esc(x.message) + ' Check your internet connection and try again.</p>';
+    });
+  }
+  subjectPicker.watch(topicSelect, drawTopics); drawTopics();
 }
 
 // ---------- One activity on its own (9 Nov 2026, teacher) ----------
@@ -1191,6 +1206,7 @@ function oneCfg(k){
   const m = cfgNow(), o = (store().one || {})[k] || {};
   const c = Object.assign({title: '', topics: m.topics.slice(), levels: m.levels.slice(), secs: m.secs, words: 'random'}, clone(o));
   c.item = Object.assign({k}, k === 'wordsearch' ? {show: 'words'} : k === 'crossword' ? {clues: 'def'} : k === 'gapfill' ? {src: 'bank'} : ACT[k].mem ? {read: 60} : {}, o.item ? clone(o.item) : {}, {k});
+  if (k === 'match' && c.item.pick) c.item.pick = c.item.pick.filter(p => subjectPicker.allows(p.t));
   if (ACT[k].mem) { c.topics = []; if (o.secs == null) c.secs = 0; }   // no topics; the reading countdown instead of the clock, unless chosen
   if (k === 'gapfill' && c.item.src !== 'bank' && !gapOf(c.item.src)) c.item.src = 'bank';
   return c;
@@ -1236,8 +1252,7 @@ function one(k){
   C.view.innerHTML =
     '<p class="note st-lead">' + esc(ONE_LEAD[k]) + '</p>' +
     '<div class="st-build"><div class="st-main">' +
-      '<section class="card st-sec"><h2>Topics</h2><div class="bg-chips" id="o-topics">' + TOPICS.filter(t => !t.only).map(t =>
-        '<label class="bg-chip"><input type="checkbox" value="' + t.key + '"' + (c.topics.includes(t.key) ? ' checked' : '') + '><span>' + esc(t.name) + '</span></label>').join('') + '</div>' +
+      '<section class="card st-sec"><h2>Topics</h2><div class="bg-chips" id="o-topics"></div>' +
         '<h2>Levels</h2><div class="bg-chips" id="o-levels">' + LEVELS.map(([n, name]) =>
         '<label class="bg-chip"><input type="checkbox" value="' + n + '"' + (c.levels.includes(n) ? ' checked' : '') + '><span>' + name + '</span></label>').join('') + '</div></section>' +
       own +
@@ -1269,12 +1284,18 @@ function one(k){
     if (k === 'match') $('#o-picked').textContent = (c.item.pick || []).length ? '(' + plural(c.item.pick.length, 'word') + ')' : '';
     const d = dealNow(), el = $('#o-last');
     el.innerHTML = d && d.back === '#/starters/' + o.path ? '<a href="#/starters/play">Back to the last one</a> (' + esc(new Date(d.made).toLocaleString([], {weekday: 'short', hour: '2-digit', minute: '2-digit'})) + ')' : ''; };
+  const topicBox = $('#o-topics');
   const load = () => { failed = '';
     if (!c.topics.length) { draw(); return; }
     loading = true; draw(); const want = c.topics.slice();
-    ensure(want).then(() => { if (want.join() === c.topics.join()) { loading = false; draw(); } })
-      .catch(x => { loading = false; failed = "Couldn't load the topics"; draw(); err(x.message + ' Check your internet connection and try again.'); }); };
-  $$('#o-topics input').forEach(i => i.onchange = () => { c.topics = $$('#o-topics input:checked').map(x => x.value); save(); load(); });
+    ensure(want).then(() => { if (topicBox.isConnected && want.join() === c.topics.join()) { loading = false; draw(); } })
+      .catch(x => { if (!topicBox.isConnected || want.join() !== c.topics.join()) return;
+        loading = false; failed = "Couldn't load the topics"; draw(); err(x.message + ' Check your internet connection and try again.'); }); };
+  subjectPicker.chips(topicBox, TOPICS.filter(t => !t.only), c, edited => {
+    if (k === 'match' && c.item.pick) c.item.pick = c.item.pick.filter(p => subjectPicker.allows(p.t));
+    if (edited) save();
+    load();
+  });
   $$('#o-levels input').forEach(i => i.onchange = () => { c.levels = $$('#o-levels input:checked').map(x => +x.value); save(); draw(); });
   $('#o-title').oninput = () => { c.title = $('#o-title').value.trim(); save(); };
   $('#o-secs').onchange = () => { c.secs = +$('#o-secs').value; save(); };
@@ -1396,6 +1417,14 @@ function gfEdit(id){
   const g = old ? clone(old) : {id: null, title: '', text: '', extras: [], topic: ''};
   C.setTitle(old ? 'Change: ' + (g.title || 'Gap Fill') : 'New Gap Fill'); C.header();
   let segs = g.text ? toSegs(g.text) : null, mode = segs ? 'gaps' : 'bank', bank = {topic: g.topic || '', levels: [1, 2, 3, 4, 5], find: ''}, sugg = [];
+  let suggestionTopic = g.topic || '';
+  function sourceOptions(select, preferred){
+    const topics = subjectPicker.filtered(TOPICS.filter(t => !t.only));
+    const keys = topics.map(t => t.key);
+    const value = keys.includes(preferred) ? preferred : cfgNow().topics.find(k => keys.includes(k)) || keys[0] || '';
+    select.replaceChildren(...topics.map(t => new Option(t.name, t.key))); select.value = value; select.disabled = !value;
+    return value;
+  }
   C.view.innerHTML = '<p style="margin:0 0 14px"><a class="backlink" href="#/starters/gapfill">← Gap Fill paragraphs</a></p>' +
     '<div class="card bg-form gf-form">' +
       '<div class="field"><label for="gf-title">Name</label><input type="text" id="gf-title" maxlength="80" placeholder="e.g. A perfume advert" value="' + esc(g.title) + '"></div>' +
@@ -1430,13 +1459,12 @@ function gfEdit(id){
         '<div class="row"><button class="btn" type="button" id="gf-next">Next: choose the gaps</button></div>';
       $('#gf-next').onclick = () => { const t = $('#gf-type').value.trim(); if (!t) return err('Type or paste a paragraph first.'); err(''); segs = toSegs(t); mode = 'gaps'; drawAll(); };
     } else {
-      const topics = TOPICS.filter(t => !t.only);
-      if (!bank.topic) bank.topic = (cfgNow().topics.find(t => topics.some(x => x.key === t))) || topics[0].key;
       box.innerHTML = '<h2>The paragraph</h2>' + tabs() +
-        '<div class="gf-bankbar"><div class="field"><label for="gf-topic">Topic</label><select id="gf-topic">' + topics.map(t => '<option value="' + t.key + '"' + (t.key === bank.topic ? ' selected' : '') + '>' + esc(t.name) + '</option>').join('') + '</select></div>' +
+        '<div class="gf-bankbar"><div class="field"><label for="gf-topic">Topic</label><select id="gf-topic"></select></div>' +
           '<div class="field"><label for="gf-find">Search</label><input type="text" id="gf-find" placeholder="A word in the title or the text" value="' + esc(bank.find) + '"></div></div>' +
         '<div class="bg-chips" id="gf-levels">' + LEVELS.map(([n, name]) => '<label class="bg-chip"><input type="checkbox" value="' + n + '"' + (bank.levels.includes(n) ? ' checked' : '') + '><span>' + name + '</span></label>').join('') + '</div>' +
         '<div id="gf-results" class="gf-results"><p class="note">Loading the paragraphs…</p></div>';
+      bank.topic = sourceOptions($('#gf-topic'), bank.topic);
       $('#gf-topic').onchange = () => { bank.topic = $('#gf-topic').value; drawResults(); };
       $('#gf-find').oninput = () => { bank.find = $('#gf-find').value; drawResults(); };
       $$('#gf-levels input').forEach(i => i.onchange = () => { bank.levels = $$('#gf-levels input:checked').map(x => +x.value); drawResults(); });
@@ -1446,6 +1474,7 @@ function gfEdit(id){
   };
   const drawResults = () => {
     const box = $('#gf-results'), key = bank.topic;
+    if (!key) { box.textContent = 'No topics from your subjects are available in the bank.'; return; }
     loadExtra(key).then(X => {
       if (!box.isConnected || bank.topic !== key) return;
       const f = bank.find.trim().toLowerCase();
@@ -1456,7 +1485,7 @@ function gfEdit(id){
           rows.slice(0, 40).map(r => '<div class="gf-res"><div><b>' + esc(r.title || 'Untitled') + '</b> <span class="note">' + (r.lv != null ? LEVEL_NAME[band(r.lv)] : '') + '</span>' +
             '<p>' + esc(r.text).replace(/\[\[([^\]]*?)\]\]/g, '<u>$1</u>') + '</p></div><button class="btn small" type="button" data-id="' + esc(r.id) + '">Use this</button></div>').join('');
       box.querySelectorAll('[data-id]').forEach(b => b.onclick = () => { const r = X.reads.find(x => x.id === b.dataset.id); if (!r) return;
-        segs = toSegs(r.text); g.extras = r.extras.slice(); g.topic = key; if (!$('#gf-title').value.trim()) $('#gf-title').value = r.title; mode = 'gaps'; err(''); drawAll();
+        segs = toSegs(r.text); g.extras = r.extras.slice(); suggestionTopic = g.topic = key; sugg = []; if (!$('#gf-title').value.trim()) $('#gf-title').value = r.title; mode = 'gaps'; err(''); drawAll();
         $('#gf-text').scrollIntoView({block: 'start', behavior: 'smooth'}); });
     }).catch(() => { box.innerHTML = '<p class="err">Couldn\'t load the paragraphs. Check your internet connection.</p>'; });
   };
@@ -1474,12 +1503,10 @@ function gfEdit(id){
   const drawExtras = () => {
     const box = $('#gf-extras');
     if (!segs) { box.innerHTML = ''; return; }
-    const topics = TOPICS.filter(t => !t.only);
-    if (!g.topic) g.topic = (cfgNow().topics.find(t => topics.some(x => x.key === t))) || topics[0].key;
     box.innerHTML = '<h2>Extra words for the word bank</h2><p class="note">Words that fit no gap, so the last gap isn\'t a giveaway. Two or three is usually enough.</p>' +
       '<div class="gf-chips">' + (g.extras || []).map((w, k) => '<span class="gf-chip">' + esc(w) + '<button type="button" data-k="' + k + '" aria-label="Take out ' + esc(w) + '">×</button></span>').join('') +
         '<span class="gf-add"><input type="text" id="gf-word" maxlength="40" placeholder="Type a word"><button class="btn small" type="button" id="gf-addb">Add</button></span></div>' +
-      '<div class="gf-sugg"><span class="note">Suggestions from</span><select class="small" id="gf-stopic">' + topics.map(t => '<option value="' + t.key + '"' + (t.key === g.topic ? ' selected' : '') + '>' + esc(t.name) + '</option>').join('') + '</select>' +
+      '<div class="gf-sugg"><label class="note" for="gf-stopic">Suggestions from</label><select class="small" id="gf-stopic"></select>' +
         '<span id="gf-slist" class="gf-chips"></span><button class="btn small alt" type="button" id="gf-more">🎲 Others</button></div>';
     box.querySelectorAll('.gf-chip button').forEach(b => b.onclick = () => { g.extras.splice(+b.dataset.k, 1); drawExtras(); drawPrev(); });
     const add = w => { w = String(w || '').trim(); if (!w) return; if ((g.extras || []).some(x => x.toLowerCase() === w.toLowerCase())) return;
@@ -1487,16 +1514,17 @@ function gfEdit(id){
       err(''); g.extras = (g.extras || []).concat(w); sugg = sugg.filter(x => x.toLowerCase() !== w.toLowerCase()); drawExtras(); drawPrev(); const i = $('#gf-word'); if (i) i.focus(); };
     $('#gf-addb').onclick = () => add($('#gf-word').value);
     $('#gf-word').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); add($('#gf-word').value); } };
-    $('#gf-stopic').onchange = () => { g.topic = $('#gf-stopic').value; sugg = []; drawSugg(add); };
+    suggestionTopic = sourceOptions($('#gf-stopic'), suggestionTopic);
+    $('#gf-stopic').onchange = () => { suggestionTopic = g.topic = $('#gf-stopic').value; sugg = []; drawSugg(add); };
     $('#gf-more').onclick = () => { sugg = []; drawSugg(add); };
     drawSugg(add);
   };
   // Suggestions: words from the topic, the same kind of word as the gaps (noun, verb…) where the word list says
   const drawSugg = add => {
-    const box = $('#gf-slist'), key = g.topic; if (!box) return;
+    const box = $('#gf-slist'), key = suggestionTopic; if (!box || !key) return;
     if (sugg.length) return paint();
     box.innerHTML = '<span class="note">…</span>';
-    dataFor([key]).then(D => { if (g.topic !== key || !segs) return; const T = D[key]; if (!T) return;
+    dataFor([key]).then(D => { if (!box.isConnected || suggestionTopic !== key || !segs) return; const T = D[key]; if (!T) return;
       const gw = segs.filter(x => x.t === 'g').map(x => x.s.toLowerCase()), have = new Set(gw.concat((g.extras || []).map(x => x.toLowerCase())));
       const stem = w => w.replace(/(ing|ed|es|s)$/, '');
       const pos = new Set(T.words.filter(w => gw.some(x => x === w.w.toLowerCase() || stem(x) === stem(w.w.toLowerCase()))).map(w => w.pos).filter(Boolean));
@@ -1523,10 +1551,18 @@ function gfEdit(id){
     if (!nGaps()) { err('Click at least one word to make it a gap.'); return null; }
     const text = fromSegs(segs).trim();
     const out = Object.assign(g, {id: g.id || uid(), title: $('#gf-title').value.trim() || text.replace(/\[\[|\]\]/g, '').split(/\s+/).slice(0, 6).join(' ') + '…', text, created: g.created || Date.now()});
+    if (!out.topic) out.topic = suggestionTopic;
     saveGapfill(out); C.touch(); return out;
   };
   $('#gf-save').onclick = () => { if (doSave()) location.hash = '#/starters/gapfill'; };
   $('#gf-use').onclick = () => { const s = doSave(); if (s) useInStarter(s.id); };
+  subjectPicker.watch($('.gf-form'), () => {
+    if ($('#gf-topic')) { bank.topic = sourceOptions($('#gf-topic'), bank.topic); drawResults(); }
+    if ($('#gf-stopic')) {
+      const draft = $('#gf-word').value;
+      sugg = []; drawExtras(); $('#gf-word').value = draft;
+    }
+  });
   drawAll();
 }
 })();

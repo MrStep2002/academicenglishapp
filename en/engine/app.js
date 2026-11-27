@@ -395,8 +395,9 @@ const P = (function(){
       S.words.forEach(w=>{ const s=(data.words[w.id]||{}).s||0; if(s>=4) known++; else if(s>=2) fam++; else if(s>=1) learn++; });
       t.words={total:S.words.length, known, fam, learn};
       // Points: only right answers earn them (level of the item, or the side's starting level if it has none)
+      const noPoints=item?.noPoints;   // Recall after a review still records progress, with no award or deduction
       let pts=0;
-      if(ok){ const band=d==null ? (zhSide?2:3) : Math.max(1, Math.min(5, Math.floor(d))), row=POINTS[POINT_KIND[game]||'word'];
+      if(ok && !noPoints){ const band=d==null ? (zhSide?2:3) : Math.max(1, Math.min(5, Math.floor(d))), row=POINTS[POINT_KIND[game]||'word'];
         pts=row[band-1]; if(item && item.qs>1) pts=Math.ceil(pts/item.qs);
         if(item && item.bonus>0) pts+=Math.round(item.bonus);   // Recall's speed bonus (10 Nov 2026)
         t.pts=(t.pts||0)+pts; }
@@ -404,7 +405,7 @@ const P = (function(){
       if(zhSide && !classRun){ const r=store.get('zhrecent', []); r.push(ok?1:0); store.set('zhrecent', r.slice(-20)); }   // pace of new words (zhPace)   // the Chinese side has its own level-up message (zhPoolWords)
       if(classRun) classCount(ok);   // a class game: +1 / -1
       else if(inCircuit && window.AEA_CIRCUIT) AEA_CIRCUIT.count(PAGE, ok, pts);
-      if(window.AEA_POINTS) earned(AEA_POINTS.record(SIDE, pts, ok));
+      if(window.AEA_POINTS && !noPoints) earned(AEA_POINTS.record(SIDE, pts, ok));
     }catch(e){ console.warn('Progress not saved:', e); }
   };
   // The student's rating for this topic (or their overall level, or the side's starting level), and whether it is known yet
@@ -534,7 +535,8 @@ const clearTimers = () => { timers.forEach(clearTimeout); timers=[]; };
 // Since content/ was split into subject folders (11 Nov 2026: content/media/advertising/, content/english/reading-comprehension/…)
 // the subject folder is not part of it, so reports and removed questions from before still match: a topic page's TOPIC
 // is its folder's name ("advertising"), a passage page's is the folder and file ("reading-comprehension/big-idea").
-const TOPIC = (()=>{ const parts=String(CFG.content||CFG.reading||'').replace(/\/+$/,'').split('/').filter(Boolean), i=parts.indexOf('content');
+// data-topic preserves a topic's report identity when its content folder is renamed.
+const TOPIC = CFG.topic || (()=>{ const parts=String(CFG.content||CFG.reading||'').replace(/\/+$/,'').split('/').filter(Boolean), i=parts.indexOf('content');
   if(i<0 || i===parts.length-1) return '';
   return CFG.content ? parts[parts.length-1] : parts.slice(-2).join('/').replace(/\.csv$/,''); })();
 const REPORT_MAX = 5, HID_KEY = 'aeaHidden', REP_KEY = 'aeaReports', DEV_KEY = 'aeaDevice';
@@ -2459,24 +2461,74 @@ function playRecall(){
       side.innerHTML=`<section class="cr-q cr-notes mem-q"><p class="cr-k">From memory</p>
         <p class="question">${esc(r.q || `Which ${r.count===1?'statement is':`${r.count} statements are`} true of the passage?`)}</p>
         <div class="opts long notes">${order.map((i,k)=>`<button class="opt" type="button" data-i="${i}" aria-pressed="false"><kbd>${k+1}</kbd><span>${esc(r.opts[i])}</span></button>`).join('')}</div>
-        <div class="next-row check-row"><span class="pick-n">0 of ${r.count} chosen</span><button class="btn" type="button" id="check" disabled>Check</button></div><div class="fb"></div></section>`;
-      const sec=side.querySelector('.cr-q'), btns=[...sec.querySelectorAll('.opt')], chk=sec.querySelector('#check'), pn=sec.querySelector('.pick-n'); let done=false;
+        <div class="next-row check-row recall-actions">
+          <span class="pick-n">0 of ${r.count} chosen</span>
+          <button class="btn alt" type="button" id="recall-remove">Remove two answers</button>
+          <button class="btn alt" type="button" id="recall-review" aria-describedby="recall-review-note">10 second review</button>
+          <button class="btn" type="button" id="check" disabled>Check</button>
+          <p class="mem-note" id="recall-review-note" role="status">Reviewing makes this question worth 0 points.</p>
+        </div><div class="fb"></div></section>`;
+      const sec=side.querySelector('.cr-q'), chk=sec.querySelector('#check'), pn=sec.querySelector('.pick-n');
+      const remove=sec.querySelector('#recall-remove'), review=sec.querySelector('#recall-review');
+      const reviewNote=sec.querySelector('#recall-review-note'), passage=card.querySelector('.mem-pass');
+      let btns=[...sec.querySelectorAll('.opt')], done=false, reviewed=false;
+      const wrongBtns=btns.filter(b=>!r.right.includes(+b.dataset.i)).slice(0,2);
+      remove.disabled=wrongBtns.length<2;
+      const syncPicked=()=>{
+        pn.textContent=`${picked.size} of ${r.count} chosen`;
+        chk.disabled=picked.size!==r.count;
+      };
       const toggle=b=>{ if(done) return; const i=+b.dataset.i;
         if(picked.has(i)) picked.delete(i); else { if(picked.size>=r.count) return; picked.add(i); }
-        b.setAttribute('aria-pressed', picked.has(i)); pn.textContent=`${picked.size} of ${r.count} chosen`; chk.disabled=picked.size!==r.count; };
+        b.setAttribute('aria-pressed', picked.has(i)); syncPicked(); };
+      remove.onclick=()=>{
+        if(done || remove.disabled) return;
+        wrongBtns.forEach(b=>{ picked.delete(+b.dataset.i); b.remove(); });
+        btns=btns.filter(b=>!wrongBtns.includes(b));
+        btns.forEach((b,i)=>{ b.querySelector('kbd').textContent=i+1; });
+        syncPicked();
+        if(document.activeElement===remove) btns[0].focus({preventScroll:true});
+        remove.disabled=true;
+      };
+      review.onclick=()=>{
+        if(done || reviewed) return;
+        reviewed=true;
+        if(document.activeElement===review) btns[0].focus({preventScroll:true});
+        review.disabled=true;
+        passage.classList.remove('covered');
+        reviewNote.textContent='Passage shown for 10 seconds. This question is worth 0 points.';
+        passage.scrollIntoView({block:'nearest'});
+        const end=performance.now()+10000;
+        const tick=()=>{
+          if(done || !card.isConnected) return;
+          const ms=end-performance.now();
+          if(ms<=0){
+            passage.classList.add('covered');
+            review.textContent='10 second review';
+            reviewNote.textContent='Review ended. This question is worth 0 points.';
+            return;
+          }
+          review.textContent=`Review: ${Math.ceil(ms/1000)}s`;
+          later(tick, Math.min(1000, ms));
+        };
+        tick();
+      };
       const check=()=>{ if(done || picked.size!==r.count) return; done=true; sec.querySelector('.check-row').remove();
         const got=[...picked].filter(i=>r.right.includes(i)).length, ok=got===r.count;
         btns.forEach(b=>{ const i=+b.dataset.i, good=r.right.includes(i); b.disabled=true; b.classList.add(picked.has(i) ? (good?'ok':'no') : (good?'missed':'dim')); });
         memReveal(card);
         const why=r.why ? `<div class="why">${r.why.split(/\n\s*\n/).map(p=>`<p>${rich(p.trim()).replace(/\n/g,'<br>')}</p>`).join('')}</div>` : '';
-        const fb=sec.querySelector('.fb'), line=memBonusLine(bonus, secs, ok ? bonus : 0, `The speed bonus (+${bonus}) needs every statement right.`);
+        const fb=sec.querySelector('.fb'), line=reviewed
+          ? '<span class="mem-sum">0 points because you used the 10-second review.</span>'
+          : memBonusLine(bonus, secs, ok ? bonus : 0, `The speed bonus (+${bonus}) needs every statement right.`);
         ok ? fbOk(fb, line+why) : fbNo(fb, '', `<span>You found ${got} of ${r.count}. The ones with a dashed green border were missed. The passage is shown again.</span>${line}${why}`);
-        const item={id:r.id, level:r.level, bonus: ok ? bonus : 0};
+        const item={id:r.id, level:r.level, bonus: ok && !reviewed ? bonus : 0, noPoints:reviewed};
         if(ok) st.hit(item); else { st.miss(item); deck.retry(r); }
         passageDone(fb, ok?1:0, 1, ok ? (r.count===1 ? 'You remembered it.' : `You remembered all ${r.count}.`) : '');
         manualNext(card, step, 'Next passage →'); const row=card.querySelector(':scope > .next-row'); if(row) sec.appendChild(row); };
       btns.forEach(b=>b.onclick=()=>toggle(b)); chk.onclick=check;
-      keyHandler=e=>{ const k=parseInt(e.key,10); if(k>=1 && k<=btns.length) toggle(btns[k-1]); else if(e.key==='Enter'){ e.preventDefault(); check(); } };
+      keyHandler=e=>{ const k=parseInt(e.key,10); if(k>=1 && k<=btns.length) toggle(btns[k-1]);
+        else if(e.key==='Enter' && e.target!==remove && e.target!==review){ e.preventDefault(); check(); } };
       sec.scrollIntoView({block:'nearest', behavior:'smooth'});
     });
   };
@@ -2891,9 +2943,9 @@ function partialCredit(game, item, right, wrong, parts){
 // goes on until a wrong word ends it (1 Nov 2026, teacher; see playCheeseRun). On the English topic menus in the Games row since 31 Oct (teacher), after General knowledge and Save the mouse.
 const ARCADE = [
   // Cheese Run (11 Nov 2026, teacher): Word Snake redone with the site's mouse and words on cheese (key 'snake' until 11 Nov)
-  {key:'cheeserun', name:'Cheese Run', zh:'奶酪快跑', blurb:'Steer the mouse to the cheese with the word that matches the meaning. One wrong bite ends it.', items:()=>pick(S.words), min:6, run:()=>playCheeseRun()},
+  {key:'cheeserun', name:'Cheese Run', zh:'奶酪快跑', blurb:'Match the word to its meaning.<br>Steer the mouse to that cheese.', items:()=>pick(S.words), min:6, run:()=>playCheeseRun()},
   // Mouse Dash (11 Nov 2026, teacher): the mouse runs along the wall; jump the wrong words, run through the right one
-  {key:'mousedash', name:'Mouse Dash', zh:'小老鼠冲刺', blurb:'Run through the word that matches the meaning and jump over the others. One slip ends it.', items:()=>pick(S.words), min:6, run:()=>playMouseDash()},
+  {key:'mousedash', name:'Mouse Dash', zh:'小老鼠冲刺', blurb:'Run through the matching word.<br>Jump over the rest.', items:()=>pick(S.words), min:6, run:()=>playMouseDash()},
   {key:'whack', name:'Whack-a-word', zh:'单词打地鼠', blurb:'Words pop up from holes. Tap the one that matches the meaning.', items:()=>pick(S.words), min:6, run:()=>playWhack()},
   {key:'invaders', name:'Word Invaders', zh:'单词入侵者', blurb:'Words march down the screen. Shoot the one that fits the meaning.', items:()=>pick(S.words), min:6, run:()=>playInvaders()}
 ];
@@ -3923,10 +3975,10 @@ const ZH_COLS = [
   {key:'games',     name:'Games',     zh:'游戏', games:['zhmouse', 'cheeserun', 'mousedash', 'zhwordsearch', 'zhcrossword']}
 ];
 const ZH_SOON = {translate:['Translation','翻译'], wordsearch:['Wordsearch','单词搜索']};
-const ZH_CHEESERUN = {key:'cheeserun', type:'arcade', name:'Cheese Run', zh:'奶酪快跑', blurb:'Steer the mouse to the cheese with the word that matches the meaning. One wrong bite ends it.',
-  zhBlurb:'带小老鼠去吃写着正确单词的奶酪，咬错一口就结束。', min:6, run:()=>playCheeseRun()};   // Cheese Run (was Word Snake, 11 Nov 2026)
-const ZH_MOUSEDASH = {key:'mousedash', type:'arcade', name:'Mouse Dash', zh:'小老鼠冲刺', blurb:'Run through the word that matches the meaning and jump over the others. One slip ends it.',
-  zhBlurb:'冲过和意思相符的单词，跳过其他单词。一步走错就结束。', min:6, run:()=>playMouseDash()};   // Mouse Dash (11 Nov 2026)
+const ZH_CHEESERUN = {key:'cheeserun', type:'arcade', name:'Cheese Run', zh:'奶酪快跑', blurb:'Match the word to its meaning.<br>Steer the mouse to that cheese.',
+  zhBlurb:'找出和释义相符的单词。<br>带小老鼠去吃那块奶酪。', min:6, run:()=>playCheeseRun()};   // Cheese Run (was Word Snake, 11 Nov 2026)
+const ZH_MOUSEDASH = {key:'mousedash', type:'arcade', name:'Mouse Dash', zh:'小老鼠冲刺', blurb:'Run through the matching word.<br>Jump over the rest.',
+  zhBlurb:'冲过和意思相符的单词。<br>跳过其他单词。', min:6, run:()=>playMouseDash()};   // Mouse Dash (11 Nov 2026)
 // The arcade games on the Chinese topic page's Games column (they are not in ZH_GAMES)
 const ZH_ARCADE = {cheeserun:ZH_CHEESERUN, mousedash:ZH_MOUSEDASH};
 // A Chinese-version game needs at least 4 words in the word bank at the chosen level (Match the meaning 6, the challenges 8,
