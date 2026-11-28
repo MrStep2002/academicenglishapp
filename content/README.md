@@ -349,10 +349,14 @@ expensive jewellery.` / `She is drinking champagne.` / `She is eating caviar.` W
 
 - **text**: a paragraph. Each mistake is written `[wrong|right|why]`:
   `The magazine cover [show|shows|'The cover' is singular, so add -s.] a young woman.`
-- Everything inside the brackets is one tap for the student. So when the mistake is a **missing word**, put the words on
-  both sides of the gap inside the brackets: `encourages [visitors stay|visitors to stay|encourage + person + to + verb.] longer.`
-  (Bracketing only `stay` means a student who taps `visitors` is marked wrong.) The same goes for an extra word:
-  `[beside of|beside|…]`, and for any mistake that is more than one word: `[more big|bigger|…]`.
+- Every word is a separate button, including words inside the brackets. Brackets identify one grammatical error, not a visible group.
+- Mark only the words that need changing: `Residents [has|have|The plural subject takes 'have'.]` and
+  `to [assesses|assess|Use the base form after 'to'.]`. Unchanged context inside older markup is ignored when scoring.
+- When a correction changes two linked words, such as `before [to choose|choosing|Use the -ing form after 'before'.]`,
+  either word (or both) counts as finding that one error. Unrelated correct words still count as false selections.
+- For a missing word, mark the gap's context: `[visitors stay|visitors to stay|Use 'to' before the verb.]`.
+  Either adjacent word is accepted. Older markup such as `[stay|to stay|Use 'to' before the verb.]` also accepts the preceding word.
+- For an extra word, use `[beside of|beside|Remove 'of'.]`, which accepts only the extra `of`.
 
 ### tf.csv (True or false)
 

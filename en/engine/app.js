@@ -1855,19 +1855,60 @@ function playBuild(){
 }
 
 // ---------- GRAMMAR: Spot the error ----------
-function parseErrors(text){
-  const out=[], re=/\[([^\]|]+)\|([^\]|]+)\|([^\]]+)\]|([^\s\[]+)/g; let m;
-  while((m=re.exec(text))){
-    if(m[1]){ out.push({text:m[1], err:{right:m[2], why:m[3]}}); continue; }
-    const w=m[4], lead=w.match(/^[^\w'’]+/), trail=w.match(/[^\w'’%°]+$/);
-    const core=w.replace(/^[^\w'’]+/,'').replace(/[^\w'’%°]+$/,'');
-    if(!core){ out.push({text:w, punct:true}); continue; }
-    if(lead) out.push({text:lead[0], punct:true, glue:true});
-    out.push({text:core});
-    if(trail) out.push({text:trail[0], punct:true});
+// Keep word rendering separate from grammatical errors: an error may accept
+// several individual words, but it still counts as one mistake.
+function parseErrorTargets(text){
+  const tokens=[], errors=[];
+  const split=value=>value.match(/\s+|\p{N}+(?:[.,:]\p{N}+)*|[\p{L}\p{N}]+(?:['’‐‑-][\p{L}\p{N}]+)*|[^\s\p{L}\p{N}]+/gu)||[];
+  const word=i=>/[\p{L}\p{N}]/u.test(tokens[i]||'');
+  const append=value=>{
+    const start=tokens.length;
+    tokens.push(...split(value));
+    return Array.from({length:tokens.length-start},(_,i)=>start+i).filter(i=>/\S/.test(tokens[i]));
+  };
+  const pattern=/\[([^\]|]+)\|([^\]|]+)\|([^\]]+)\]/g;
+  let cursor=0;
+  for(const match of text.matchAll(pattern)){
+    append(text.slice(cursor,match.index));
+    const start=tokens.length, indices=append(match[1]), end=tokens.length;
+    const wrong=indices.map(i=>tokens[i]), right=split(match[2]).filter(part=>/\S/.test(part));
+    let first=0, last=wrong.length, rightLast=right.length;
+    while(first<last && first<rightLast && wrong[first]===right[first])first++;
+    while(last>first && rightLast>first && wrong[last-1]===right[rightLast-1]){last--;rightLast--;}
+    let targets=indices.slice(first,last).filter(word);
+    // A punctuation correction belongs to its adjacent marked word.
+    if(first!==last && !targets.length){
+      const adjacent=indices.slice(0,first).reverse().find(word)??indices.slice(last).find(word);
+      targets=adjacent==null?[]:[adjacent];
+    }
+    errors.push({wrong:match[1],right:match[2],why:match[3],start,end,
+      targets,gap:first===last?{before:indices[first-1]??start-1,after:indices[first]??end}:null});
+    cursor=match.index+match[0].length;
   }
-  return out;
+  append(text.slice(cursor));
+  // An omitted word has no button. Accept either side of its gap, including
+  // older content that marked only the following (or preceding) word.
+  for(const error of errors){
+    if(!error.gap)continue;
+    let before, after;
+    for(let i=error.gap.before;i>=0;i--)if(word(i)){before=i;break;}
+    for(let i=error.gap.after;i<tokens.length;i++)if(word(i)){after=i;break;}
+    error.targets=[before,after].filter(i=>i!=null && word(i) &&
+      !errors.some(other=>other!==error && i>=other.start && i<other.end));
+    // The original marked word remains usable if two errors touch.
+    if(!error.targets.length)error.targets=Array.from({length:error.end-error.start},(_,i)=>error.start+i).filter(word);
+  }
+  return {tokens,errors};
 }
+
+function scoreErrorSelections(groups, selections){
+  const marked=new Set(Array.from(selections,String));
+  const accepted=new Set(groups.flat().map(String));
+  const found=groups.map((group,i)=>group.some(target=>marked.has(String(target)))?i:-1).filter(i=>i>=0);
+  const falseMarks=[...marked].filter(target=>!accepted.has(target));
+  return {found,falseMarks,ok:found.length===groups.length && falseMarks.length===0};
+}
+
 function playErr(){
   const game=GAMES.find(g=>g.key==='error'), items=game.items(), deck=Deck(items), st=Stats('error');
   let showCount=store.get('errCount',true);
@@ -1878,9 +1919,8 @@ function playErr(){
   let current=null;
   lab.querySelector('input').onchange=e=>{ showCount=e.target.checked; store.set('errCount',showCount); if(current) current(); };
   const step=()=>{
-    const it=deck.next(), toks=parseErrors(it.text), marked=new Set(), nErr=toks.filter(t=>t.err).length;
-    const html=toks.map((t,i)=>{ const prev=toks[i-1]; const sp=(i===0||(t.punct&&!t.glue)||(prev&&prev.glue))?'':' ';
-      return sp+(t.punct?`<span class="punct">${esc(t.text)}</span>`:`<button class="tok" data-i="${i}">${esc(t.text)}</button>`); }).join('');
+    const it=deck.next(), {tokens:toks,errors}=parseErrorTargets(it.text), marked=new Set(), nErr=errors.length;
+    const html=toks.map((text,i)=>/[\p{L}\p{N}]/u.test(text)?`<button class="tok" data-i="${i}" aria-pressed="false">${esc(text)}</button>`:esc(text)).join('');
     const card=showCard(`<p class="instr">${esc(it.title||'Spot the error')} · <span id="errHint"></span></p>
       <div class="errtext">${html}</div>
       <div class="next-row check-row"><button class="btn" id="check">Check</button></div><div class="fb"></div>`);
@@ -1888,42 +1928,42 @@ function playErr(){
     const upd=()=>{ if(checked) return; hint.textContent=showCount?`There ${nErr===1?'is 1 error':'are '+nErr+' errors'}. Tap each one.`:'Tap every word that is wrong.'; btn.textContent=`Check (${marked.size} marked)`; };
     current=upd; upd();
     card.querySelectorAll('.tok').forEach(b=>b.onclick=()=>{ if(checked) return; const i=+b.dataset.i;
-      if(marked.has(i)){ marked.delete(i); b.classList.remove('t-marked'); } else { marked.add(i); b.classList.add('t-marked'); } upd(); });
-    // partial: the Daily Circuit's time is up. If the student has tapped anything, the paragraph is marked as it stands;
-    // a paragraph they had not finished is not held against them (see partialCredit)
+      if(marked.has(i)){ marked.delete(i); b.classList.remove('t-marked'); } else { marked.add(i); b.classList.add('t-marked'); }
+      b.setAttribute('aria-pressed',String(marked.has(i))); upd(); });
+    // The Daily Circuit scores the errors found when time runs out, once per error.
     const check=(partial)=>{
       if(checked || (partial && !marked.size)) return; checked=true;
-      const errIdx=toks.map((t,i)=>t.err?i:-1).filter(i=>i>=0);
-      // A missing word written only on the word after the gap ([stay|to stay|…]) also counts when the student taps the word
-      // before it (and the other way round), since either word marks the gap. New content puts both words in the brackets.
-      const near=i=>{ const t=toks[i], w=t.text.toLowerCase().trim(), r=t.err.right.toLowerCase().trim(), step=r.endsWith(' '+w) ? -1 : r.startsWith(w+' ') ? 1 : 0;
-        if(!step) return -1;
-        for(let j=i+step; j>=0 && j<toks.length; j+=step){ if(toks[j].punct) continue; return toks[j].err ? -1 : j; }
-        return -1; };
-      const viaNear=new Set(), hit=i=>{ if(marked.has(i)) return true; const j=near(i); if(j>=0 && marked.has(j)){ viaNear.add(j); return true; } return false; };
-      const got=new Set(errIdx.filter(hit));
-      const found=got.size, falseMarks=[...marked].filter(i=>!toks[i].err && !viaNear.has(i)).length;
-      const ok=found===errIdx.length && falseMarks===0;
-      card.querySelectorAll('.tok').forEach(b=>{ const i=+b.dataset.i, t=toks[i]; b.disabled=true; b.classList.remove('t-marked');
-        if(t.err){ b.classList.add(got.has(i)?'t-found':'t-missed'); b.innerHTML=`<s>${esc(t.text)}</s> <ins>${esc(t.err.right)}</ins>`; }
-        else if(viaNear.has(i)) b.classList.add('t-near');
-        else if(marked.has(i)) b.classList.add('t-false'); });
+      const result=scoreErrorSelections(errors.map(error=>error.targets),marked), got=new Set(result.found);
+      const found=got.size, falseMarks=result.falseMarks.length, ok=result.ok;
+      // Grouped correction displays are safe after checking. Before checking,
+      // every word has exactly the same independent button and styling.
+      const starts=new Map(errors.map((error,i)=>[error.start,{error,i}]));
+      let feedbackText='';
+      for(let i=0;i<toks.length;i++){
+        const entry=starts.get(i);
+        if(entry){
+          const {error,i:k}=entry;
+          feedbackText+=`<button type="button" class="tok ${got.has(k)?'t-found':'t-missed'}" disabled><s>${esc(error.wrong)}</s> <ins>${esc(error.right)}</ins></button>`;
+          i=error.end-1;
+        }else if(result.falseMarks.includes(String(i))){
+          feedbackText+=`<button type="button" class="tok t-false" disabled>${esc(toks[i])}</button>`;
+        }else feedbackText+=esc(toks[i]);
+      }
+      card.querySelector('.errtext').innerHTML=feedbackText;
       card.querySelector('.check-row').remove();
-      const list=errIdx.map(i=>{ const t=toks[i]; return `<li class="${got.has(i)?'got':'miss'}"><span><s>${esc(t.text)}</s> → <b>${esc(t.err.right)}</b></span><span class="why">${esc(t.err.why)}</span></li>`; }).join('');
-      // Nearly (8 Nov 2026, teacher: "A 'Nearly' would seem fairer"): at least as many right as wrong
-      const wrongN=errIdx.length-found+falseMarks, nearly=!ok && found>0 && found>=wrongN;
+      const list=errors.map((error,i)=>`<li class="${got.has(i)?'got':'miss'}"><span><s>${esc(error.wrong)}</s> → <b>${esc(error.right)}</b></span><span class="why">${esc(error.why)}</span></li>`).join('');
+      const wrongN=nErr-found+falseMarks, nearly=!ok && found>0 && found>=wrongN;
       const marks=falseMarks ? ` You also marked ${falseMarks} correct word${falseMarks>1?'s':''} as wrong.` : '';
-      const verdict=ok ? 'All found.' : `${nearly?'Nearly!':'Not quite.'} You found ${found} of ${errIdx.length}.${marks}`;
+      const verdict=ok ? 'All found.' : `${nearly?'Nearly!':'Not quite.'} You found ${found} of ${nErr}.${marks}`;
       card.querySelector('.fb').innerHTML=`<div class="feedback ${ok?'ok':nearly?'near':'no'}"><span class="verdict">${verdict}</span><ul class="errlist">${list}</ul></div>`;
-      if(partial && !ok){ partialCredit('error', it, found, falseMarks, errIdx.length); return; }
-      // Scored like Complete the text (8 Nov 2026, teacher): each error is one answer (found: right; missed: wrong), and so
-      // is each correct word marked as wrong; the paragraph's points are shared between its errors
-      const part=k=>({id:it.id+'#'+(k+1), level:it.level, qs:errIdx.length});
-      errIdx.forEach((i,k)=>{ if(got.has(i)) st.hit(part(k)); else st.miss(part(k)); });
-      for(let f=0; f<falseMarks; f++) st.miss({id:it.id, level:it.level, qs:errIdx.length});
+      if(partial && !ok){ partialCredit('error', it, found, falseMarks, nErr); return; }
+      // Two accepted words in one error still earn only one answer's points.
+      const part=k=>({id:it.id+'#'+(k+1), level:it.level, qs:nErr});
+      errors.forEach((error,k)=>{ if(got.has(k)) st.hit(part(k)); else st.miss(part(k)); });
+      for(let f=0; f<falseMarks; f++) st.miss({id:it.id, level:it.level, qs:nErr});
       listenReveal(card);
       if(ok){ autoNext(card, step); return; }
-      lastMiss={game:'error', item:it};   // a report is about the whole paragraph
+      lastMiss={game:'error', item:it};
       deck.retry(it); manualNext(card, step);
     };
     btn.onclick=()=>check(); keyHandler=e=>{ if(e.key==='Enter'){ e.preventDefault(); check(); } };
