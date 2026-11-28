@@ -15,6 +15,9 @@
 const SRC = (document.currentScript && document.currentScript.src) || '';
 const ROOT = SRC ? SRC.replace(/en\/engine\/account\.js([?#].*)?$/, '') : location.origin + '/';
 const ACCT = 'aea:account', GUEST = 'aea:guest:', EVERY = 15000;
+// Shared pages resolve their edition in the head. Subject pages live under en/ or zh/.
+const section = location.pathname.slice(new URL(ROOT, location.href).pathname.length).split('/')[0];
+const chineseEdition = (document.documentElement.dataset.siteSide || section) === 'zh';
 const api = () => { let a = ''; try{ a = localStorage.getItem('aea:api') || ''; }catch(e){} return (a || 'https://api.academicenglishapp.com').replace(/\/+$/, ''); };
 const isSynced = k => /^aea:/.test(k) && !/^aea:(account|guest:|api|sync)/.test(k);
 const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -125,13 +128,14 @@ async function logout(){
 }
 
 // ----- the button next to the points bar -----
+const label = (en, zh) => chineseEdition ? `<span class="t-en">${en}</span><span class="t-zh" lang="zh">${zh}</span>` : en;
 function setState(s){ state = s; render(); }
-function chip(side){
-  const a = account(), zh = side === 'zh' || side === 'maths';   // maths pages have the language switch too (27 Oct)
+function chip(){
+  const a = account();
   const from = encodeURIComponent(location.pathname + location.search + location.hash);
   const href = ROOT + 'login/index.html?from=' + from;
-  if(!a) return `<a class="acct-chip" href="${href}">${zh ? '<span class="t-en">Log in</span><span class="t-zh" lang="zh">登录</span>' : 'Log in'}</a>`;
-  if(!a.token) return `<a class="acct-chip warn" href="${href}">${zh ? '<span class="t-en">Log in again</span><span class="t-zh" lang="zh">重新登录</span>' : 'Log in again'}</a>`;
+  if(!a) return `<a class="acct-chip" href="${href}">${label('Log in', '登录')}</a>`;
+  if(!a.token) return `<a class="acct-chip warn" href="${href}">${label('Log in again', '重新登录')}</a>`;
   // Logged in: the name opens My progress, which also has the Log out button
   const tip = (state === 'offline' ? 'Offline: your progress is saved on this device and goes to your account when you are back online.'
     : 'Logged in as ' + a.name + '. Your progress is saved to your account.') + ' Open My progress (log out there).';
@@ -141,34 +145,17 @@ function chip(side){
 function panel(){
   const a = account(), from = encodeURIComponent(location.pathname + location.search);
   const login = ROOT + 'login/index.html?from=' + from;
-  if(document.documentElement.hasAttribute('data-ui')) return panelOne(a, login);
-  if(a && a.token) return `<div class="acct-panel"><div class="acct-txt"><p class="acct-k">Your account 你的账户</p>` +
-    `<p class="acct-who"><b>${esc(a.name)}</b>${a.className ? ' · Class ' + esc(a.className) : ''}</p>` +
-    `<p class="acct-note">Your progress is saved to your account, so you can carry on from any computer or phone. On a shared computer, log out when you finish. ` +
-    `<span lang="zh">进度保存在你的账户里。在公用电脑上，结束后请退出。</span></p></div>` +
-    `<button class="acct-btn" type="button" data-acct-out>Log out 退出</button></div>`;
-  if(a) return `<div class="acct-panel"><div class="acct-txt"><p class="acct-k">Your account 你的账户</p><p class="acct-who"><b>${esc(a.name)}</b></p>` +
-    `<p class="acct-note">Please log in again to keep saving your progress to your account. <span lang="zh">请重新登录。</span></p></div>` +
-    `<a class="acct-btn" href="${login}">Log in again 重新登录</a></div>`;
-  return `<div class="acct-panel"><div class="acct-txt"><p class="acct-k">Your account 你的账户</p>` +
-    `<p class="acct-note">You are not logged in, so your progress is saved on this device only. Log in with the name and password from your teacher to carry on from any device. ` +
-    `<span lang="zh">登录后，在任何设备上都可以继续。</span></p></div><a class="acct-btn" href="${login}">Log in 登录</a></div>`;
-}
-// The same, one language at a time (My progress opened from the Chinese side, redesign stage 4, 8 Nov 2026: the English /
-// 中文 switch shows one)
-function panelOne(a, login){
-  const L = (en, zh) => `<span class="t-en">${en}</span><span class="t-zh" lang="zh">${zh}</span>`;
-  const k = `<p class="acct-k">${L('Your account', '你的账户')}</p>`;
+  const k = `<p class="acct-k">${label('Your account', '你的账户')}</p>`;
   if(a && a.token) return `<div class="acct-panel"><div class="acct-txt">${k}` +
-    `<p class="acct-who"><b>${esc(a.name)}</b>${a.className ? ' · ' + L('Class ' + esc(a.className), '班级 ' + esc(a.className)) : ''}</p>` +
-    `<p class="acct-note">${L('Your progress is saved to your account, so you can carry on from any computer or phone. On a shared computer, log out when you finish.', '进度保存在你的账户里，在任何电脑或手机上都可以继续。在公用电脑上，结束后请退出。')}</p></div>` +
-    `<button class="acct-btn" type="button" data-acct-out>${L('Log out', '退出')}</button></div>`;
+    `<p class="acct-who"><b>${esc(a.name)}</b>${a.className ? ' · ' + label('Class ' + esc(a.className), '班级 ' + esc(a.className)) : ''}</p>` +
+    `<p class="acct-note">${label('Your progress is saved to your account, so you can carry on from any computer or phone. On a shared computer, log out when you finish.', '进度保存在你的账户里，在任何电脑或手机上都可以继续。在公用电脑上，结束后请退出。')}</p></div>` +
+    `<button class="acct-btn" type="button" data-acct-out>${label('Log out', '退出')}</button></div>`;
   if(a) return `<div class="acct-panel"><div class="acct-txt">${k}<p class="acct-who"><b>${esc(a.name)}</b></p>` +
-    `<p class="acct-note">${L('Please log in again to keep saving your progress to your account.', '请重新登录，才能继续把进度保存到你的账户里。')}</p></div>` +
-    `<a class="acct-btn" href="${login}">${L('Log in again', '重新登录')}</a></div>`;
+    `<p class="acct-note">${label('Please log in again to keep saving your progress to your account.', '请重新登录，才能继续把进度保存到你的账户里。')}</p></div>` +
+    `<a class="acct-btn" href="${login}">${label('Log in again', '重新登录')}</a></div>`;
   return `<div class="acct-panel"><div class="acct-txt">${k}` +
-    `<p class="acct-note">${L('You are not logged in, so your progress is saved on this device only. Log in with the name and password from your teacher to carry on from any device.', '你还没有登录，所以进度只保存在这台设备上。用老师给你的用户名和密码登录，就可以在任何设备上继续。')}</p></div>` +
-    `<a class="acct-btn" href="${login}">${L('Log in', '登录')}</a></div>`;
+    `<p class="acct-note">${label('You are not logged in, so your progress is saved on this device only. Log in with the name and password from your teacher to carry on from any device.', '你还没有登录，所以进度只保存在这台设备上。用老师给你的用户名和密码登录，就可以在任何设备上继续。')}</p></div>` +
+    `<a class="acct-btn" href="${login}">${label('Log in', '登录')}</a></div>`;
 }
 function style(){
   if(document.getElementById('acct-style')) return;
@@ -201,20 +188,19 @@ function style(){
 // Put the button next to every points bar (game pages redraw theirs, so keep watching), or at the top right on pages without one
 function render(){
   if(!document.body) return;
-  const bars = document.querySelectorAll('[data-points-bar]');
+  const bars = document.querySelectorAll('[data-points-bar]'), accountChip = chip();
   Array.prototype.forEach.call(bars, bar=>{
     let wrap = bar.parentNode;
     if(!wrap.classList || !wrap.classList.contains('acct-wrap')){
       wrap = document.createElement('span'); wrap.className = 'acct-wrap';
       bar.parentNode.insertBefore(wrap, bar); wrap.appendChild(bar);
     }
-    const side = bar.getAttribute('data-points-bar') || 'en', html = chip(side);
-    put(wrap, html);
-    if(side === 'zh' || side === 'maths') uiSwitch(wrap);
+    put(wrap, accountChip);
+    if(chineseEdition) uiSwitch(wrap);
   });
   if(!bars.length){
     const top = document.querySelector('.topline');
-    if(top){ const side = /^zh/.test((location.pathname.slice(new URL(ROOT, location.href).pathname.length))) ? 'zh' : 'en'; put(top, chip(side)); }
+    if(top) put(top, accountChip);
   }
   // My progress page: the account panel under the heading
   const hero = document.querySelector('#app[data-only="progress"] .hero');
@@ -231,11 +217,11 @@ function render(){
 // ----- Chinese side: the English / 中文 switch (26 Oct). Instructions show in one language at a time: the pages put each
 // language in its own span (class t-en / t-zh) and the CSS hides the one not chosen, using <html data-ui="en|zh">.
 // The choice is kept in aea:ui-lang (so it is saved to the account too); Chinese until the student picks English.
-// A page can choose its own starting language: <html data-ui-default="en"> (the maths pages: English until the student picks 中文).
 // Each Chinese page also sets data-ui in its <head>, so the page never shows both languages while it loads.
 const UI = 'aea:ui-lang';
-const uiDefault = () => document.documentElement.getAttribute('data-ui-default') === 'en' ? 'en' : 'zh';
-const uiGet = () => { try{ const v=localStorage.getItem(UI); return v === 'en' || v === 'zh' ? v : uiDefault(); }catch(e){ return uiDefault(); } };
+function uiGet(){
+  try{ return localStorage.getItem(UI) === 'en' ? 'en' : 'zh'; }catch(e){ return 'zh'; }
+}
 function uiApply(l){
   document.documentElement.setAttribute('data-ui', l);
   document.querySelectorAll('.ui-sw button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.l === l ? 'true' : 'false'));
@@ -246,7 +232,9 @@ function uiSwitch(box){
     sw = document.createElement('span'); sw.className = 'ui-sw'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Instructions in English or Chinese 说明语言');
     sw.innerHTML = '<button type="button" data-l="en" lang="en" aria-pressed="false">EN</button><button type="button" data-l="zh" lang="zh" aria-pressed="false">中文</button>';
     sw.addEventListener('click', e=>{ const b = e.target.closest('button'); if(!b) return;
-      try{ localStorage.setItem(UI, b.dataset.l); }catch(err){} uiApply(b.dataset.l); });
+      try{ localStorage.setItem(UI, b.dataset.l); }catch(err){}
+      uiApply(b.dataset.l);
+    });
     box.insertBefore(sw, box.firstChild);
   }
   const l = uiGet(), on = sw.querySelector(`[data-l="${l}"]`);

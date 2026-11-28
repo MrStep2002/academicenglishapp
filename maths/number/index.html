@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-ui-default="en">
+<html lang="en" data-ui="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>/* The student's language (aea:ui-lang); until they choose: Chinese if they came from the Chinese side (?from=zh, kept for this tab), else English */
-try{var h=document.documentElement,f=new URLSearchParams(location.search).get('from');if(f==='en'||f==='zh')sessionStorage.setItem('aea:maths:from',f);f=sessionStorage.getItem('aea:maths:from');var l=localStorage.getItem('aea:ui-lang');if(f==='zh')h.setAttribute('data-ui-default','zh');h.setAttribute('data-ui',l==='zh'||l==='en'?l:(f==='zh'?'zh':'en'))}catch(e){document.documentElement.setAttribute('data-ui','en')}</script>
+<script src="../../en/engine/shared-side.js?v=2026-11-28a" data-maths></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -21,12 +20,12 @@ try{var h=document.documentElement,f=new URLSearchParams(location.search).get('f
 <!-- Maths tester (27 Oct 2026): the questions are made by ../engine/number.js; the games are in ../engine/maths.js -->
 <div class="wrap" id="app" data-topic="number" data-back="../index.html"></div>
 <noscript>These games need JavaScript switched on.</noscript>
-<script src="../../en/engine/points.js?v=2026-10-29b"></script>
-<script src="../../en/engine/account.js?v=2026-11-08v"></script>
+<script src="../../en/engine/points.js?v=2026-11-28a"></script>
+<script src="../../en/engine/account.js?v=2026-11-28a"></script>
 <script src="../../en/engine/subjects.js?v=2026-11-11d"></script>
-<script src="../../en/engine/shell.js?v=2026-11-11b" data-side="maths" data-auto-side></script>
+<script src="../../en/engine/shell.js?v=2026-11-27e" data-side="maths" data-auto-side></script>
 <script src="../engine/boards.js?v=2026-10-29b"></script>
 <script src="../engine/number.js?v=2026-10-29b"></script>
-<script src="../engine/maths.js?v=2026-11-11a"></script>
+<script src="../engine/maths.js?v=2026-11-28a"></script>
 </body>
 </html>

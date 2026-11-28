@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script src="../en/engine/shared-side.js?v=2026-11-28a"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
@@ -48,10 +49,10 @@
   <section class="card" id="panel" aria-live="polite"><p class="note">Loading…</p></section>
   <noscript><p>Please turn on JavaScript to log in.</p></noscript>
 </main>
-<script src="../en/engine/account.js?v=2026-11-08v"></script>
+<script src="../en/engine/account.js?v=2026-11-28a"></script>
 <!-- The site's sidebar and top bar (redesign stage 3, 8 Nov 2026); in Chinese when the student came from the Chinese version (data-auto-side, stage 4) -->
 <script src="../en/engine/subjects.js?v=2026-11-11d"></script>
-<script src="../en/engine/shell.js?v=2026-11-11b" data-auto-side></script>
+<script src="../en/engine/shell.js?v=2026-11-27e" data-auto-side></script>
 <script>if(window.AEA_SHELL && AEA_SHELL.crumbs) AEA_SHELL.crumbs([{label:'Home', zh:'首页', href:AEA_SHELL.home()}, {label:'Log in', zh:'登录'}]);</script>
 <script>
 (function(){
@@ -132,6 +133,7 @@
 
   function showAccount(){
     var a = A.account();
+    var home = document.documentElement.dataset.siteSide === 'zh' ? '../zh/index.html' : '../en/index.html';
     setTitle('Your account', '你的账户');
     panel.innerHTML =
       '<p class="note">Logged in as <span class="zh" lang="zh">已登录</span></p>' +
@@ -139,8 +141,7 @@
       (a.className ? '<p class="note">Class ' + esc(a.className) + '</p>' : '') +
       '<p>Your progress and points are saved to your account, so you can carry on from any computer or phone. ' +
       '<span class="zh" lang="zh">你的进度保存在账户里，在任何设备上都可以继续。</span></p>' +
-      '<div class="row">' + (from ? '<a class="btn" href="' + esc(from) + '">Carry on <span class="zh" lang="zh">继续</span></a>' :
-        '<a class="btn" href="../en/index.html">English</a><a class="btn" href="../zh/index.html"><span class="zh" lang="zh">中文版</span></a>') + '</div>' +
+      '<div class="row"><a class="btn" href="' + esc(from || home) + '">Carry on <span class="zh" lang="zh">继续</span></a></div>' +
       '<p class="err" id="err" role="alert" hidden></p>' +
       '<button class="btn alt" type="button" id="out">Log out <span class="zh" lang="zh">退出</span></button>' +
       '<p class="note">On a shared computer, always log out when you finish. <span class="zh" lang="zh">在公用电脑上，结束后请退出。</span></p>';

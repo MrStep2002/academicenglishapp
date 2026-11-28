@@ -2,9 +2,9 @@
    A maths topic page (maths/<topic>/index.html) loads its topic file first (maths/engine/<topic>.js fills AEA_MATHS_TOPICS),
    then this file. Nothing is read from CSV: every question is made fresh by the topic's skills, at the chosen level.
    Same look, levels (Foundation … Advanced), points bar and login as the English pages; instructions follow the
-   EN / 中文 switch (English unless the student chose 中文). Points are kept as their own side, "maths".
+   site edition. Chinese-side pupils can switch their instruction language. Points are kept as their own side, "maths".
    Exam boards (boards.js): the student's board and tier decide which syllabus points this topic shows (27 Oct: Cambridge 0580).
-   Chinese: questions with words carry their Chinese (q.zh), shown on hover or press-and-hold (wireZh).
+   On the Chinese edition a question can offer a translation (q.zh) on hover or press-and-hold.
    Games: Quick (Choose the answer, True or false), Work it out (Type the answer, Which calculation?), Check the working
    (Spot the mistake) and two arcade games (Whack-a-number, Speed round).
    Saved in the browser (and so to the student's account when logged in): progress in aea:maths:v1, settings and best
@@ -19,7 +19,8 @@ const SIDE = 'maths', KEY = 'maths-'+TOPIC.key, fmt = TOPIC.fmt, fix = TOPIC.fix
 
 // ---------- language: one at a time (the switch next to the points bar, from account.js) ----------
 const uiLang = () => document.documentElement.getAttribute('data-ui')==='zh' ? 'zh' : 'en';   // the language on show (set in the page's <head>, then by the switch)
-const T = (en, zh) => `<span class="t-en">${en}</span><span class="t-zh" lang="zh-CN">${zh}</span>`;
+const chineseEdition = document.documentElement.dataset.siteSide === 'zh';
+const T = window.AEA_MATHS_LANGUAGE?.label || (en => en);
 const TX = (en, zh) => uiLang()==='zh' ? zh : en;
 
 // ---------- helpers ----------
@@ -105,7 +106,10 @@ const tierT = () => { const t=BOARD && (BOARD.tiers||[]).find(x=>x[0]===TIER); r
 // ---------- Chinese for a question: hover over it (computer), press and hold it (phone), or Tab to it ----------
 // Only questions with words have Chinese (q.zh); a small 中 marks them. The Chinese shows in a bubble under the question.
 const zhBox = zh => `<span class="m-zh-tag" aria-hidden="true" title="${TX('Hover, or press and hold, for Chinese','悬停或长按显示中文')}">中</span><span class="m-zh" lang="zh-CN" role="tooltip" hidden>${zh}</span>`;
-const qBox = (cls, inner, zh, tag) => { tag=tag||'div'; return `<${tag} class="${cls}${zh?' m-q':''}"${zh?' tabindex="0"':''}>${inner}${zh?zhBox(zh):''}</${tag}>`; };
+function qBox(cls, inner, zh, tag='div'){
+  if(chineseEdition && zh) return `<${tag} class="${cls} m-q" tabindex="0">${inner}${zhBox(zh)}</${tag}>`;
+  return `<${tag} class="${cls}">${inner}</${tag}>`;
+}
 function wireZh(el){
   if(!el || el._zh) return; el._zh=true;
   let t=null, x=0, y=0, touched=0;
@@ -158,13 +162,14 @@ function Source(opt){
 function frame(back, inner){
   clearTimers(); keyHandler=null; if(stopGame){ stopGame(); stopGame=null; }
   const bar = window.AEA_POINTS ? `<div class="pts" data-points-bar="${SIDE}"></div>` : '';
-  $app.innerHTML = `<div class="topline"><span class="navline"><a class="home-mark" href="${ROOT}index.html" aria-label="Academic English App: home" title="Home">${HOME_MARK}</a>${back?`<a class="back" href="${esc(back.href)}">← ${back.html}</a>`:''}</span>${bar}</div>${inner}`;
+  $app.innerHTML = `<div class="topline"><span class="navline"><a class="home-mark" href="${ROOT}index.html" aria-label="Academic English App: home" title="Home">${HOME_MARK}</a>${back?`<a class="back" data-maths-link href="${esc(back.href)}">← ${back.html}</a>`:''}</span>${bar}</div>${inner}`;
   if(bar) AEA_POINTS.render(SIDE, 0);
   window.scrollTo(0,0);
 }
 function shell(title, note){
+  const translationHint = chineseEdition ? ' ' + T(`Questions marked 中 can be shown in Chinese: ${touch()?'press and hold the question':'hover over the question'}.`, `带“中”的题目可以显示中文：${touch()?'长按题目':'把鼠标放在题目上'}。`) : '';
   frame({href:'#', html:T(esc(TOPIC.name), esc(TOPIC.zh))}, `<div class="bar"><span class="title">${title}</span><span class="spacer"></span><div class="stats" id="stats"></div></div>
-    ${note?`<p class="hint">${note} ${T(`Questions marked 中 can be shown in Chinese: ${touch()?'press and hold the question':'hover over the question'}.`, `带“中”的题目可以显示中文：${touch()?'长按题目':'把鼠标放在题目上'}。`)}</p>`:''}<p class="m-level">${levelT(chosenBand())}${(()=>{ const L=chosenBand(), mine=pickedAt(L); return mine.length && mine.length<subsAt(L).length ? ' · '+mine.map(subT).join(', ') : ''; })()}</p><div class="feed" id="feed"></div>`);
+    ${note?`<p class="hint">${note}${translationHint}</p>`:''}<p class="m-level">${levelT(chosenBand())}${(()=>{ const L=chosenBand(), mine=pickedAt(L); return mine.length && mine.length<subsAt(L).length ? ' · '+mine.map(subT).join(', ') : ''; })()}</p><div class="feed" id="feed"></div>`);
 }
 function showCard(html){
   const feed=document.getElementById('feed'), old=feed.querySelector('.card'); if(old) old.remove();
@@ -246,7 +251,7 @@ function playTF(){
     const plain=q.mistakes.filter(o=>o.txt===show(q,o.v)), pool=plain.length ? plain : q.opts.slice(1).filter(o=>o.txt===show(q,o.v));
     const truth=Math.random()<.5 || !pool.length, o=truth ? q.opts[0] : pick(pool), val=truth ? q.ans : o.v, txt=show(q,val);
     const sentence = q.stmt ? q.stmt(val) : `${q.prompt} = ${esc(txt)}`;
-    const zs = q.zstmt ? q.zstmt(val) : q.zh && !q.long ? `${q.zh} = ${esc(txt)}` : '';
+    const zs = chineseEdition && (q.zstmt ? q.zstmt(val) : q.zh && !q.long ? `${q.zh} = ${esc(txt)}` : '');
     const card=showCard(`<p class="instr">${T('True or false?','对还是错？')}</p>${qBox(`m-prompt m-statement${q.long?' long':''}`, sentence, zs)}
       <div class="tf-btns"><button class="tfb yes" data-v="1">${T('True','对')}</button><button class="tfb no" data-v="0">${T('False','错')}</button></div><div class="fb"></div>`);
     let done=false;
@@ -385,8 +390,10 @@ function playWhack(){
   function newQuestion(){
     q=src.next(); if(!q){ over=true; return nothing(); } card._q=q; firstTry=true; between=false; pops=0; sinceT=0;
     choices=q.opts.slice(0, N); target=choices[0];
-    const wq=card.querySelector('#wkQ'), zb=q.zh ? zhBox(q.zh) : ''; wq.innerHTML = q.long ? `<span class="long">${q.prompt}${zb}</span>` : `${q.prompt} <span class="m-eq">= ?</span>${zb}`;
-    wq.classList.toggle('m-q', !!q.zh); wireZh(wq);
+    const wq=card.querySelector('#wkQ'), translation=chineseEdition && q.zh ? zhBox(q.zh) : '';
+    wq.innerHTML = q.long ? `<span class="long">${q.prompt}${translation}</span>` : `${q.prompt} <span class="m-eq">= ?</span>${translation}`;
+    wq.classList.toggle('m-q', !!translation);
+    if(translation) wireZh(wq);
   }
   function up(h,o){ h.o=o; h.up=true; const my=++h.token, span=h.mole.querySelector('span'); span.textContent=o.txt; h.mole.className='mole'; h.mole.disabled=false;
     requestAnimationFrame(()=>{ if(h.token===my) h.mole.classList.add('up'); }); later(()=>{ if(h.token===my) down(h); }, upMs); }
@@ -450,7 +457,7 @@ function playSpeed(){
 function levelsHtml(){
   const mine=P.known() ? myBand() : null, cb=chosenBand();
   return `<p class="set-head levels-head">${T('Level','级别')}</p><div class="sets levels" role="group" aria-label="${TX('Level','级别')}">${[1,2,3,4,5].map(b=>
-    `<button class="chip${b===mine?' chip-good':''}" data-band="${b}" aria-pressed="${b===cb}"><span class="chip-label"><span class="chip-en t-en">${LEVEL_NAMES[b].replace(/\+$/,'<span class="plus">+</span>')}</span><span class="chip-zh t-zh" lang="zh-CN">${LEVEL_ZH[b]}</span></span></button>`).join('')}</div>`;
+    `<button class="chip${b===mine?' chip-good':''}" data-band="${b}" aria-pressed="${b===cb}"><span class="chip-label"><span class="chip-en t-en">${LEVEL_NAMES[b].replace(/\+$/,'<span class="plus">+</span>')}</span>${chineseEdition ? `<span class="chip-zh t-zh" lang="zh-CN">${LEVEL_ZH[b]}</span>` : ''}</span></button>`).join('')}</div>`;
 }
 function levelLine(){
   const t=P.topic(), n=t?t.n:0;
@@ -477,7 +484,7 @@ function menu(){
   tidyChoice();
   frame({href:CFG.back||'../index.html', html:T('Maths','数学')}, `
   <section class="hero hero-compact m-hero">
-    <p class="eyebrow">${TOPIC.eyebrow ? T(esc(TOPIC.eyebrow[0]), esc(TOPIC.eyebrow[1])) : BOARD ? `${T(esc(BOARD.short), esc(BOARD.zh))} · ${tierT()} · <a href="${esc(CFG.back||'../index.html')}">${T('change','更改')}</a>` : T('Maths · tester','数学 · 测试版')}</p>
+    <p class="eyebrow">${TOPIC.eyebrow ? T(esc(TOPIC.eyebrow[0]), esc(TOPIC.eyebrow[1])) : BOARD ? `${T(esc(BOARD.short), esc(BOARD.zh))} · ${tierT()} · <a data-maths-link href="${esc(CFG.back||'../index.html')}">${T('change','更改')}</a>` : T('Maths · tester','数学 · 测试版')}</p>
     <h1>${BTOPIC ? `<span class="m-topic-n">${esc(BTOPIC.n)}</span> ` : ''}${T(esc(BTOPIC ? BTOPIC.name : TOPIC.name), esc(BTOPIC ? BTOPIC.zh : TOPIC.zh))}</h1>
     ${levelsHtml()}
     ${levelLine()}
@@ -485,6 +492,7 @@ function menu(){
   ${skillsHtml()}
   <div class="cols m-cols">${COLS.map(([k,en,zh,cls])=>`<section class="col ${cls}" aria-labelledby="mc-${k}"><h2 id="mc-${k}">${T(en,zh)}</h2>${SHOWN.filter(g=>g.col===k).map(gameCard).join('')}</section>`).join('')}</div>
   <section class="m-arcade" aria-labelledby="mc-arcade"><h2 id="mc-arcade">${T('Arcade','街机游戏')}</h2><div class="m-arcade-games">${SHOWN.filter(g=>g.col==='arcade').map(gameCard).join('')}</div></section>`);
+  if(window.AEA_MATHS_LANGUAGE) AEA_MATHS_LANGUAGE.updateLinks();
   $app.querySelectorAll('.levels .chip').forEach(c=>c.onclick=()=>{ const y=window.scrollY; chooseBand(+c.dataset.band); menu(); window.scrollTo(0,y); });
   $app.querySelectorAll('.m-skill-chips .chip').forEach(c=>c.onclick=()=>{
     const y=window.scrollY, k=c.dataset.skill, L=chosenBand(), at=subsAt(L).map(subKey);

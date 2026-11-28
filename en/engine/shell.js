@@ -24,7 +24,7 @@
    Options on the script tag:
      data-side="zh|maths"  the side: zh = the Chinese version; maths = the maths points (default en)
      data-auto-side        a page both sides share (My progress, Maths, Log in): the Chinese shell when the student came from
-                           the Chinese side (?from=zh, a link from a zh/ page, or Maths opened from the Chinese side in this tab).
+                           the Chinese side (shared-side.js reads the entry link or the referring page).
                            (data-skip-zh, its old name, does the same.)
      data-staff            the Staff Room (teacher/index.html, 9 Nov 2026): no points or days in a row; the page's element with
                            data-staff-top (the teacher's name, Change password, Log out) goes in the top bar instead, and on
@@ -44,19 +44,11 @@ const read = k => { try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ 
 const raw = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } };
 const norm = p => String(p||'').split('#')[0].split('?')[0].replace(/^\/+/, '').replace(/index\.html$/, '');
 
-// Opened from the Chinese side? (My progress ?from=zh or from a zh/ page; Maths remembers its side for the tab)
-function fromZh(){
-  const from = new URLSearchParams(location.search).get('from') || '';
-  let mathsFrom = null; try{ mathsFrom = sessionStorage.getItem('aea:maths:from'); }catch(e){}
-  let ref = ''; try{ ref = document.referrer && new URL(document.referrer).pathname; }catch(e){}
-  const rootPath = (()=>{ try{ return new URL(ROOT).pathname; }catch(e){ return '/'; } })();
-  return from === 'zh' || /^\/?zh\//.test(from.replace(rootPath, '')) || mathsFrom === 'zh' || (!from && !!ref && ref.indexOf(rootPath + 'zh/') === 0);
-}
 // LANG: the side the shell is for (en or zh). POINTS: whose points it shows (en, zh or maths).
 let POINTS = (me && me.getAttribute('data-side')) || 'en';
 const AUTO = !!me && (me.hasAttribute('data-auto-side') || me.hasAttribute('data-skip-zh'));
 const STAFF = !!me && me.hasAttribute('data-staff');
-const LANG = POINTS === 'zh' || (AUTO && fromZh()) ? 'zh' : 'en';
+const LANG = POINTS === 'zh' || (AUTO && document.documentElement.dataset.siteSide === 'zh') ? 'zh' : 'en';
 if(LANG === 'zh' && POINTS === 'en') POINTS = 'zh';
 const ZH = LANG === 'zh';
 const LIST = SUBJ.forSide ? SUBJ.forSide(LANG) : {SUBJECTS: SUBJ.SUBJECTS, ordered: SUBJ.ordered};

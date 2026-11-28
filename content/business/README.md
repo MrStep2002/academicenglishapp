@@ -39,7 +39,9 @@ Definitions distinguish redundancy from dismissal, authority from accountability
 
 The `similar` column excludes potentially ambiguous distractors. The `accept` column links equivalent CV/resumé terms and singular/plural responsibility terms. Slash alternatives allow HRM, CV and accented/unaccented resumé spellings in Type it. Proper names are labelled as proper nouns. Legal concepts are general course vocabulary, with no country-specific wage rates or statutory entitlements.
 
-Scope checked against Section 2 on pages 13–15 of the official syllabus linked above. The other task files initially contain headings only, enabling the existing vocabulary activities without unfinished questions.
+Scope checked against Section 2 on pages 13–15 of the official syllabus linked above.
+
+Section 2 also has 462 Fill the Gap questions in `gaps.csv`: a definition, an essay-style sentence and a business-context sentence for each of its 154 keywords. Every question has four options and a stable vocabulary link. Distractors vary across contexts, exclude accepted equivalent terms, and include 23 occasional word-form contrasts. Where needed, the game copies of sentences have been adapted to distinguish the answer from other plausible business terms; the complete source sentence bank is unchanged. `assets/Section-2-Fill-the-Gap-review.csv` lists every question and option, the completed sentence and flags for adaptations and word-form contrasts. Other Section 2 game files still contain headings only.
 
 ```sh
 python3 tools/check_content.py content/business/2-people-in-business
@@ -60,7 +62,9 @@ Related or overlapping terms are excluded from generated distractors through `si
 
 The pricing examples distinguish a mark-up on cost from a profit margin on revenue. Primary/secondary research and data are defined separately, and research accuracy is distinguished from reliability. Legal terms describe general course concepts without asserting country-specific refund rules or remedies.
 
-Scope checked against Section 3 on pages 15–17 of the official syllabus linked above. Other task CSVs contain headings only, so the existing vocabulary activities can be used immediately.
+Scope checked against Section 3 on pages 15–17 of the official syllabus linked above.
+
+Section 3 also has 444 Fill the Gap questions in `gaps.csv`: a definition, an essay-style sentence and a business-context sentence for each of its 148 keywords. Every question has four distinct options and a stable vocabulary link, including separate links for the rivalry and contest senses of competition. Distractors exclude accepted equivalents and overlapping banking, loyalty and distribution terms; 22 questions include a deliberate word-form contrast. Game copies of sentences are adapted where needed to distinguish the intended answer, including samples versus populations, pricing methods, communication media and remedies for faulty products. The full source bank is unchanged. `assets/Section-3-Fill-the-Gap-review.csv` lists every question, all options, the completed sentence and adaptation/grammar-contrast flags. Other Section 3 game files still contain headings only.
 
 ```sh
 python3 tools/check_content.py content/business/3-marketing
@@ -81,7 +85,9 @@ Worked examples cover labour productivity, total and average costs, contribution
 
 Related terms are excluded from generated distractors through `similar`. The `accept` column links equivalent expressions, including average cost / cost per unit / unit cost, revenue / total revenue, break-even output / break-even point, and Kaizen / continuous improvement. Slash alternatives support stock, tertiary sector, JIT, CAM, alternative hyphenation, and British/American spellings in Type it.
 
-Scope checked against Section 4 on pages 17–19 and the formulas on page 23 of the official syllabus linked above. Other task CSVs initially contain headings only, enabling the existing vocabulary activities.
+Scope checked against Section 4 on pages 17–19 and the formulas on page 23 of the official syllabus linked above.
+
+Section 4 also has 381 Fill the Gap questions in `gaps.csv`: a definition, an essay-style sentence and a business-context sentence for each of its 127 keywords. Every question has four distinct options and a stable vocabulary link. Distractors exclude accepted equivalents and overlapping production, technology, efficiency and quality terms; 19 questions include a deliberate word-form contrast. Game copies of sentences clarify the measured quantity, production method or cost category where needed. Numerical examples distinguish per-unit and total amounts and state relevant assumptions, including materials as the only variable expense and the listed items as the only fixed expenses. The complete source sentence bank is unchanged. `assets/Section-4-Fill-the-Gap-review.csv` lists every question and option, the completed sentence and adaptation/grammar-contrast flags. Other Section 4 game files still contain headings only.
 
 ```sh
 python3 tools/check_content.py content/business/4-operations-management
@@ -102,7 +108,9 @@ The examples use the syllabus formulas: gross profit = revenue minus cost of sal
 
 Related terms are excluded from generated distractors through `similar`. The `accept` column links bank overdraft / overdraft, security / collateral, revenue / total revenue / sales revenue, statement of profit or loss / income statement, statement of financial position / balance sheet, and expenses / operating expense. Slash alternatives allow familiar labels such as stock, debtors, creditors, fixed asset, quick ratio and ROCE in Type it. Contrast phrases from the planning bank are labelled as phrases.
 
-Scope checked against Section 5 on pages 19–21 and formulas on pages 23–24 of the official syllabus linked above. The other task CSVs initially contain headings only, enabling the existing vocabulary activities.
+Scope checked against Section 5 on pages 19–21 and formulas on pages 23–24 of the official syllabus linked above.
+
+Section 5 also has 339 Fill the Gap questions in `gaps.csv`: a definition, an essay-style sentence and a business-context sentence for each of its 113 keywords. Every question has four distinct options and a stable vocabulary link. Accepted equivalent terms are excluded from distractors, and 18 questions include a deliberate word-form contrast. Game copies clarify cash versus earnings, the direction of money owed, the company whose accounts are being considered, and the exact financial quantity or ratio being measured. All 26 numerical examples were checked directly from the final sentences, including simple interest, cash balances, profit, equity and financial ratios. The complete source sentence bank is unchanged. `assets/Section-5-Fill-the-Gap-review.csv` lists every question and option, the completed sentence and adaptation/grammar-contrast flags. Other Section 5 game files still contain headings only.
 
 ```sh
 python3 tools/check_content.py content/business/5-financial-information-and-decisions
@@ -121,7 +129,9 @@ Definitions distinguish inflation from a price level, tariffs from quotas, impor
 
 Exchange-rate examples state their price assumptions and explain direction of effects without requiring conversion calculations. Economic examples use conditional language where outcomes depend on other factors. Scope checked against Section 6 on pages 21–22 of the official syllabus linked above.
 
-The `similar` column excludes potentially ambiguous distractors. The `accept` column links environmental legal control / environmental regulation and social responsibility / corporate social responsibility. Slash alternatives support MNC, CSR, FTA and NIC, as well as selected British/American spellings in Type it. The other task CSVs initially contain headings only, enabling the existing vocabulary games.
+The `similar` column excludes potentially ambiguous distractors. The `accept` column links environmental legal control / environmental regulation and social responsibility / corporate social responsibility. Slash alternatives support MNC, CSR, FTA and NIC, as well as selected British/American spellings in Type it.
+
+Section 6 also has 279 Fill the Gap questions in `gaps.csv`: a definition, an essay-style sentence and a business-context sentence for each of its 93 keywords. Every question has four distinct options and a stable vocabulary link. Accepted equivalent terms are excluded from distractors, and 15 questions include a deliberate word-form contrast. Game copies clarify national output versus company performance, currency direction and price assumptions, home versus host countries, tariffs versus quotas, and legal requirements versus voluntary commitments. The complete source sentence bank is unchanged. `assets/Section-6-Fill-the-Gap-review.csv` lists every question and option, the completed sentence and adaptation/grammar-contrast flags. Other Section 6 game files still contain headings only.
 
 ```sh
 python3 tools/check_content.py content/business/6-external-influences
@@ -130,3 +140,5 @@ python3 tools/check_content.py content/business/6-external-influences
 ## Vocabulary coverage across the six sections
 
 The six content packs contain 756 entries in total: Section 1 (121), Section 2 (154), Section 3 (148), Section 4 (127), Section 5 (113), Section 6 (93). Terms shared within a pack retain one id with the relevant subsection tags, except where separate senses need separate entries. Terms appearing in different packs remain separate entries for topic-specific progress. This completes the vocabulary packs for the six subject-content sections; it does not imply that every exam skill or question type has been authored.
+
+Fill the Gap is complete across all six sections: 2,268 questions, with three sentence styles for each of the 756 vocabulary entries. `assets/Business-0264-Fill-the-Gap-review.csv` combines all six review files with unit identifiers. Coverage checks confirm that every question matches its review copy and retains its original vocabulary link and level. Grammar Check and Build the Sentence have not been populated by this work.

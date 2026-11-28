@@ -53,8 +53,8 @@
   }
   var fmt = function(n){ return Number(n).toLocaleString('en-GB'); };
   function barHtml(side){
-    var t = totals(side), zh = side === 'zh' || side === 'maths';
-    // Chinese side (and maths): each label in both languages, one shown (the English / 中文 switch, 26 Oct)
+    var t = totals(side), zh = (document.documentElement.dataset.siteSide || side) === 'zh';
+    // Maths keeps its own points on both editions. The edition decides which labels to show.
     var L = function(en, z){ return zh ? '<span class="t-en">' + en + '</span><span class="t-zh" lang="zh">' + z + '</span>' : en; };
     var v = function(label, n, title){ return '<span class="pts-v" title="' + title + '"><i>' + label + '</i><b>' + fmt(n) + '</b></span>'; };
     return v(L('Day', '今天'), t.d, zh ? 'Points today 今天的积分' : 'Points today') +

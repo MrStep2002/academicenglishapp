@@ -14,7 +14,7 @@
 'use strict';
 const M = window.AEA_QUICKMATHS, $app = document.getElementById('app');
 if(!M || !$app) return;
-const T = (en, zh) => `<span class="t-en">${en}</span><span class="t-zh" lang="zh-CN">${zh}</span>`;
+const T = window.AEA_MATHS_LANGUAGE?.label || (en => en);
 const TX = (en, zh) => document.documentElement.getAttribute('data-ui') === 'zh' ? zh : en;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const shuffle = a => { a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };

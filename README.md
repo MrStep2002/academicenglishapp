@@ -65,8 +65,9 @@ what the page already has, so the games and pages underneath are unchanged.
   (Home / Descriptive language / Fill the gap): app.js passes it to `AEA_SHELL.crumbs()`. Other pages keep their back link.
 - Each English page loads, after `account.js`: `<script src="…/en/engine/subjects.js?v=…"></script>` and
   `<script src="…/en/engine/shell.js?v=…"></script>`, with `<link rel="stylesheet" href="…/css/site.css?v=…">` in the `<head>`.
-  On My progress, Maths and Log in the shell has `data-auto-side`: opened from the Chinese side (`?from=zh`, a link from a
-  `zh/` page, or Maths opened from the Chinese side in this tab), they get the Chinese shell. Maths uses `data-side="maths"` for its points.
+  My progress, Maths and Log in use `en/engine/shared-side.js` and `data-auto-side`. Their entry link or the referring
+  page selects the site version. Maths links carry `?from=en` or `?from=zh`. English-side Maths uses English throughout.
+  The Chinese edition offers the instruction switch and question translations. Both editions use `data-side="maths"` for Maths points.
 - "Continue: …" on the home page: the topic pages remember the last game opened on each topic (`aea:lastgame:v1`, `lastGame()` in app.js).
 - **Game pages** (stage 2, 8 Nov 2026; `NEW_UI` in app.js, section 4 of `css/site.css`): the game's column, its name (with
   the 🔊 Listen switch beside it in the games that have it) and how to play, then the game on the left and a side panel on
