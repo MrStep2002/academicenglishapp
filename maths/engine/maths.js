@@ -13,6 +13,7 @@
 'use strict';
 const ROOT = ((document.currentScript && document.currentScript.src) || '/maths/engine/maths.js').replace(/maths\/engine\/maths\.js([?#].*)?$/, '');
 const $app = document.getElementById('app'), CFG = $app.dataset;
+const mix = window.AEA_MIX;
 const TOPIC = (window.AEA_MATHS_TOPICS||{})[CFG.topic];
 if(!TOPIC){ $app.innerHTML='<p class="notice">This maths topic could not be loaded.</p>'; return; }
 const SIDE = 'maths', KEY = 'maths-'+TOPIC.key, fmt = TOPIC.fmt, fix = TOPIC.fix;
@@ -63,6 +64,7 @@ const P = (function(){
     const sk=d.skills[TOPIC.key+'.'+(q.skill||game)] || (d.skills[TOPIC.key+'.'+(q.skill||game)]={n:0, right:0}); sk.n++; if(ok) sk.right++;
     let pts=0; if(ok){ pts=POINTS[KIND[game]||'quick'][Math.max(1,Math.min(5,lv))-1]; t.pts+=pts; }
     save(d);
+    if(mix?.active()){ mix.mark(ok,pts); if(!ok) mix.retry(q); }
     let msg=''; if(t.n===CAL) msg=TX(`We've found your level: ${LEVEL_NAMES[Math.floor(t.r)]}`, `你的水平：${LEVEL_ZH[Math.floor(t.r)]}`);
     else if(t.n>CAL && Math.floor(t.r)>oldBand) msg=TX(`Level up! You've reached ${LEVEL_NAMES[Math.floor(t.r)]}`, `升级到${LEVEL_ZH[Math.floor(t.r)]}！`);
     if(msg) toast(msg);
@@ -144,6 +146,7 @@ function Source(opt){
   opt=opt||{}; const recent=[], again=[]; let n=0, last=null;
   return {
     next(){
+      if(mix?.active() && mix.local().replay) return mix.local().replay.item;
       n++; const r=again.findIndex(x=>x.at<=n); if(r>=0) return again.splice(r,1)[0].q;
       const L=chosenBand(), sks=activeSkills(L);
       for(let t=0;t<80;t++){
@@ -191,6 +194,7 @@ const fbNo = (fb, answer, html) => fb.innerHTML=`<div class="feedback no"><span 
 const workHtml = q => q.work ? `<span class="wd m-work">${q.work}</span>` : '';
 const whyHtml = (txt, why) => why ? `<span class="m-why"><b>${esc(txt)}</b>: ${why}</span>` : '';
 function autoNext(card, next){
+  if(mix?.active()) next=mix.next;
   const bar=document.createElement('div'); bar.className='auto'; bar.innerHTML='<i></i>'; bar.style.setProperty('--dur', AUTO_MS+'ms'); card.appendChild(bar);
   requestAnimationFrame(()=>requestAnimationFrame(()=>bar.classList.add('run')));
   let done=false; const fire=()=>{ if(done) return; done=true; clearTimers(); next(); };
@@ -198,6 +202,7 @@ function autoNext(card, next){
   keyHandler=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fire(); } };
 }
 function manualNext(card, next){
+  if(mix?.active()) next=mix.next;
   const row=document.createElement('div'); row.className='next-row'; row.innerHTML=`<button class="btn">${T('Next','下一题')} →</button>`; card.appendChild(row);
   const b=row.querySelector('button'); b.onclick=next; b.focus({preventScroll:true});
   keyHandler=e=>{ if(e.key==='Enter'){ e.preventDefault(); next(); } };
@@ -314,7 +319,7 @@ function playWhich(){
     const L=chosenBand(), list=TOPIC.which[L]||[];
     for(let t=0;t<40;t++){ const i=Math.floor(Math.random()*list.length); if(i===last && list.length>1 && t<8) continue; const q=list[i](); if(q){ last=i; q.level=L; q.skill='which'; return q; } }
     return null; };
-  const step=()=>{ const q=nextQ(); if(!q) return nothing(); current=q;
+  const step=()=>{ const q=(mix?.active() && mix.local().replay?.item) || nextQ(); if(!q) return nothing(); current=q;
     const opts=shuffle([{e:q.right, ok:true}, ...q.wrongs]);
     const card=showCard(`<p class="instr">${T('Which calculation answers the question?','哪个算式能解答这个问题？')}</p>${qBox('m-problem', esc(q.text), q.zh, 'p')}
       <div class="opts m-opts m-exprs">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><kbd>${i+1}</kbd><span>${esc(o.e)}</span></button>`).join('')}</div><div class="fb"></div>`);
@@ -338,7 +343,7 @@ function playSpot(){
   const nextQ=()=>{ const L=chosenBand(), list=TOPIC.spot[L]||[];
     for(let t=0;t<40;t++){ const i=Math.floor(Math.random()*list.length); if(i===last && list.length>1 && t<8) continue; const q=list[i](); if(q){ last=i; q.level=L; q.skill='spot'; return q; } }
     return null; };
-  const step=()=>{ const q=nextQ(); if(!q) return nothing(); current=q;
+  const step=()=>{ const q=(mix?.active() && mix.local().replay?.item) || nextQ(); if(!q) return nothing(); current=q;
     const card=showCard(`<p class="instr">${T('Spot the mistake','找出错误')}</p>${qBox('m-task', q.task, q.zh, 'p')}
       <div class="m-lines">${q.lines.map((l,i)=>`<button class="m-line" data-i="${i}"><kbd>${i+1}</kbd><span>${l}</span></button>`).join('')}</div><div class="fb"></div>`);
     const btns=[...card.querySelectorAll('.m-line')]; let done=false;
@@ -504,6 +509,18 @@ function menu(){
 // ---------- router ----------
 function route(){
   const h=location.hash.replace(/^#/,'');
+  if(mix?.active()){
+    const level=chosenBand();
+    const ready=SHOWN.filter(g=>!g.challenge && (TOPIC[g.key] ? TOPIC[g.key][level]?.length : activeSkills(level).length));
+    while(ready.length){
+      const game=mix.pickGame(ready);
+      current=null;
+      game.run();
+      if(current){ mix.controls($app.querySelector('.bar')); return; }
+      ready.splice(ready.indexOf(game),1);
+    }
+    return mix.unavailable();
+  }
   if(h.startsWith('play-')){ const g=SHOWN.find(x=>x.key===h.slice(5)); if(g) return g.run(); }
   menu();
 }

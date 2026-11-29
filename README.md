@@ -226,3 +226,6 @@ Reports and Suggestions are for the admin only, in a strip under the lists. The 
 (`teachers.admin`; `sudo aea-admin make-admin <username>`, see `server/README.md`): other teachers don't see the strip and
 the server refuses them those lists.
 
+To add a new teacher:
+sudo aea-admin add-teacher mrrobbins "Mr Robbins"
+

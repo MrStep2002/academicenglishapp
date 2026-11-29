@@ -8,6 +8,7 @@ const ROOT = ((document.currentScript && document.currentScript.src) || '/en/eng
 const $app = document.getElementById('app');
 const CFG = $app.dataset;   // data-name, data-blurb, data-back, data-back-label, data-only, data-content, data-reading, data-format, data-store, data-odd, data-hide, data-list, data-linked
 const collection = CFG.collection && window.AEA_COLLECTION;
+const mix = window.AEA_MIX;
 const KEY = CFG.store || (CFG.content||'').replace(/\/+$/,'').split('/').pop() || 'topic';   // where this page's progress is saved
 const SIDE = (CFG.only==='zh' || /^zh/.test(KEY)) ? 'zh' : 'en';
 // The new look (redesign stage 2, 8 Nov 2026): English pages with the site shell (en/engine/shell.js: sidebar and top bar)
@@ -285,6 +286,7 @@ function boot(){
       main(subject);
     }).catch(error=>{
       console.error(CFG.name+' could not load:', error);
+      if(mix?.active()) return mix.unavailable();
       $app.innerHTML='<p class="notice">'+esc(CFG.name)+' could not load. <a href="">Try again</a></p>';
     });
     return;
@@ -303,7 +305,7 @@ function boot(){
   .then(res=>{
     const T={}; res.forEach(([f,rows])=>{ T[f]=rows; });
     if('reading' in T) readingState = T.reading ? 'ok' : 'failed';
-    if(dir && !T.words && !(CFG.only==='quiz' && T.knowledge)){ $app.innerHTML=`<p class="notice">The games could not be loaded. They load when the site is online. <a href="${esc(CFG.back||'../index.html')}">Back</a></p>`; return; }
+    if(dir && !T.words && !(CFG.only==='quiz' && T.knowledge)){ if(mix?.active()) return mix.unavailable(); $app.innerHTML=`<p class="notice">The games could not be loaded. They load when the site is online. <a href="${esc(CFG.back||'../index.html')}">Back</a></p>`; return; }
     const S=buildSubject(T); window.AEA_SUBJECT=S;
     if(GEN) genPrepare(S, T);
     main(S);
@@ -414,6 +416,7 @@ const P = (function(){
         if(item && item.bonus>0) pts+=Math.round(item.bonus);   // Recall's speed bonus (10 Nov 2026)
         t.pts=(t.pts||0)+pts; }
       save(); if(collection) collection.mark(ok, pts);
+      if(mix?.active()) mix.mark(ok,pts);
       if(msg && !zhSide) toastLevel(msg);
       if(zhSide && !classRun){ const r=store.get('zhrecent', []); r.push(ok?1:0); store.set('zhrecent', r.slice(-20)); }   // pace of new words (zhPace)   // the Chinese side has its own level-up message (zhPoolWords)
       if(classRun) classCount(ok);   // a class game: +1 / -1
@@ -501,7 +504,7 @@ const bandName = (b, zh) => { const c=LEVEL_CODES[b]; return c ? LEVEL_NAMES[c]+
 const SYL = GEN && GEN.topics ? GEN.topics : null;
 const SYL_KEY = SYL ? 'aea:science:'+(GEN.subject||KEY) : '';
 const sylChoice = () => { let c=null; try{ c=JSON.parse(localStorage.getItem(SYL_KEY)); }catch(e){}
-  return c && Array.isArray(c.topics) ? {topics:c.topics.map(String), course:c.course==='core'?'core':'extended', set:true} : {topics:[], course:'extended', set:false}; };
+  return c && Array.isArray(c.topics) ? {topics:c.topics.map(String), course:c.course==='core'?'core':'extended', set:true} : {topics:mix?.active() && SYL ? SYL.map(t=>String(t.n)) : [], course:'extended', set:false}; };
 const sylSave = c => { try{ localStorage.setItem(SYL_KEY, JSON.stringify({topics:c.topics, course:c.course})); }catch(e){} };
 // A row's code and a ticked topic match when one is inside the other. Chemistry ticks whole topics (topic 2 takes 2.4);
 // Physics (4 Nov 2026) ticks subtopics (1.2 takes 1.2 and 1.2.3), and a row coded 1 belongs to every 1.x.
@@ -510,6 +513,7 @@ const sylOk = (x, c) => !(x.ext && c.course==='core') && (!(x.syl||[]).length ||
 const SYL_FULL = {};   // every row of the page, before the choice (the games read the chosen ones from S as usual)
 function sylApply(){ if(!SYL) return; const c=sylChoice(); Object.keys(SYL_FULL).forEach(k=>{ S[k]=SYL_FULL[k].filter(x=>sylOk(x, c)); }); }
 if(SYL){ ['words','gaps','builds','errors','tf','rw','reads','questions','extracts','gk','evidence'].forEach(k=>{ SYL_FULL[k]=S[k]||[]; }); sylApply(); }
+let wasMixedScience=!!mix?.active();
 const sylNone = () => !!SYL && !sylChoice().topics.length;
 // Topics with something to play; the others say "Coming soon"
 const SYL_CODES = SYL ? [...new Set([...Object.values(SYL_FULL).flat(), ...(S.gen||[]).flatMap(g=>g.items||[])].flatMap(x=>x.syl||[]).map(k=>String(k).trim()))] : [];
@@ -681,14 +685,19 @@ function qfWrong(card, next){
 function Deck(items){   // items: a list, or a function giving the list (read again on refill, and every 4 cards for newcomers)
   let queue=[], last=null, calls=0; const retried=new Set(), dealt=new Set(), live=typeof items==='function', src=live ? items : ()=>items;
   const newcomers=()=>{ const inQ=new Set(queue); shuffle(src().filter(x=>!inQ.has(x) && !dealt.has(x) && x!==last && !hiddenItem(x))).forEach(x=>queue.splice(Math.min(queue.length, 1+Math.floor(Math.random()*4)), 0, x)); };   // (shuffled: not in the file's order)
-  const refill=()=>{ dealt.clear(); const all=src(), shown=all.filter(x=>!hiddenItem(x)); queue=rankForLevel(shown.length ? shown : all); if(collection) collection.order(queue); if(queue.length>1 && queue[0]===last) queue.push(queue.shift()); };
+  const refill=()=>{ dealt.clear(); const all=src(), shown=all.filter(x=>!hiddenItem(x)); queue=rankForLevel(shown.length ? shown : all); if(collection) collection.order(queue);
+    else if(mix?.active()){
+      const retry=mix.local().replay?.item;
+      const i=retry ? queue.findIndex(q=>q.id===retry) : -1;
+      if(i>0) queue.unshift(...queue.splice(i,1));
+    } if(queue.length>1 && queue[0]===last) queue.push(queue.shift()); };
   return {
     next(){ if(!queue.length) refill(); else if(live && ++calls%4===0) newcomers();
       while(queue.length>1 && hiddenItem(queue[0])) queue.shift();   // removed while this game was open
       last=queue.shift(); if(collection) collection.dealt(last); dealt.add(last); return last; },
     // A missed item comes back once, a few cards later. Missed again, it waits for the next round,
     // so a student who is struggling still meets new items instead of the same few on a loop.
-    retry(item){ if(collection) collection.retry(item); if(retried.has(item)){ retried.delete(item); return; } retried.add(item);
+    retry(item){ if(collection) collection.retry(item); else if(mix?.active() && item?.id) mix.retry(item.id); if(retried.has(item)){ retried.delete(item); return; } retried.add(item);
       const pos=Math.min(queue.length, 3+Math.floor(Math.random()*3)); queue.splice(pos,0,item); }
   };
 }
@@ -1248,7 +1257,8 @@ function showCard(html){
   return card;
 }
 function autoNext(card, next, ms){
-  if(collection && collection.advance) next=collection.advance;
+  if(mix?.active()) next=mix.next;
+  else if(collection && collection.advance) next=collection.advance;
   if(qf) return qfRight(card, next);   // Daily Circuit quick-fire: on after a steady second, whatever the game
   const dur=ms||AUTO_MS, bar=document.createElement('div'); bar.className='auto'; bar.innerHTML='<i></i>';
   bar.style.setProperty('--dur', dur+'ms'); card.appendChild(bar);
@@ -1259,7 +1269,8 @@ function autoNext(card, next, ms){
   keyHandler = e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fire(); } };
 }
 function manualNext(card, next, label, ms){
-  if(collection && collection.advance) next=collection.advance;
+  if(mix?.active()) next=mix.next;
+  else if(collection && collection.advance) next=collection.advance;
   if(qf) return qfWrong(card, next);   // Daily Circuit quick-fire: the answer stays until Continue
   const row=document.createElement('div'); row.className='next-row';
   row.innerHTML=`<button class="btn">${label||T('Next','下一个')+' →'}</button>`; card.appendChild(row);
@@ -4972,10 +4983,20 @@ function route(){
   if(collection) collection.apply(S);
   if(h==='circuit' && !CFG.only || h==='circuit' && CFG.only==='zh') return circuitStation();
   if(inCircuit || document.getElementById('ccBar')) leaveCircuit();
+  if(SYL && wasMixedScience !== !!mix?.active()){ sylApply(); wasMixedScience=!!mix?.active(); }
   if(collection && collection.route(h, {
     frame, go, progress:P, refresh:route, gameColumnsHtml, stageOf, sayIt,
     games:GAMES.filter(g=>!HIDE.has(g.key) && !phoneOff(g))
   })) return;
+  if(GEN && mix?.active()){
+    const listed=new Set(GEN.columns.flatMap(column=>column.games));
+    const ready=GAMES.filter(g=>listed.has(g.key) && (g.form || g.key==='gk') && !HIDE.has(g.key) && !phoneOff(g) && g.items().length>=g.min);
+    if(sylNone() || !ready.length) return mix.unavailable();
+    const game=mix.pickGame(ready);
+    game.run();
+    mix.controls($app.querySelector('.g-head, .bar'), '', game.key==='match');
+    return;
+  }
   if(CFG.only==='progress') return progressPage();
   if(CFG.only==='passage'){   // a page that is just one reading game (e.g. Close reading)
     const back={href:CFG.back||'../index.html', label:CFG.backLabel||'Back'};

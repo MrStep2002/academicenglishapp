@@ -19,13 +19,16 @@
   .home-practice .aea-week ol { gap: clamp(3px,1.5cqw,8px); }
   .home-practice .aea-week .c { width: clamp(24px,8.5cqw,38px); height: clamp(24px,8.5cqw,38px); }
 }
-#practice-picker { width: min(370px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 14px 18px 18px; color: var(--sh-ink); background: var(--sh-card); border: 1px solid var(--sh-line); border-radius: 14px; }
-#practice-picker::backdrop { background: rgba(15,18,40,.45); }
+#practice-picker, #practice-result { width: min(370px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 14px 18px 18px; color: var(--sh-ink); background: var(--sh-card); border: 1px solid var(--sh-line); border-radius: 14px; }
+#practice-picker::backdrop, #practice-result::backdrop { background: rgba(15,18,40,.45); }
 #practice-picker .aea-pick-head { padding: 0 0 10px; }
-#practice-picker h2 { font: 400 28px/1.1 var(--sh-serif); }
+#practice-picker h2, #practice-result h2 { font: 400 28px/1.1 var(--sh-serif); }
 #practice-picker ul { margin: 0; padding: 0; list-style: none; }
 #practice-picker li { border-top: 1px solid var(--sh-line2); }
-#practice-picker li a { display: block; padding: 12px 6px; font-weight: 700; }
+#practice-picker label { font-weight: 700; }
+#practice-choices > button { margin-top: 12px; }
+#practice-choices > button:disabled { opacity: .5; }
+#practice-result p { margin: 12px 0 18px; }
 .home-practice .business-go { position: relative; }
 .home-practice [data-home-play]::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
 .home-practice [data-home-play]:focus-visible::after { outline: 3px solid var(--sh-link); outline-offset: 3px; }

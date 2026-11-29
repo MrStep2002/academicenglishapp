@@ -28,6 +28,15 @@
   let dashboardHtml, sharedKnowledge, full, subject, api, levelNumber;
   let session, rotation, matchTimer, ratingDeck;
   const sources = new WeakMap();
+  const mixed = () => window.AEA_MIX?.active();
+  function checkpoint(){
+    if(!mixed()) return;
+    window.AEA_MIX.local().collection = {...session, history:session.history.map(r=>({
+      game:r.game, topic:r.topic, seen:[...r.seen]
+    }))};
+    window.AEA_MIX.save();
+  }
+  function advance(){ if(mixed()) window.AEA_MIX.next(); else nextRound(); }
 
   async function loadLayout(){
     const response=await fetch(layoutURL);
@@ -244,7 +253,7 @@
     return choose(choices.filter((_,i)=>counts[i]===Math.min(...counts)));
   }
   function nextRound(){
-    if(location.hash!=='#main-game')return;
+    if(location.hash!=='#main-game' && !mixed())return;
     clearInterval(matchTimer);
     const pools=[];
     for(const id of ids){
@@ -255,8 +264,8 @@
     if(ids.length===topics.length && sharedKnowledge.some(included)){
       apply(subject,[],true);pools.push({id:'general',games:eligibleGames()});
     }
-    if(!pools.length){api.go('#');return;}
-    const index=session.retries.findIndex(r=>r.due<=session.n);
+    if(!pools.length){if(mixed())window.AEA_MIX.unavailable();else api.go('#');return;}
+    const index=session.retries.findIndex(r=>r.due<=session.n && pools.some(p=>p.id===r.topic && p.games.some(g=>g.key===r.game)));
     const retry=index<0 ? null : session.retries.splice(index,1)[0];
     const topic=retry?.topic ?? leastRecent(pools.map(p=>p.id),'topic');
     const pool=pools.find(p=>p.id===topic);
@@ -279,14 +288,21 @@
     game.run();
     const title=topic==='general'?cfg.eyebrow+' General Knowledge':names([topic])[0];
     const head=document.querySelector('.g-head');
-    head.querySelector('.g-eyebrow').textContent='Main Game · '+title;
-    const controls=document.createElement('div'); controls.className='business-session-controls';
-    controls.innerHTML='<span class="business-clock"></span><button type="button" class="btn">Skip</button><a href="#finished" class="btn">Finish</a>';
-    controls.querySelector('button').onclick=nextRound;head.append(controls);
+    let clock;
+    if(mixed()){
+      window.AEA_MIX.controls(head,title,key==='match');
+      checkpoint();
+    } else {
+      head.querySelector('.g-eyebrow').textContent='Main Game · '+title;
+      const controls=document.createElement('div'); controls.className='business-session-controls';
+      controls.innerHTML='<span class="business-clock"></span><button type="button" class="btn">Skip</button><a href="#finished" class="btn">Finish</a>';
+      controls.querySelector('button').onclick=nextRound;head.append(controls);
+      clock=controls.firstElementChild;
+    }
     // Timed boards keep their five pairs and native three-pair refill.
-    if(key==='match'){
+    if(key==='match' && !mixed()){
       const end=Date.now()+30000;
-      const tick=()=>{const left=Math.max(0,Math.ceil((end-Date.now())/1000));controls.firstElementChild.textContent=left+'s';if(!left)nextRound();};
+      const tick=()=>{const left=Math.max(0,Math.ceil((end-Date.now())/1000));clock.textContent=left+'s';if(!left)advance();};
       tick();matchTimer=setInterval(tick,200);
     }
   }
@@ -305,10 +321,16 @@
     const {topic,game}=rotation;
     if(!session.retries.some(r=>r.topic===topic && r.game===game && r.id===item.id))
       session.retries.push({topic,game,id:item.id,due:session.n+3+Math.floor(Math.random()*3)});
+    checkpoint();
   }
   function route(hash,engine){
     api=engine; rotation=null;
-    document.body.classList.toggle('business-main',hash==='main-game');
+    document.body.classList.toggle('business-main',hash==='main-game' || !!mixed());
+    if(mixed()){
+      session=window.AEA_MIX.local().collection || newSession();
+      session.history=session.history.map(r=>({...r,seen:new Set(r.seen)}));
+      nextRound();return true;
+    }
     if(hash==='main-game'){
       session=newSession();nextRound();return true;
     }
@@ -326,9 +348,9 @@
   window.AEA_COLLECTION={
     load,apply,route,dashboard,target,levelsLabel,order,dealt,measuredTopic,
     get wordsForProgress(){return full.words;},
-    get advance(){return rotation ? nextRound : null;},
+    get advance(){return rotation ? advance : null;},
     retry(item){if(rotation?.game!=='match')scheduleRetry(item);},
     missedPair:scheduleRetry,
-    mark(ok,points){if(rotation){session.answers++;session.correct+=Number(ok);session.points+=points;}}
+    mark(ok,points){if(rotation){session.answers++;session.correct+=Number(ok);session.points+=points;checkpoint();}}
   };
 })();

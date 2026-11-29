@@ -908,3 +908,9 @@ html.aea-staffed.aea-crumbed .aea-staff .aea-content p:has(> .backlink[href="#/"
 .sr-admin .rep-count { font-weight: 400; color: var(--sh-muted); }
 /* A board game or a starter on the projector covers the whole screen: the sidebar and the top bar step out of the way */
 html.bg-on .aea-side, html.bg-on .aea-top { visibility: hidden; }
+
+/* Session controls appear only when practice was launched from the English homepage. */
+.aea-mix-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.aea-mix-controls small { flex-basis: 100%; }
+.aea-mix-controls span:empty { display: none; }
+#app .bar:has(.aea-mix-controls) { flex-wrap: wrap; }

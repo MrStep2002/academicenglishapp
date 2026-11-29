@@ -104,14 +104,9 @@ function hello(d){
       ? `<p class="aea-mono" style="margin:0">Your level: <b>${esc(L_.name)}</b></p><div class="aea-bar" role="img" aria-label="${L_.next ? `${L_.pct}% of the way to ${esc(L_.next)}` : 'Top level'}"><i style="width:${L_.pct}%"></i></div>`
       : `<p class="aea-mono" style="margin:0">Your level</p><p style="margin:0;color:var(--sh-ink2)">It shows after ${CAL} answers in any subject.</p>`}</div>`;
 }
-function practiceHref(subject){
-  return ROOT + subject.path + (subject.topics ? '#main-game' : '');
-}
 function practiceTile(week){
   const tile = HOME.querySelector('#home-practice-tile').content.firstElementChild.cloneNode(true);
-  const choices = catalog.selected(), play = tile.querySelector('[data-home-play]');
-  if(choices.length===1) play.href = practiceHref(choices[0]);
-  else play.setAttribute('aria-haspopup','dialog');
+  tile.querySelector('[data-home-play]').setAttribute('aria-haspopup','dialog');
   tile.querySelector('.aea-week ol').innerHTML = week;
   return tile.outerHTML;
 }
@@ -189,22 +184,43 @@ function drawHome(){
 }
 function wirePractice(){
   const dialog = document.getElementById('practice-picker');
+  const mix = window.AEA_MIX, form = dialog.querySelector('#practice-choices');
+  const checked = () => [...form.querySelectorAll('input:checked')].map(input=>input.value);
+  form.onchange = () => { form.querySelector('button').disabled = !checked().length; };
+  form.onsubmit = event => {
+    event.preventDefault();
+    try { mix.start(checked()); }
+    catch(error){
+      const alert = form.querySelector('[role="alert"]');
+      alert.textContent = 'Practice needs browser storage for this tab. Allow storage and try again.';
+      alert.hidden = false;
+    }
+  };
+  const summary = mix.result();
+  if(summary){
+    const result = document.getElementById('practice-result');
+    result.querySelector('p').textContent = summary;
+    result.showModal();
+  }
   HOME.addEventListener('click', e=>{
     if(!e.target.closest('[data-home-play]')) return;
     const choices = catalog.selected();
-    if(choices.length===1) return;
     e.preventDefault();
     if(!choices.length){
       e.stopPropagation();
       window.AEA_SHELL.openSubjects();
       return;
     }
-    dialog.querySelector('ul').replaceChildren(...choices.map(s=>{
-      const item = document.createElement('li'), link = document.createElement('a');
-      link.href = practiceHref(s); link.textContent = s.name;
-      item.append(link);
+    form.querySelector('[role="alert"]').hidden = true;
+    form.querySelector('ul').replaceChildren(...choices.map((s,i)=>{
+      const item = document.createElement('li'), input = document.createElement('input'), label = document.createElement('label');
+      item.className = 'aea-pick-row';
+      input.type = 'checkbox'; input.checked = true; input.value = s.path; input.id = 'practice-subject-'+i;
+      label.htmlFor = input.id; label.textContent = s.name;
+      item.append(input,label);
       return item;
     }));
+    form.onchange();
     dialog.showModal();
   });
   window.addEventListener('pagehide', ()=>{ if(dialog.open) dialog.close(); });
