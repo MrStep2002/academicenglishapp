@@ -1,0 +1,108 @@
+#app[data-view="topic"] .business-top { align-items: center; gap: 20px 24px; }
+.business-level-controls { display: grid; grid-template-columns: minmax(0,1fr); width: 314px; max-width: 100%; padding: 14px 16px; gap: 12px; border: 1px solid var(--sh-fc-line); border-radius: 14px; background: var(--sh-fc-bg); }
+#app[data-view="topic"] .sets.levels.business-levels { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)) 1.2fr; width: 100%; gap: 6px; }
+#app[data-view="topic"] .sets.levels.business-levels .chip { justify-content: center; min-width: 0; min-height: 38px; padding: 0 6px; }
+#app[data-view="topic"] .business-current-level { flex: none; width: 100%; min-width: 0; }
+#app[data-view="topic"] .business-current-level .lvl-k { font-size: 11px; letter-spacing: .045em; white-space: nowrap; }
+.business-topics { display: flex; flex-direction: column; gap: 8px; }
+.business-topics-label { font: 400 12px/1.4 var(--sh-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--sh-muted); }
+#app[data-view="topic"] .business-topics .sets.levels { gap: 6px; }
+#app[data-view="topic"] .business-topics .sets.levels .chip { padding: 0 11px; font-size: 14px; min-height: 40px; }
+.business-dashboard { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-rows: 260px 220px; gap: 20px; }
+.business-go { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 12px; min-width: 0; padding: 24px 30px; border: 1px solid var(--sh-navy); border-radius: 16px; background: var(--sh-navy); color: var(--sh-navy-ink); text-decoration: none; }
+.business-go:hover { border-color: var(--sh-off); box-shadow: 0 6px 18px rgba(21,25,53,.06); }
+.business-go h2 { margin: 0; font: 400 clamp(36px,3.3vw,48px)/1.05 var(--sh-serif); color: var(--sh-navy-ink); }
+.business-go-copy { display: grid; grid-template-rows: auto auto 1fr; align-self: stretch; gap: 10px; min-width: 0; }
+.business-go-copy h2 { font-size: 40px; }
+.business-go-copy p { margin: 0; font-size: 16px; line-height: 1.4; color: var(--sh-navy-muted); }
+.business-go-copy .aea-btn { place-self: center; width: min(100%, 11rem); min-height: 50px; padding: 0 12px; font-size: 18px; }
+.business-mouse { width: 200px; height: 200px; object-fit: contain; flex: none; }
+.business-vocab.fc-area { flex: initial; padding: 14px 18px; gap: 10px; }
+.business-vocab .t-sec-top { gap: 6px; }
+.business-vocab .t-sec-top h2 { font-size: 23px; }
+.business-text-link { padding: 0; border: 0; background: transparent; color: var(--sh-link); text-decoration: underline; text-underline-offset: 2px; font: 700 14px/1.4 var(--sh-body); }
+.business-vocab .fc-stack { padding-right: 30px; flex: 1; min-height: 0; }
+.business-vocab .fc-layer { border-radius: 12px; }
+.business-vocab .fc-layer.l3 { top: 12px; bottom: 12px; left: 30px; right: 0; }
+.business-vocab .fc-layer.l2 { top: 8px; bottom: 8px; left: 20px; right: 10px; }
+.business-vocab .fc-layer.l1 { top: 4px; bottom: 4px; left: 10px; right: 20px; }
+.business-vocab .fc, .business-vocab .fc-inner { height: 100%; }
+.business-vocab .fc-face { min-height: 0; height: 100%; padding: 12px 15px 40px; gap: 5px; border-radius: 12px; overflow: auto; }
+.business-vocab .fc-word-row { flex-wrap: nowrap; gap: 10px; }
+.business-vocab .fc-word { font-size: 31px; }
+.business-vocab .fc-say { width: 32px; height: 32px; }
+.business-vocab .fc-pos, .business-vocab .fc-stage { font-size: 11px; }
+.business-vocab .fc-tip { font-size: 12px; padding-right: 82px; }
+.business-vocab .fc-def { font-size: 16px; line-height: 1.35; }
+.business-vocab .fc-flip { min-height: 28px; right: 10px; bottom: 8px; padding: 0 10px; gap: 5px; font-size: 12px; }
+.business-vocab .fc-flip::before { font-size: 14px; }
+.business-vocab .fc-nav { padding: 0; gap: 7px 10px; }
+.business-vocab .fc-btn { min-height: 32px; padding: 0 12px; gap: 4px; font-size: 13px; }
+.business-vocab .fc-btn.fc-next { padding: 0 14px; }
+.business-vocab .fc-shuf { width: 32px; padding: 0; font-size: 22px; }
+.business-vocab .fc-n { min-width: 62px; font-size: 12px; }
+.business-circuit.aea-circuit { padding: 22px 26px; gap: 12px 20px; flex: initial; align-items: center; border: 1px solid var(--sh-line); background: var(--sh-card); color: var(--sh-ink); }
+.business-circuit .aea-circuit-main { flex: 1 1 240px; gap: 10px; }
+.business-circuit h2 { font-size: 31px; color: var(--sh-ink); }
+.business-circuit p { font-size: 16px; color: var(--sh-ink2); }
+.business-circuit .aea-btn { min-height: 42px; padding: 0 18px; font-size: 15px; }
+.business-progress.t-mine { max-width: none; flex: initial; padding: 20px 24px; gap: 11px; }
+.business-progress .t-mine-big b { font-size: 40px; }
+.business-progress .t-mine-big span { font-size: 15px; }
+.business-progress .t-mine-bar { height: 9px; flex: none; }
+.business-progress .t-mine-key { gap: 6px 22px; font-size: 14px; }
+.business-progress .t-mine-key b { font-size: 13px; }
+.business-progress .t-mine-note { padding-top: 9px; font-size: 13px; }
+@media (max-width: 1300px) and (min-width: 860px) {
+  .business-mouse { width: 170px; height: 170px; }
+  .business-go { padding: 22px; }
+  .business-circuit h2 { font-size: 28px; }
+}
+@media (max-width: 1050px) {
+  .business-top .t-title h1 { font-size: 46px; }
+  .business-dashboard { grid-template-rows: minmax(260px,auto) 240px; }
+  .business-go { padding: 20px; }
+  .business-mouse { width: 145px; height: 145px; }
+  .business-go h2 { font-size: 34px; }
+}
+@media (min-width: 700px) and (max-width: 1150px) {
+  .business-go { grid-template-columns: minmax(0,1fr) 34%; }
+  .business-mouse { justify-self: end; max-width: 100%; height: auto; }
+}
+@media (max-width: 699px) {
+  .business-top .t-title h1 { font-size: 42px; }
+  .business-dashboard { grid-template-columns: minmax(0,1fr); grid-template-rows: auto 280px auto auto; }
+  .business-go { grid-template-columns: minmax(0,1fr) 140px; gap: 12px 16px; padding: 20px 24px; }
+  .business-go-copy { display: contents; }
+  .business-go h2 { font-size: 42px; grid-column: 1 / -1; }
+  .business-go-copy p, .business-go-copy .aea-btn { grid-column: 1; }
+  .business-mouse { width: 140px; height: 140px; grid-column: 2; grid-row: 2 / 4; }
+  .business-circuit, .business-progress { min-height: 220px; }
+  .business-vocab .t-sec-top h2 { font-size: 22px; }
+  #app[data-view="topic"] .business-topics .sets.levels .chip { max-width: 100%; white-space: normal; text-align: left; padding-top: 7px; padding-bottom: 7px; }
+  #app[data-view="topic"] .cols { grid-template-columns: minmax(0,1fr); }
+  #app[data-view="topic"] .games-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 370px) {
+  .business-go { padding: 18px; grid-template-columns: minmax(0,1fr) 110px; }
+  .business-go h2 { font-size: 36px; }
+  .business-mouse { width: 110px; height: 110px; }
+  .business-vocab { padding-left: 12px; padding-right: 12px; }
+  .business-vocab .fc-word { font-size: 25px; }
+  .business-vocab .fc-nav { column-gap: 6px; }
+  .business-vocab .fc-btn { padding-left: 9px; padding-right: 9px; }
+}
+
+.business-go[aria-disabled="true"] .aea-btn { opacity: .55; }
+.business-vocab .fc-stack { touch-action: pan-y; }
+.business-session-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.business-clock { font: 700 15px/1.4 var(--sh-mono); }
+.business-main #app[data-main-game="tf"] .feedback > span:not(.verdict),
+.business-main .feedback .wd, .business-main .errlist .why { display: none; }
+.business-rating { max-width: 680px; margin: 0 auto; }
+.rating-face { touch-action: none; user-select: none; position: relative; text-align: center;
+  padding: clamp(30px,6vw,75px) 14px; background: var(--sh-fc-bg); border: 1px solid var(--sh-fc-line); border-radius: 12px; }
+.rating-face h2 { font: 400 clamp(32px,5vw,56px)/1.12 var(--sh-serif); margin: 10px 0; overflow-wrap: anywhere; }
+.rating-face .gesture { position: absolute; bottom: 8px; left: 0; right: 0; color: var(--sh-link); }
+.business-rating .ratings { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; margin-top: 16px; }
+.business-rating .ratings .btn { min-width: 0; padding: 8px 4px; }

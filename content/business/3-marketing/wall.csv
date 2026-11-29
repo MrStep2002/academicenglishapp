@@ -1,1 +1,31 @@
 ﻿id,level,group,word1,word2,word3,word4,word5,word6
+bus3-wall-ad-media,A1,Advertising media,billboard,radio,television,newspaper,magazine,website
+bus3-wall-packaging-materials,A1,Materials used for packaging,cardboard,glass,paper,aluminium,plastic,steel
+bus3-wall-sales-promotions,A2,Sales-promotion offers,discount voucher,free sample,buy one get one free,prize competition,loyalty points,free gift
+bus3-wall-online-transactions,A2,Online commercial activities,online shopping,mobile banking,internet banking,online ticketing,digital payment,click-and-collect
+bus3-wall-four-ps,A1,The four Ps of the marketing mix,product,price,place,promotion,,
+bus3-wall-segmentation-variables,A2,Variables used in market segmentation,age,income,location,gender,lifestyle,occupation
+bus3-wall-primary-research,B1,Primary market-research methods,questionnaire,survey,interview,focus group,observation,product test
+bus3-wall-secondary-sources,B1,Secondary market-research sources,government statistics,market report,trade magazine,competitor website,industry database,published census
+bus3-wall-research-quality,B2,Quality criteria for research evidence,reliability,relevance,accuracy,representativeness,recency,freedom from bias
+bus3-wall-quantitative-measures,B1,Examples of quantitative measures,customer ages,weekly sales totals,market-share percentages,footfall counts,average ratings,daily order counts
+bus3-wall-product-opinions,A2,Short evaluative descriptions of a product,too expensive,easy to open,looks stylish,difficult to carry,tastes pleasant,feels flimsy
+bus3-wall-lifecycle-stages,A2,Stages of the product life cycle,introduction,growth,maturity,decline,,
+bus3-wall-pricing-methods,B1,Pricing methods,cost-plus pricing,competitive pricing,penetration pricing,price skimming,dynamic pricing,
+bus3-wall-bottle-features,A2,Physical features of a bottle,colour,shape,size,lid type,grip texture,volume
+bus3-wall-brand-identifiers,A2,Things that identify a brand,brand name,logo,slogan,brand colours,mascot,signature jingle
+bus3-wall-intermediaries,B1,Distribution intermediaries,wholesaler,retailer,agent,distributor,broker,import merchant
+bus3-wall-advertising-appeals,B1,Advertising appeals and techniques,celebrity endorsement,humour,status appeal,emotional storytelling,fear appeal,social proof
+bus3-wall-market-adaptation,B2,Ways to adapt an offer for an overseas market,translated labels,local pack sizes,adapted flavours,climate-specific design,localised advertising,culturally suitable imagery
+bus3-wall-consumer-protection,B1,Actions supporting consumer protection,refund,replacement,repair,accurate labelling,clear prices,safety information
+bus3-wall-cybersecurity,B2,Measures supporting cyber security,encryption,strong passwords,two-factor authentication,security updates,access controls,data backups
+bus3-wall-loyalty-indicators,B1,Indicators of customer loyalty,repeat purchases,renewals,repeat bookings,brand preference,continued subscriptions,low customer churn
+bus3-wall-pricing-influences,B2,Factors influencing a pricing decision,unit cost,competitor prices,customer demand,perceived value,business objectives,product-life-cycle stage
+bus3-wall-extension-actions,B1,Product-life-cycle extension actions,new colour,new flavour,revised packaging,new use,new market,added feature
+bus3-wall-digital-ad-metrics,C1,Digital advertising measures,impressions,click-through rate,reach,frequency,cost per click,conversion rate
+bus3-wall-market-compounds,B1,Business terms ending in 'market',target market,niche market,mass market,overseas market,domestic market,consumer market
+bus3-wall-brand-compounds,B2,Words that can follow 'brand',image,loyalty,awareness,identity,positioning,equity
+bus3-wall-sales-compounds,B1,Words that can follow 'sales',revenue,volume,promotion,forecast,target,growth
+bus3-wall-sampling-vocab,C1,Research-sampling vocabulary,population,sample,sample size,sampling frame,random selection,response rate
+bus3-wall-free-text-records,B2,Forms of free-text research records,customer comments,interview transcripts,written explanations,open-ended answers,review text,focus-group notes
+bus3-wall-misleading-promotion,B2,Examples of dishonest promotion,invented testimonials,concealed mandatory fees,fake reviews,false origin labels,fabricated endorsements,fake expiry deadlines

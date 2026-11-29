@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#151935">
+<title>Reading · English</title>
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../css/home.css?v=2026-11-03b">
+<link rel="stylesheet" href="../../css/site.css?v=2026-11-11a">
+</head>
+<body class="aea-page">
+<main class="aea-wrap aea-rc">
+  <!-- New look (redesign stage 3, 8 Nov 2026): the heading, the reading level, then the activities. Recall and Total Recall
+       added 10 Nov 2026; on phones too since then (teacher: "the kids can read on their phones if they want") -->
+  <header class="aea-pagehead">
+    <p class="aea-eyebrow" style="color:#b4286a">English</p>
+    <h1 class="aea-h1">Reading</h1>
+    <p class="aea-lead">Longer reading and response, and reading to remember.</p>
+  </header>
+
+  <section class="aea-card aea-lv lv" aria-labelledby="t-lv">
+    <div class="aea-lv-text">
+      <h2 id="t-lv">Reading level</h2>
+      <p>Choose the level of the passages you want to read. The green dot marks your level.</p>
+    </div>
+    <div class="lv-chips" id="lvChips" role="group" aria-label="Reading levels"></div>
+  </section>
+
+  <section class="aea-acts" aria-label="Activities">
+    <a class="aea-act" href="close-reading/index.html">
+      <span class="aea-act-name">Close reading</span>
+      <span class="aea-act-sub">Read a passage carefully, then answer questions about it.</span>
+      <span class="aea-act-go" aria-hidden="true">Start <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+    </a>
+    <a class="aea-act" href="big-idea/index.html">
+      <span class="aea-act-name">Big idea</span>
+      <span class="aea-act-sub">Read a passage, then choose the idea that sums it up.</span>
+      <span class="aea-act-go" aria-hidden="true">Start <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+    </a>
+    <a class="aea-act" href="note-taking/index.html">
+      <span class="aea-act-name">Note taking</span>
+      <span class="aea-act-sub">Read a passage, then choose the notes that belong under a heading.</span>
+      <span class="aea-act-go" aria-hidden="true">Start <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+    </a>
+    <a class="aea-act" href="recall/index.html">
+      <span class="aea-act-name">Recall</span>
+      <span class="aea-act-sub">Read a passage, then choose what it said, from memory.</span>
+      <span class="aea-act-go" aria-hidden="true">Start <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+    </a>
+    <a class="aea-act" href="total-recall/index.html">
+      <span class="aea-act-name">Total Recall</span>
+      <span class="aea-act-sub">Read a list, then type what you remember.</span>
+      <span class="aea-act-go" aria-hidden="true">Start <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+    </a>
+  </section>
+</main>
+<script>
+  // Reading level: ONE level at a time (or All levels). The games read this choice (localStorage aea:reading-levels).
+  (function(){
+    var NAMES = ['Foundation', 'Foundation+', 'Intermediate', 'Intermediate+', 'Advanced'], ALL = 'All levels', KEY = 'aea:reading-levels';
+    var r = null;   // the student's overall level (1-5.99) from the games they have played
+    try { var d = JSON.parse(localStorage.getItem('aea:progress:v1')) || {}, sum = 0, n = 0;
+      Object.keys(d.topics || {}).forEach(function(k){ var t = d.topics[k]; if (t.n >= 10) { sum += t.r * t.n; n += t.n; } });
+      if (n) r = sum / n; } catch (e) {}
+    var mine = r == null ? null : NAMES[Math.max(0, Math.min(4, Math.floor(r) - 1))];
+    var saved = null; try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    var choice = Array.isArray(saved) && saved.length === 1 && (saved[0] === ALL || NAMES.indexOf(saved[0]) > -1) ? saved[0] : (mine || ALL);
+    var box = document.getElementById('lvChips'), opts = [ALL].concat(NAMES);
+    function draw(){
+      box.innerHTML = opts.map(function(name){ return '<button class="lv-chip' + (name === mine ? ' good' : '') + '" aria-pressed="' + (name === choice) + '">' + name + '</button>'; }).join('');
+      Array.prototype.forEach.call(box.children, function(b, i){ b.onclick = function(){
+        choice = opts[i]; try { localStorage.setItem(KEY, JSON.stringify([choice])); } catch (e) {} draw(); }; });
+    }
+    draw();
+  })();
+</script>
+<script src="../engine/points.js?v=2026-10-29b" data-side="en"></script>
+<script src="../engine/account.js?v=2026-11-08v"></script>
+<script src="../engine/subjects.js?v=2026-11-11d"></script>
+<script src="../engine/shell.js?v=2026-11-11b"></script>
+<script>if(window.AEA_SHELL && AEA_SHELL.crumbs) AEA_SHELL.crumbs([{label:'Home', href:AEA_SHELL.home()}, {label:'Reading'}]);</script>
+</body>
+</html>

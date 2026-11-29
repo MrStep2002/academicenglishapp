@@ -7,6 +7,7 @@
 const ROOT = ((document.currentScript && document.currentScript.src) || '/en/engine/app.js').replace(/en\/engine\/app\.js([?#].*)?$/, '');
 const $app = document.getElementById('app');
 const CFG = $app.dataset;   // data-name, data-blurb, data-back, data-back-label, data-only, data-content, data-reading, data-format, data-store, data-odd, data-hide, data-list, data-linked
+const collection = CFG.collection && window.AEA_COLLECTION;
 const KEY = CFG.store || (CFG.content||'').replace(/\/+$/,'').split('/').pop() || 'topic';   // where this page's progress is saved
 const SIDE = (CFG.only==='zh' || /^zh/.test(KEY)) ? 'zh' : 'en';
 // The new look (redesign stage 2, 8 Nov 2026): English pages with the site shell (en/engine/shell.js: sidebar and top bar)
@@ -136,7 +137,7 @@ function clozeRow(file, r, warn){
 }
 const CLOZE_FILES = {'word-choice':'wchoice', 'open-cloze':'ocloze', 'word-formation':'wform'};   // file → where buildSubject keeps it
 // The CSV rows → the data the games use. A row that cannot be used is skipped, with a note in the browser console saying why.
-function buildSubject(T){
+function buildSubject(T, topicConfig=CFG){
   const S={key:KEY, words:[], alike:[], accept:[], gaps:[], builds:[], errors:[], tf:[], rw:[], reads:[], questions:[], extracts:[], passages:[], gk:[], must:[], evidence:[], translations:[], wchoice:[], ocloze:[], wform:[]};
   const warn=(file,r,msg)=>console.warn(`${file}.csv${r&&r.id?' ('+r.id+')':''}: ${msg}`);
   const lv=(file,r)=>{ const v=(r.level||'').trim();
@@ -260,10 +261,10 @@ function buildSubject(T){
   // data-linked="yes" on a page: its other games use only content linked to its own words (Fill the gap rows whose word
   // is on the page); everything else stays on the main page. Used by Describing people.
   S.allWords=S.words;
-  const want=String(CFG.list||'').split(/[\s,;]+/).map(x=>x.trim().toLowerCase()).filter(Boolean);
+  const want=String(topicConfig.list||'').split(/[\s,;]+/).map(x=>x.trim().toLowerCase()).filter(Boolean);
   if(want.length){
     S.words=S.words.filter(w=>!w.lists.length || w.lists.some(l=>want.includes(l)));
-    if(CFG.linked){ const on=new Set(S.words.map(w=>w.id));
+    if(topicConfig.linked){ const on=new Set(S.words.map(w=>w.id));
       S.gaps=S.gaps.filter(g=>g.wid && on.has(g.wid)); S.evidence=S.evidence.filter(g=>g.wid && on.has(g.wid));
       ['builds','errors','tf','rw','reads','questions','extracts','gk','wchoice','ocloze','wform'].forEach(k=>{ S[k]=[]; }); }
   }
@@ -278,6 +279,16 @@ function buildSubject(T){
 const FILES = ['words','gaps','builds','errors','tf','right-wrong','reads','questions','extracts','knowledge','evidence', ...Object.keys(CLOZE_FILES)];
 let readingState = 'none';
 function boot(){
+  if(collection){
+    collection.load(FILES, parseCSV, buildSubject, levelNum).then(subject=>{
+      window.AEA_SUBJECT=subject;
+      main(subject);
+    }).catch(error=>{
+      console.error(CFG.name+' could not load:', error);
+      $app.innerHTML='<p class="notice">'+esc(CFG.name)+' could not load. <a href="">Try again</a></p>';
+    });
+    return;
+  }
   const dir=CFG.content ? CFG.content.replace(/\/*$/,'/') : '';
   // data-only="quiz" (General knowledge, 11 Nov 2026): the folder's knowledge.csv only, played on its own (route())
   const jobs=(dir ? (SIDE==='zh' ? ['words','builds','evidence','translation'] : CFG.only==='quiz' ? ['knowledge'] : FILES) : []).map(f=>[f, dir+f+'.csv']);
@@ -361,10 +372,10 @@ const P = (function(){
   const dayKey=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
   const zhSide = CFG.only==='zh' || /^zh/.test(KEY);
   const overall = () => { let sum=0, n=0; Object.values(data.topics).forEach(t=>{ if(t.n>=CAL){ sum+=t.r*t.n; n+=t.n; } }); return n ? sum/n : null; };
-  const topic = () => { data=load(); return data.topics[KEY]; };
+  const topic = () => { data=load(); return collection ? collection.measuredTopic(data.topics) : data.topics[KEY]; };
   // A new topic starts from the student's level elsewhere, if there is one. That start is only a guess,
   // but it is better than nothing, so it counts as a few answers (h) and the first answers move it less.
-  const ensure = () => { if(data.topics[KEY]) return data.topics[KEY]; const o=overall();
+  const ensure = () => { if(data.topics[KEY]) return data.topics[KEY]; const o=(collection && collection.measuredTopic(data.topics)?.r) ?? overall();
     return (data.topics[KEY]={name:CFG.name||KEY, side:zhSide?'zh':'en', href:location.pathname, r:o ?? (zhSide?2:3), h:o==null?0:3, n:0, right:0}); };
   const label = r => { const b=Math.max(1, Math.min(5, Math.floor(r))), code=LEVEL_CODES[b];
     return {code, name:LEVEL_NAMES[code]||'', zh:LEVEL_ZH[code]||'', pct: b>=5 ? 100 : Math.round((r-b)*100), next: LEVEL_NAMES[LEVEL_CODES[b+1]]||'', nextZh: LEVEL_ZH[LEVEL_CODES[b+1]]||''}; };
@@ -392,8 +403,9 @@ const P = (function(){
         if(ok){ if(now>=rec.due && rec.s<4){ rec.s++; rec.due=now+WAIT[rec.s]; } rec.c=(rec.c||0)+1; }
         else { rec.s=Math.max(rec.s?1:0, rec.s-1); rec.due=now; rec.c=0; } });   // c: right answers in a row (Chinese side: 2 = confident)
       let known=0, fam=0, learn=0;
-      S.words.forEach(w=>{ const s=(data.words[w.id]||{}).s||0; if(s>=4) known++; else if(s>=2) fam++; else if(s>=1) learn++; });
-      t.words={total:S.words.length, known, fam, learn};
+      const progressWords=collection ? collection.wordsForProgress : S.words;
+      progressWords.forEach(w=>{ const s=(data.words[w.id]||{}).s||0; if(s>=4) known++; else if(s>=2) fam++; else if(s>=1) learn++; });
+      t.words={total:progressWords.length, known, fam, learn};
       // Points: only right answers earn them (level of the item, or the side's starting level if it has none)
       const noPoints=item?.noPoints;   // Recall after a review still records progress, with no award or deduction
       let pts=0;
@@ -401,7 +413,8 @@ const P = (function(){
         pts=row[band-1]; if(item && item.qs>1) pts=Math.ceil(pts/item.qs);
         if(item && item.bonus>0) pts+=Math.round(item.bonus);   // Recall's speed bonus (10 Nov 2026)
         t.pts=(t.pts||0)+pts; }
-      save(); if(msg && !zhSide) toastLevel(msg);
+      save(); if(collection) collection.mark(ok, pts);
+      if(msg && !zhSide) toastLevel(msg);
       if(zhSide && !classRun){ const r=store.get('zhrecent', []); r.push(ok?1:0); store.set('zhrecent', r.slice(-20)); }   // pace of new words (zhPace)   // the Chinese side has its own level-up message (zhPoolWords)
       if(classRun) classCount(ok);   // a class game: +1 / -1
       else if(inCircuit && window.AEA_CIRCUIT) AEA_CIRCUIT.count(PAGE, ok, pts);
@@ -416,7 +429,7 @@ const P = (function(){
 // Order a round so that work near the student's level comes first, then words due for review;
 // words already known come last. Items with no level are simply shuffled.
 function rankForLevel(items){
-  const target=P.rating()+0.25, now=Date.now();
+  const target=(collection ? collection.target(P.rating()) : P.rating())+0.25, now=Date.now();
   // Chinese side (31 Oct): no level target; shaky words first, words never answered soon after, confident ones less often, known ones last
   if(SIDE==='zh' && !classRun) return spaceOut(items.map(it=>{ let sc=Math.random()*0.8; const w=wordOf(it), rec=w && P.wordRec(w.id);
       if(w){ if(!rec) sc-=0.3; else if(!zhConfident(w)) sc-=0.6; else if(rec.s>=4 && rec.due>now) sc+=0.9; else sc+=0.3; }
@@ -472,7 +485,7 @@ let inCircuit = false;   // playing a station of the Daily Circuit: the student'
 // Chinese side: the circuit uses the level the student chose on that topic, because that is where their word bank is
 // (Learn the words teaches at the chosen level and doesn't move their level; 27 Oct). No level chosen: their own level.
 // Chinese side (31 Oct): no level buttons; the level is the one their words have reached (zhBand), never chosen.
-const chosenBand = () => classRun ? classBand() : SIDE==='zh' ? zhBand() : !inCircuit && pickedBand!=null && LEVELS.includes(pickedBand) ? pickedBand : myBand();
+const chosenBand = () => collection ? null : classRun ? classBand() : SIDE==='zh' ? zhBand() : !inCircuit && pickedBand!=null && LEVELS.includes(pickedBand) ? pickedBand : myBand();
 const chooseBand = b => { pickedBand = b; store.set('level', b==null ? null : LEVEL_CODES[b]); };
 // A choice that has become the student's own level is dropped, so from then on the page follows their level again
 const tidyChoice = () => { if(pickedBand!=null && P.known() && pickedBand===myBand()) chooseBand(null); };
@@ -668,14 +681,14 @@ function qfWrong(card, next){
 function Deck(items){   // items: a list, or a function giving the list (read again on refill, and every 4 cards for newcomers)
   let queue=[], last=null, calls=0; const retried=new Set(), dealt=new Set(), live=typeof items==='function', src=live ? items : ()=>items;
   const newcomers=()=>{ const inQ=new Set(queue); shuffle(src().filter(x=>!inQ.has(x) && !dealt.has(x) && x!==last && !hiddenItem(x))).forEach(x=>queue.splice(Math.min(queue.length, 1+Math.floor(Math.random()*4)), 0, x)); };   // (shuffled: not in the file's order)
-  const refill=()=>{ dealt.clear(); const all=src(), shown=all.filter(x=>!hiddenItem(x)); queue=rankForLevel(shown.length ? shown : all); if(queue.length>1 && queue[0]===last) queue.push(queue.shift()); };
+  const refill=()=>{ dealt.clear(); const all=src(), shown=all.filter(x=>!hiddenItem(x)); queue=rankForLevel(shown.length ? shown : all); if(collection) collection.order(queue); if(queue.length>1 && queue[0]===last) queue.push(queue.shift()); };
   return {
     next(){ if(!queue.length) refill(); else if(live && ++calls%4===0) newcomers();
       while(queue.length>1 && hiddenItem(queue[0])) queue.shift();   // removed while this game was open
-      last=queue.shift(); dealt.add(last); return last; },
+      last=queue.shift(); if(collection) collection.dealt(last); dealt.add(last); return last; },
     // A missed item comes back once, a few cards later. Missed again, it waits for the next round,
     // so a student who is struggling still meets new items instead of the same few on a loop.
-    retry(item){ if(retried.has(item)){ retried.delete(item); return; } retried.add(item);
+    retry(item){ if(collection) collection.retry(item); if(retried.has(item)){ retried.delete(item); return; } retried.add(item);
       const pos=Math.min(queue.length, 3+Math.floor(Math.random()*3)); queue.splice(pos,0,item); }
   };
 }
@@ -837,6 +850,7 @@ function crumbsFor(back, cur){
 // there is no category page in between. Without it, the page keeps the older layout below.
 const COMPACT = CFG.layout==='compact';
 function menu(){
+  if(collection) return collection.dashboard();
   if(NEW_UI) return topicPage();
   if(COMPACT) return menuCompact();
   tidyChoice(); const n = pick(S.words).length;
@@ -1177,7 +1191,7 @@ function levelBoxInner(){
   else { const L=P.label(t.r); bar=L.pct;
     cap=zh ? T(`Your level: ${esc(L.name)}${L.next?` · ${L.pct}% of the way to ${esc(L.next)}`:''}`, `你的水平：${L.zh||esc(L.name)}${L.next?` · 距离下一级还有 ${100-L.pct}%`:''}`)
       : `Your level: ${esc(L.name)}${L.next?` · ${L.pct}% of the way to ${esc(L.next)}`:''}`; }
-  const lv=b==null ? T('Every level','所有级别') : zh && LEVEL_ZH[LEVEL_CODES[b]] ? T(nameHtml(bandName(b)), LEVEL_ZH[LEVEL_CODES[b]]) : nameHtml(bandName(b));
+  const lv=collection ? esc(collection.levelsLabel()) : b==null ? T('Every level','所有级别') : zh && LEVEL_ZH[LEVEL_CODES[b]] ? T(nameHtml(bandName(b)), LEVEL_ZH[LEVEL_CODES[b]]) : nameHtml(bandName(b));
   return `<h2 id="gLevelH">${T('Playing at','当前级别')}</h2><p class="g-lvl"><span>${lv}</span>${free && !zh?`<a href="#">${T('Change','更改')}</a>`:''}</p>
     <span class="g-bar" aria-hidden="true"><i style="width:${Math.round(bar)}%"></i></span><p class="g-cap">${cap}</p>`;
 }
@@ -1228,11 +1242,13 @@ function showCard(html){
   const old=feed.querySelector('.card'); if(old) old.remove();
   const card=document.createElement('div'); card.className='card enter'; card.innerHTML=html; lastMiss=null;
   feed.appendChild(card);
+  if(collection) queueMicrotask(()=>{ if(card.isConnected) card.querySelector('input[type=text]:enabled:not([readonly])')?.focus({preventScroll:true}); });
   if(listenGame && listenOn()) listenCard(card);   // Listen switch on: the text at the top is read out instead of shown
   const top=feed.getBoundingClientRect().top, bar=stickyTop(); if(top<bar) window.scrollBy(0, top-bar-16);
   return card;
 }
 function autoNext(card, next, ms){
+  if(collection && collection.advance) next=collection.advance;
   if(qf) return qfRight(card, next);   // Daily Circuit quick-fire: on after a steady second, whatever the game
   const dur=ms||AUTO_MS, bar=document.createElement('div'); bar.className='auto'; bar.innerHTML='<i></i>';
   bar.style.setProperty('--dur', dur+'ms'); card.appendChild(bar);
@@ -1243,6 +1259,7 @@ function autoNext(card, next, ms){
   keyHandler = e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fire(); } };
 }
 function manualNext(card, next, label, ms){
+  if(collection && collection.advance) next=collection.advance;
   if(qf) return qfWrong(card, next);   // Daily Circuit quick-fire: the answer stays until Continue
   const row=document.createElement('div'); row.className='next-row';
   row.innerHTML=`<button class="btn">${label||T('Next','下一个')+' →'}</button>`; card.appendChild(row);
@@ -1756,7 +1773,7 @@ function playMatch(mode, withZh){
       later(()=>{ spentL.add(+left.dataset.slot); spentR.add(+right_.dataset.slot);
         if(spentL.size>=REFILL_AT) refill(); else paint(); }, 450);
     } else {
-      if(!wrongOn.has(id)){ wrongOn.add(id); deck.retry(byId[id]); }
+      if(!wrongOn.has(id)){ wrongOn.add(id); deck.retry(byId[id]); if(collection) collection.missedPair(byId[id]); }
       toast(TX('Not a match. Try again.','不配对，再试一次。'), true);
       [a,b].forEach(x=>{ x.classList.remove('shake'); void x.offsetWidth; x.classList.add('shake'); later(()=>x.classList.remove('shake'),400); });
     }
@@ -4707,7 +4724,7 @@ function circuitBar(cur){
     <span class="cc-time" aria-hidden="true"><i id="ccFill"></i></span><b class="cc-secs" id="ccSecs" aria-label="seconds left"></b>
     <button class="cc-stop" type="button">${T('Stop','暂停')}</button></div>`;
   document.body.appendChild(bar);
-  bar.querySelector('.cc-stop').onclick=()=>{ leaveCircuit(); location.href=ROOT+SIDE+'/circuit/index.html'; };
+  bar.querySelector('.cc-stop').onclick=()=>{ leaveCircuit(); location.href=collection ? '#' : ROOT+SIDE+'/circuit/index.html'; };
   const total=(cur.secs||run.secs||60)*1000;
   const tick=()=>{ const r=C.active(SIDE), c=r && r.cur; if(!c || !inCircuit || c.left!=null){ stopCircuitBar(); return; }
     const left=Math.max(0, c.ends-Date.now()), f=document.getElementById('ccFill'), sx=document.getElementById('ccSecs');
@@ -4952,8 +4969,13 @@ function route(){
   const cg=/^class-(\d+)$/.exec(h);
   if(cg && (!CFG.only || CFG.only==='zh')){ if(!classRun || classRun.id!==+cg[1]) classOpen(+cg[1]); return; }
   if(classRun) leaveClass();
+  if(collection) collection.apply(S);
   if(h==='circuit' && !CFG.only || h==='circuit' && CFG.only==='zh') return circuitStation();
   if(inCircuit || document.getElementById('ccBar')) leaveCircuit();
+  if(collection && collection.route(h, {
+    frame, go, progress:P, refresh:route, gameColumnsHtml, stageOf, sayIt,
+    games:GAMES.filter(g=>!HIDE.has(g.key) && !phoneOff(g))
+  })) return;
   if(CFG.only==='progress') return progressPage();
   if(CFG.only==='passage'){   // a page that is just one reading game (e.g. Close reading)
     const back={href:CFG.back||'../index.html', label:CFG.backLabel||'Back'};

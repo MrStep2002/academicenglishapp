@@ -94,8 +94,8 @@ a.aea-nav:hover { background: var(--sh-hover); color: var(--sh-ink); }
 .aea-nav.on { background: var(--sh-on); color: var(--sh-on-ink); font-weight: 700; }
 .aea-nav.off { color: var(--sh-off); cursor: default; }
 /* My subjects: close together (a long name wraps, tightly) */
-.aea-mine .aea-subject { min-height: 30px; padding-top: 4px; padding-bottom: 4px; gap: 10px; font-size: 15px; line-height: 1.2; }
-.aea-mine .aea-dot { width: 16px; }
+.aea-mine .aea-subject, .aea-shared .aea-subject { min-height: 30px; padding-top: 4px; padding-bottom: 4px; gap: 10px; font-size: 15px; line-height: 1.2; }
+.aea-mine .aea-dot, .aea-shared .aea-dot { width: 16px; }
 .aea-dot { flex: none; width: 20px; display: flex; justify-content: center; }
 .aea-dot i { display: block; width: 9px; height: 9px; border-radius: 50%; }
 .aea-sec { display: flex; flex-direction: column; gap: 2px; }

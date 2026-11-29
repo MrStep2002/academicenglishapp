@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#151935">
+<meta name="description" content="Word games for English and Media: academic vocabulary, grammar and Golden 100 practice.">
+<meta property="og:title" content="Academic English App">
+<meta property="og:description" content="Word games for English and Media.">
+<meta property="og:image" content="https://academicenglishapp.com/images/og-image.jpg">
+<meta property="og:url" content="https://academicenglishapp.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<title>Academic English App</title>
+<script>
+/* Students who play here already go straight to their home (redesign stage 1, 8 Nov 2026): the side they chose in the
+   language menu (aea:lang), or else the side they played last; logged-in students and those who chose "Play without logging
+   in" who have not played yet go to English. Not when they came from another page of the site (the "← 选择语言" link on the
+   Chinese pages) or with ?stay in the address: then the page below shows. */
+(function(){try{
+  if(/[?&]stay(=|&|$)/.test(location.search)) return;
+  var ref=document.referrer; if(ref && ref.indexOf(location.origin+'/')===0) return;
+  var ls=window.localStorage, lang=null;
+  try{ lang=JSON.parse(ls.getItem('aea:lang')); }catch(e){}
+  if(lang!=='en' && lang!=='zh'){
+    lang=null; var t={}, best=0;
+    try{ t=(JSON.parse(ls.getItem('aea:progress:v1'))||{}).topics||{}; }catch(e){}
+    for(var k in t){ var x=t[k]||{}; if((x.side==='en'||x.side==='zh') && (x.last||0)>best){ best=x.last; lang=x.side; } }
+    if(!lang && (ls.getItem('aea:account') || ls.getItem('aeaGuestPlay')==='1')) lang='en';
+  }
+  if(lang==='en'||lang==='zh') location.replace(lang+'/index.html');
+}catch(e){}})();
+</script>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css?v=2026-11-11a">
+</head>
+<body class="aea-page aea-landing">
+<!-- The landing page (redesign stage 1, 8 Nov 2026), for visitors who are not logged in. en/engine/home.js fills the buttons
+     and the subjects (from en/engine/subjects.js: add new topics there); en/engine/shell.js adds the sidebar (with the
+     language menu: English / 中文版) and the top bar. The old "Choose your language" page is in git history. -->
+<main class="aea-wrap" data-landing>
+  <section class="aea-hero" aria-labelledby="hero-h">
+    <div class="aea-hero-text">
+      <p class="aea-eyebrow" style="font-size:14px">Vocabulary · Grammar · Reading</p>
+      <h1 class="aea-h1" id="hero-h">The English you need for every subject.</h1>
+      <p>Games at your level, five minutes a day.</p>
+      <div class="aea-hero-btns" data-l="btns">
+        <a class="aea-btn aea-btn-dark" href="login/index.html?from=%2Fen%2Findex.html">Log in</a>
+        <a class="plain" href="en/index.html" data-guest>Play without logging in</a>
+      </div>
+    </div>
+    <div class="aea-circuit small">
+      <div class="aea-circuit-main">
+        <span class="aea-badge5">5 MIN</span>
+        <h2>Daily Circuit</h2>
+        <p>Five quick rounds at your level, every day.</p>
+      </div>
+      <a class="aea-btn aea-btn-y" href="en/circuit/index.html" data-guest style="align-self:flex-start">Start the circuit <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <section class="aea-steps" aria-label="How it works">
+    <div><span class="aea-eyebrow">01</span><h2>Find your level</h2><p>The games find it as you play.</p></div>
+    <div><span class="aea-eyebrow">02</span><h2>Play every day</h2><p>Five minutes of the Daily Circuit.</p></div>
+    <div><span class="aea-eyebrow">03</span><h2>Watch it grow</h2><p>Points, streaks and your level in every subject.</p></div>
+  </section>
+
+  <section class="aea-sec-wrap" id="all" aria-labelledby="all-h">
+    <h2 class="aea-h2" id="all-h">Subjects</h2>
+    <div class="aea-sec-wrap" data-l="subjects"></div>
+  </section>
+
+  <footer class="aea-foot"><span>Academic English App</span><span>academicenglishapp.com</span></footer>
+  <noscript><p>The games need JavaScript switched on. <a href="en/index.html">English games</a> · <a href="zh/index.html" lang="zh">中文版</a></p></noscript>
+</main>
+<script src="en/engine/points.js?v=2026-10-29b"></script>
+<script src="en/engine/account.js?v=2026-11-08v"></script>
+<script src="en/engine/subjects.js?v=2026-11-25f"></script>
+<script src="en/engine/shell.js?v=2026-11-11b"></script>
+<script src="en/engine/home.js?v=2026-11-11b"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#151935">
+<title>Business Studies · Academic English App</title>
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../engine/fonts.css">
+<link rel="stylesheet" href="../engine/styles.css?v=2026-11-11d">
+<link rel="stylesheet" href="../../css/site.css?v=2026-11-27c">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="subject.css">
+</head>
+<body>
+<div class="wrap" id="app" data-layout="compact" data-name="Business Studies" data-eyebrow="Business" data-store="en-business-studies" data-collection="business" data-back="../index.html"><p class="notice">Loading Business Studies…</p></div>
+<template id="subject-layout">
+<section class="t-head business-head" aria-labelledby="tH">
+  <div class="t-top business-top">
+    <div class="t-title"><p class="t-eyebrow">Business</p><h1 id="tH">Business Studies</h1></div>
+    <div class="business-level-controls">
+      <div class="sets levels business-levels" role="group" aria-label="Practice levels">
+        <button type="button" class="chip" data-level="A1" aria-pressed="false" aria-label="Foundation" title="Foundation">F</button>
+        <button type="button" class="chip" data-level="A2" aria-pressed="false" aria-label="Foundation plus" title="Foundation+">F+</button>
+        <button type="button" class="chip" data-level="B1" aria-pressed="true" aria-label="Intermediate" title="Intermediate">I</button>
+        <button type="button" class="chip" data-level="B2" aria-pressed="false" aria-label="Intermediate plus" title="Intermediate+">I+</button>
+        <button type="button" class="chip" data-level="C1" aria-pressed="false" aria-label="Advanced" title="Advanced">A</button>
+        <button type="button" class="chip" id="all-levels" aria-pressed="false" aria-label="Select all levels">ALL</button>
+      </div>
+      <div class="lvl-line business-current-level">
+        <p class="lvl-k">Your level: <span class="lvl-now">Finding it</span></p>
+        <span class="lvl-bar lvl-divider" role="img" aria-label="Finding your level"><i style="width:0%"></i></span>
+      </div>
+    </div>
+  </div>
+  <div class="business-topics" role="group" aria-label="Business Studies topics">
+    <span class="business-topics-label">Topics</span>
+    <div class="sets levels" id="business-topics">
+      <button type="button" class="chip" data-topic="1" aria-pressed="true">Understanding business activity</button>
+      <button type="button" class="chip" data-topic="2" aria-pressed="true">People in business</button>
+      <button type="button" class="chip" data-topic="3" aria-pressed="true">Marketing</button>
+      <button type="button" class="chip" data-topic="4" aria-pressed="true">Operations management</button>
+      <button type="button" class="chip" data-topic="5" aria-pressed="true">Financial information and decisions</button>
+      <button type="button" class="chip" data-topic="6" aria-pressed="true" title="External influences on business activity">External influences</button>
+      <button type="button" class="chip" id="all-topics" aria-pressed="true" aria-label="Select all topics">ALL</button>
+    </div>
+  </div>
+</section>
+
+<section class="aea-page business-dashboard" aria-label="Business Studies practice">
+  <a class="business-go" id="lets-go" href="#main-game" aria-label="Let’s Go! Start a game with your selected topics and levels">
+    <div class="business-go-copy">
+      <h2>Let’s Go!</h2>
+      <p>Put your reading into practice with a mix of questions from your chosen topics and levels. Take it one question at a time.</p>
+      <span class="aea-btn aea-btn-y">Play Now</span>
+    </div>
+    <img class="business-mouse" src="../../game-assets/mouse-images/exercise-mouse/white-outline-bold/small/mouse-weights-white-bold.webp"
+         srcset="../../game-assets/mouse-images/exercise-mouse/white-outline-bold/small/mouse-weights-white-bold.webp 320w,
+                 ../../game-assets/mouse-images/exercise-mouse/white-outline-bold/png/mouse-weights-white-bold.png 1254w"
+         sizes="(max-width: 370px) 110px, (max-width: 699px) 140px, (max-width: 1050px) 145px, (max-width: 1300px) 170px, 200px" alt="Mouse lifting two dumbbells" width="200" height="200">
+  </a>
+
+  <section class="fc-area business-vocab" aria-label="Vocabulary word cards">
+    <div class="t-sec-top"><h2>Words at this level</h2><button class="business-text-link" id="open-word-list" type="button">Tell us what you know</button></div>
+    <div class="fc-stack">
+      <span class="fc-layer l3" aria-hidden="true"></span><span class="fc-layer l2" aria-hidden="true"></span><span class="fc-layer l1" aria-hidden="true"></span>
+      <div class="fc" id="business-fc" aria-roledescription="word card" aria-label="Vocabulary card">
+        <div class="fc-inner">
+          <div class="fc-face fc-front">
+            <div class="fc-top"><span class="fc-pos" data-card-pos>noun</span><span class="fc-stage st-new">New</span></div>
+            <div class="fc-word-row"><h3 class="fc-word" data-card-word>business activity</h3><button class="fc-say" type="button" aria-label="Hear the word" data-speak="word"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg></button></div>
+            <p class="fc-tip" data-card-topic>Understanding business activity</p>
+          </div>
+          <div class="fc-face fc-back" inert aria-hidden="true">
+            <div class="fc-top"><span class="fc-pos" data-back-word>business activity</span><span class="fc-stage st-new">New</span></div>
+            <p class="fc-def" data-card-definition></p>
+          </div>
+        </div>
+        <button class="fc-flip" id="flip-card" type="button" aria-pressed="false">Turn over</button>
+      </div>
+    </div>
+    <div class="fc-nav">
+      <button type="button" class="fc-btn" id="previous-word">‹ Previous</button>
+      <span class="fc-n" id="word-number" aria-live="polite">0 / 0</span>
+      <button type="button" class="fc-btn fc-next" id="next-word">Next ›</button>
+      <button type="button" class="fc-btn fc-shuf" id="shuffle-words" aria-label="Shuffle the words" title="Shuffle the words">⤨</button>
+    </div>
+  </section>
+
+  <section class="aea-circuit business-circuit" aria-labelledby="business-circuit-heading">
+    <div class="aea-circuit-main">
+      <span class="aea-badge5">5 MIN</span>
+      <h2 id="business-circuit-heading">Five Minute Circuit</h2>
+      <p>Five quick rounds from your selected topics and levels.</p>
+    </div>
+    <button type="button" class="aea-btn aea-btn-y" id="start-circuit">Start the circuit</button>
+  </section>
+
+  <aside class="t-mine business-progress" aria-labelledby="business-progress-heading">
+    <h3 id="business-progress-heading">Your level · <span>Finding it</span></h3>
+    <p class="t-mine-big"><b id="known-total">0</b><span>of <span id="words-total">0</span> words known or familiar</span></p>
+    <div class="t-mine-bar" id="word-progress-bar" role="img" aria-label="Word progress"></div>
+    <ul class="t-mine-key">
+      <li><span class="sw st-known" aria-hidden="true"></span><span>Known</span><b data-count="known">0</b></li>
+      <li><span class="sw st-fam" aria-hidden="true"></span><span>Familiar</span><b data-count="fam">0</b></li>
+      <li><span class="sw st-learn" aria-hidden="true"></span><span>Learning</span><b data-count="learn">0</b></li>
+      <li><span class="sw st-new" aria-hidden="true"></span><span>New</span><b data-count="new">0</b></li>
+    </ul>
+    <p class="t-mine-note">Words move up as you get them right on different days.</p>
+  </aside>
+</section>
+</template>
+<noscript>These games need JavaScript switched on.</noscript>
+<script src="../engine/points.js?v=2026-10-29b"></script>
+<script src="subject.js"></script>
+<script src="../engine/circuit.js?v=business-1"></script>
+<script src="../engine/account.js?v=2026-11-08v"></script>
+<script src="../engine/subjects.js?v=2026-11-25f"></script>
+<script src="../engine/shell.js?v=2026-11-11b"></script>
+<script src="../engine/crossword.js?v=2026-11-09a"></script>
+<script src="../engine/app.js?v=business-1"></script>
+</body>
+</html>

@@ -3,6 +3,27 @@
 Word games for English and Media. A static site for GitHub Pages: no build step, progress saved in each student's browser.
 Fonts are stored in the repo (`fonts/`, `css/fonts.css`), so nothing loads from Google and the site works in mainland China.
 
+## Run the test site locally (Mac Terminal)
+
+Paste these two lines into Terminal, then press Return:
+
+```sh
+cd "/Users/theauthor/Documents/GitHub/academicenglishapp"
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [http://localhost:8000/](http://localhost:8000/) in your browser, or go straight to
+[the English home](http://localhost:8000/en/). No installation or build step is needed if Python 3 is already installed.
+
+Leave that Terminal window open while testing. Press **Control+C** in Terminal to stop the server.
+After editing site files, refresh the browser; use **Command+Shift+R** if it still shows an older version.
+
+If Terminal says **Address already in use**, use `python3 -m http.server 8001 --bind 127.0.0.1`
+instead, then open [http://localhost:8001/](http://localhost:8001/).
+
+For testing with a separate local login server and test accounts, see
+[Testing on your own computer](server/README.md#testing-on-your-own-computer).
+
 ## How students move through it
 
 Homepage (`index.html`, the landing page since 8 Nov 2026) → **Log in** or **Play without logging in** → the English home (`en/index.html`).

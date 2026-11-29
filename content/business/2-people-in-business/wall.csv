@@ -1,1 +1,31 @@
 ﻿id,level,group,word1,word2,word3,word4,word5,word6
+bus2-wall-hospitality-jobs,A1,Jobs in hospitality and catering,chef,waiter,hotel receptionist,housekeeper,concierge,barista
+bus2-wall-application-documents,A2,Documents used in job applications,CV,application form,cover letter,reference,qualification certificate,portfolio
+bus2-wall-work-payments,A1,Payments employees may receive for work,salary,wage,bonus,commission,overtime pay,piece-rate pay
+bus2-wall-written-messages,A1,Written workplace messages,email,letter,text message,staff newsletter,written memo,written notice
+bus2-wall-spoken-communication,A1,Spoken workplace communication,phone call,face-to-face meeting,team briefing,spoken interview,video conference,voice message
+bus2-wall-visual-formats,A1,Visual information formats,graph,flowchart,map,diagram,pictogram,organisational chart
+bus2-wall-recruitment-steps,A2,Steps in a recruitment process,vacancy identified,job advertised,applications received,candidates shortlisted,interviews held,offer issued
+bus2-wall-contract-terms,A2,Terms in an employment contract,duties,working hours,holiday entitlement,sick pay,notice period,pay rate
+bus2-wall-person-spec,B1,Requirements in a person specification,required qualification,relevant experience,technical skills,communication ability,essential licence,job-related attributes
+bus2-wall-induction-content,A2,Content of induction training,safety rules,emergency exits,staff introductions,workplace tour,company procedures,job orientation
+bus2-wall-on-job-training,B1,Learning during normal work,job shadowing,workplace coaching,buddying,supervised practice,,
+bus2-wall-off-job-training,B1,Training away from normal work duties,college course,external workshop,off-site seminar,residential course,training-centre simulation,day-release classes
+bus2-wall-recognition,A2,Non-cash recognition for employees,praise,thank-you card,public recognition,commendation certificate,staff spotlight,milestone badge
+bus2-wall-fringe-benefits,A2,Employee fringe benefits,company car,private health cover,staff discount,subsidised meals,childcare support,staff gym membership
+bus2-wall-management-functions,B1,The five management functions,planning,organising,coordinating,commanding,controlling,
+bus2-wall-job-compounds,B1,Words that can follow 'job',description,satisfaction,rotation,enrichment,security,advertisement
+bus2-wall-communication-barriers,B1,Barriers to effective communication,jargon,information overload,language barrier,technical failure,background noise,poor listening
+bus2-wall-job-design,B2,Job-design approaches,job rotation,job enrichment,job enlargement,job redesign,,
+bus2-wall-hierarchy-vocab,B1,Reporting relationships in a hierarchy,chain of command,span of control,authority,line manager,subordinate,supervisor
+bus2-wall-communication-model,B1,Elements in a communication model,sender,receiver,message,feedback,communication channel,noise
+bus2-wall-maslow-levels,B1,Levels in Maslow's hierarchy,physiological needs,safety needs,social needs,esteem needs,self-actualisation,
+bus2-wall-herzberg-motivators,B2,Herzberg's motivators,achievement,recognition,responsibility,advancement,personal growth,work itself
+bus2-wall-herzberg-hygiene,B2,Herzberg's hygiene factors,pay,company policy,supervision,working conditions,job security,workplace relationships
+bus2-wall-workforce-measures,B2,Measures used to monitor a workforce,labour turnover,absenteeism,labour productivity,employee retention,headcount,hours worked
+bus2-wall-leaving-employment,A2,Ways employment can end,redundancy,dismissal,resignation,retirement,,
+bus2-wall-appraisal-vocab,B2,Performance-appraisal vocabulary,appraisal interview,performance target,development plan,supervisor feedback,self-assessment,review meeting
+bus2-wall-results-pay,B1,Pay linked to business or individual results,piece-rate pay,commission,production bonus,profit sharing,productivity bonus,sales bonus
+bus2-wall-union-activities,B2,Activities of a trade union,collective bargaining,pay negotiation,member representation,grievance support,workplace consultation,industrial action
+bus2-wall-selection-methods,B1,Methods of assessing job candidates,interview,assessment centre,aptitude test,work-sample test,reference check,trial task
+bus2-wall-pay-compounds,A2,Words that can come before 'pay',sick,holiday,overtime,basic,performance-related,redundancy

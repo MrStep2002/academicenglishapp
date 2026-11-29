@@ -1,0 +1,181 @@
+﻿unit,id,level,group,word1,word2,word3,word4,word5,word6
+1,bus1-wall-primary-activities,A1,Primary-sector activities,crop farming,fishing,forestry,coal mining,oil extraction,quarrying
+1,bus1-wall-furniture-products,A1,Furniture sold by manufacturers,desk,chair,wardrobe,bookcase,sofa,dining table
+1,bus1-wall-personal-services,A1,Paid personal services,haircut,dental check-up,music lesson,car valeting,shoe repair,massage
+1,bus1-wall-business-premises,A1,Types of business premises,factory,warehouse,workshop,office,shop,hotel
+1,bus1-wall-retail-payment,A1,Ways customers can pay,cash,debit card,credit card,bank transfer,mobile wallet,gift card
+1,bus1-wall-textile-fibres,A1,Natural textile fibres,cotton,wool,silk,flax,hemp,jute
+1,bus1-wall-production-factors,A2,The four factors of production,land,labour,capital,enterprise,,
+1,bus1-wall-ownership-forms,A2,Forms of business ownership,sole trader,partnership,private limited company,public limited company,cooperative,state-owned enterprise
+1,bus1-wall-business-objectives,A2,Common objectives for a business,survival,growth,profit,market share,customer satisfaction,social objective
+1,bus1-wall-entrepreneur-qualities,A2,Qualities associated with entrepreneurship,initiative,creativity,resilience,risk-taking,innovation,self-confidence
+1,bus1-wall-external-stakeholders,A2,Stakeholders outside the business,customer,supplier,lender,government,local community,pressure group
+1,bus1-wall-business-size,B1,Measures used to compare business size,number of employees,sales value,sales volume,value of output,capital employed,number of branches
+1,bus1-wall-business-plan,B1,Sections of a business plan,executive summary,market analysis,marketing plan,operations plan,financial forecasts,funding requirements
+1,bus1-wall-government-support,B1,Government support for start-ups,government grant,subsidised loan,training scheme,business advice,start-up workshop,tax relief
+1,bus1-wall-franchise-relationship,B1,Franchising vocabulary,franchisor,franchisee,franchise fee,royalty,brand licence,operating manual
+1,bus1-wall-internal-stakeholders,A2,Stakeholders within the business,owner,manager,employee,shareholder,,
+1,bus1-wall-shares-trading,B1,Stock-market trading terms,stock exchange,stockbroker,share price,buy order,sell order,trading volume
+1,bus1-wall-internal-expansion,B1,Examples of internal expansion,opening another branch,expanding an existing factory,hiring additional staff,adding a production line,developing a new product,increasing existing capacity
+1,bus1-wall-external-expansion,B1,External growth and integration,merger,takeover,horizontal integration,vertical integration,,
+1,bus1-wall-partnership-agreement,B2,Matters covered by a partnership agreement,profit-sharing ratio,partners' contributions,decision-making powers,partners' responsibilities,admission of partners,dispute procedures
+1,bus1-wall-upstream-bike,B2,Upstream suppliers to a bicycle maker,steel tube supplier,tyre manufacturer,wheel builder,brake manufacturer,paint supplier,component wholesaler
+1,bus1-wall-downstream-bike,B2,Retail routes for finished bicycles,cycle showroom,online bike shop,independent bike dealer,cycle retail chain,sports superstore,own-brand cycle shop
+1,bus1-wall-company-concepts,B2,Limited-company concepts,incorporation,limited liability,separate legal identity,shareholder,director,share capital
+1,bus1-wall-counts-of-size,B2,Business-size measures expressed as counts,number of employees,sales volume,number of branches,number of orders,units produced,customers served
+1,bus1-wall-money-measures,B2,Measures expressed in money,sales value,value of output,capital employed,share capital,profit,added value
+1,bus1-wall-digital-startup,A2,Digital resources for a start-up,domain name,business website,online booking tool,digital storefront,cloud storage,accounting software
+1,bus1-wall-stakeholder-tradeoffs,B2,Examples of stakeholder trade-offs,pay versus profit,low prices versus margins,jobs versus automation,quiet streets versus deliveries,low fees versus service,local jobs versus relocation
+1,bus1-wall-secondary-activities,A2,Secondary-sector activities,car assembly,bread baking,furniture making,textile manufacturing,steelmaking,house building
+1,bus1-wall-luxury-goods,A1,Examples of luxury goods,designer handbag,luxury yacht,sports car,diamond bracelet,private jet,prestige watch
+1,bus1-wall-startup-outlays,B1,Common start-up outlays,business registration fee,opening inventory,premises deposit,initial equipment,launch advertising,fit-out cost
+2,bus2-wall-hospitality-jobs,A1,Jobs in hospitality and catering,chef,waiter,hotel receptionist,housekeeper,concierge,barista
+2,bus2-wall-application-documents,A2,Documents used in job applications,CV,application form,cover letter,reference,qualification certificate,portfolio
+2,bus2-wall-work-payments,A1,Payments employees may receive for work,salary,wage,bonus,commission,overtime pay,piece-rate pay
+2,bus2-wall-written-messages,A1,Written workplace messages,email,letter,text message,staff newsletter,written memo,written notice
+2,bus2-wall-spoken-communication,A1,Spoken workplace communication,phone call,face-to-face meeting,team briefing,spoken interview,video conference,voice message
+2,bus2-wall-visual-formats,A1,Visual information formats,graph,flowchart,map,diagram,pictogram,organisational chart
+2,bus2-wall-recruitment-steps,A2,Steps in a recruitment process,vacancy identified,job advertised,applications received,candidates shortlisted,interviews held,offer issued
+2,bus2-wall-contract-terms,A2,Terms in an employment contract,duties,working hours,holiday entitlement,sick pay,notice period,pay rate
+2,bus2-wall-person-spec,B1,Requirements in a person specification,required qualification,relevant experience,technical skills,communication ability,essential licence,job-related attributes
+2,bus2-wall-induction-content,A2,Content of induction training,safety rules,emergency exits,staff introductions,workplace tour,company procedures,job orientation
+2,bus2-wall-on-job-training,B1,Learning during normal work,job shadowing,workplace coaching,buddying,supervised practice,,
+2,bus2-wall-off-job-training,B1,Training away from normal work duties,college course,external workshop,off-site seminar,residential course,training-centre simulation,day-release classes
+2,bus2-wall-recognition,A2,Non-cash recognition for employees,praise,thank-you card,public recognition,commendation certificate,staff spotlight,milestone badge
+2,bus2-wall-fringe-benefits,A2,Employee fringe benefits,company car,private health cover,staff discount,subsidised meals,childcare support,staff gym membership
+2,bus2-wall-management-functions,B1,The five management functions,planning,organising,coordinating,commanding,controlling,
+2,bus2-wall-job-compounds,B1,Words that can follow 'job',description,satisfaction,rotation,enrichment,security,advertisement
+2,bus2-wall-communication-barriers,B1,Barriers to effective communication,jargon,information overload,language barrier,technical failure,background noise,poor listening
+2,bus2-wall-job-design,B2,Job-design approaches,job rotation,job enrichment,job enlargement,job redesign,,
+2,bus2-wall-hierarchy-vocab,B1,Reporting relationships in a hierarchy,chain of command,span of control,authority,line manager,subordinate,supervisor
+2,bus2-wall-communication-model,B1,Elements in a communication model,sender,receiver,message,feedback,communication channel,noise
+2,bus2-wall-maslow-levels,B1,Levels in Maslow's hierarchy,physiological needs,safety needs,social needs,esteem needs,self-actualisation,
+2,bus2-wall-herzberg-motivators,B2,Herzberg's motivators,achievement,recognition,responsibility,advancement,personal growth,work itself
+2,bus2-wall-herzberg-hygiene,B2,Herzberg's hygiene factors,pay,company policy,supervision,working conditions,job security,workplace relationships
+2,bus2-wall-workforce-measures,B2,Measures used to monitor a workforce,labour turnover,absenteeism,labour productivity,employee retention,headcount,hours worked
+2,bus2-wall-leaving-employment,A2,Ways employment can end,redundancy,dismissal,resignation,retirement,,
+2,bus2-wall-appraisal-vocab,B2,Performance-appraisal vocabulary,appraisal interview,performance target,development plan,supervisor feedback,self-assessment,review meeting
+2,bus2-wall-results-pay,B1,Pay linked to business or individual results,piece-rate pay,commission,production bonus,profit sharing,productivity bonus,sales bonus
+2,bus2-wall-union-activities,B2,Activities of a trade union,collective bargaining,pay negotiation,member representation,grievance support,workplace consultation,industrial action
+2,bus2-wall-selection-methods,B1,Methods of assessing job candidates,interview,assessment centre,aptitude test,work-sample test,reference check,trial task
+2,bus2-wall-pay-compounds,A2,Words that can come before 'pay',sick,holiday,overtime,basic,performance-related,redundancy
+3,bus3-wall-ad-media,A1,Advertising media,billboard,radio,television,newspaper,magazine,website
+3,bus3-wall-packaging-materials,A1,Materials used for packaging,cardboard,glass,paper,aluminium,plastic,steel
+3,bus3-wall-sales-promotions,A2,Sales-promotion offers,discount voucher,free sample,buy one get one free,prize competition,loyalty points,free gift
+3,bus3-wall-online-transactions,A2,Online commercial activities,online shopping,mobile banking,internet banking,online ticketing,digital payment,click-and-collect
+3,bus3-wall-four-ps,A1,The four Ps of the marketing mix,product,price,place,promotion,,
+3,bus3-wall-segmentation-variables,A2,Variables used in market segmentation,age,income,location,gender,lifestyle,occupation
+3,bus3-wall-primary-research,B1,Primary market-research methods,questionnaire,survey,interview,focus group,observation,product test
+3,bus3-wall-secondary-sources,B1,Secondary market-research sources,government statistics,market report,trade magazine,competitor website,industry database,published census
+3,bus3-wall-research-quality,B2,Quality criteria for research evidence,reliability,relevance,accuracy,representativeness,recency,freedom from bias
+3,bus3-wall-quantitative-measures,B1,Examples of quantitative measures,customer ages,weekly sales totals,market-share percentages,footfall counts,average ratings,daily order counts
+3,bus3-wall-product-opinions,A2,Short evaluative descriptions of a product,too expensive,easy to open,looks stylish,difficult to carry,tastes pleasant,feels flimsy
+3,bus3-wall-lifecycle-stages,A2,Stages of the product life cycle,introduction,growth,maturity,decline,,
+3,bus3-wall-pricing-methods,B1,Pricing methods,cost-plus pricing,competitive pricing,penetration pricing,price skimming,dynamic pricing,
+3,bus3-wall-bottle-features,A2,Physical features of a bottle,colour,shape,size,lid type,grip texture,volume
+3,bus3-wall-brand-identifiers,A2,Things that identify a brand,brand name,logo,slogan,brand colours,mascot,signature jingle
+3,bus3-wall-intermediaries,B1,Distribution intermediaries,wholesaler,retailer,agent,distributor,broker,import merchant
+3,bus3-wall-advertising-appeals,B1,Advertising appeals and techniques,celebrity endorsement,humour,status appeal,emotional storytelling,fear appeal,social proof
+3,bus3-wall-market-adaptation,B2,Ways to adapt an offer for an overseas market,translated labels,local pack sizes,adapted flavours,climate-specific design,localised advertising,culturally suitable imagery
+3,bus3-wall-consumer-protection,B1,Actions supporting consumer protection,refund,replacement,repair,accurate labelling,clear prices,safety information
+3,bus3-wall-cybersecurity,B2,Measures supporting cyber security,encryption,strong passwords,two-factor authentication,security updates,access controls,data backups
+3,bus3-wall-loyalty-indicators,B1,Indicators of customer loyalty,repeat purchases,renewals,repeat bookings,brand preference,continued subscriptions,low customer churn
+3,bus3-wall-pricing-influences,B2,Factors influencing a pricing decision,unit cost,competitor prices,customer demand,perceived value,business objectives,product-life-cycle stage
+3,bus3-wall-extension-actions,B1,Product-life-cycle extension actions,new colour,new flavour,revised packaging,new use,new market,added feature
+3,bus3-wall-digital-ad-metrics,C1,Digital advertising measures,impressions,click-through rate,reach,frequency,cost per click,conversion rate
+3,bus3-wall-market-compounds,B1,Business terms ending in 'market',target market,niche market,mass market,overseas market,domestic market,consumer market
+3,bus3-wall-brand-compounds,B2,Words that can follow 'brand',image,loyalty,awareness,identity,positioning,equity
+3,bus3-wall-sales-compounds,B1,Words that can follow 'sales',revenue,volume,promotion,forecast,target,growth
+3,bus3-wall-sampling-vocab,C1,Research-sampling vocabulary,population,sample,sample size,sampling frame,random selection,response rate
+3,bus3-wall-free-text-records,B2,Forms of free-text research records,customer comments,interview transcripts,written explanations,open-ended answers,review text,focus-group notes
+3,bus3-wall-misleading-promotion,B2,Examples of dishonest promotion,invented testimonials,concealed mandatory fees,fake reviews,false origin labels,fabricated endorsements,fake expiry deadlines
+4,bus4-wall-bike-components,A1,Components of a bicycle,tyre,chain,brake,saddle,pedal,gear
+4,bus4-wall-factory-actions,A1,Manufacturing and packing operations,cutting,drilling,assembling,painting,packing,sewing
+4,bus4-wall-bespoke-products,A2,Products made to an individual order,bespoke suit,custom wedding cake,commissioned portrait,made-to-measure curtains,custom-built yacht,personalised trophy
+4,bus4-wall-batch-examples,A2,Examples of production in batches,a run of 200 shirts,a tray of 40 biscuits,a lot of blue paint,a print run of 500 books,a batch of 100 rolls,a run of scented candles
+4,bus4-wall-production-abbreviations,B1,Abbreviations used in operations,CAD,CAM,CNC,JIT,QC,QA
+4,bus4-wall-factory-equipment,A2,Equipment used in a factory,conveyor belt,industrial robot,drill press,forklift,injection-moulding machine,industrial sewing machine
+4,bus4-wall-quality-tests,A2,Tests and checks on physical products,leak test,weight check,dimension check,strength test,surface inspection,fit check
+4,bus4-wall-inventory-planning,B1,Inventory-planning terms,reorder level,lead time,buffer stock,stock balance,order quantity,maximum stock level
+4,bus4-wall-stockholding-costs,B1,Costs and losses associated with holding inventory,storage rent,stock insurance,spoilage,obsolescence,warehouse security,stock handling
+4,bus4-wall-lean-wastes,B2,Examples of waste targeted by lean production,overproduction,waiting,unnecessary transport,overprocessing,excess inventory,unnecessary motion
+4,bus4-wall-factory-metals,A1,Metals used in manufacturing,steel,aluminium,copper,brass,zinc,tin
+4,bus4-wall-maintenance-actions,A2,Routine machinery-maintenance actions,lubrication,calibration,machine cleaning,belt inspection,filter replacement,safety servicing
+4,bus4-wall-product-faults,A2,Examples of product defects,leaking lid,loose joint,cracked screen,uneven finish,incorrect dimensions,missing component
+4,bus4-wall-fixed-cost-examples,B1,Costs that can stay fixed as short-run output changes,monthly premises rent,fixed annual insurance,fixed manager's salary,monthly equipment lease,,
+4,bus4-wall-variable-cost-examples,B1,Costs explicitly linked to the number of units,materials per item,packaging per item,piece-rate wages,per-unit sales commission,per-item delivery charge,per-unit production royalty
+4,bus4-wall-economies-of-scale,B2,Types of internal economies of scale,purchasing economies,technical economies,financial economies,managerial economies,marketing economies,
+4,bus4-wall-diseconomy-problems,B2,Problems that can cause diseconomies of scale,slower communication,coordination failures,duplicated management,conflicting instructions,worker alienation,longer decision chains
+4,bus4-wall-factory-location,B1,Factors in choosing a factory location,labour availability,transport links,land cost,proximity to suppliers,utility connections,access to customers
+4,bus4-wall-break-even-chart,B2,Features of a break-even chart,total revenue line,total cost line,fixed cost line,break-even intersection,output axis,cost-and-revenue axis
+4,bus4-wall-production-planning,B1,Production-scheduling terms,production schedule,task sequence,machine availability,completion deadline,capacity allocation,planned downtime
+4,bus4-wall-automation-components,B2,Components of an automated control system,sensor,controller,actuator,control software,feedback signal,control panel
+4,bus4-wall-quality-system,B2,Practices within a quality-assurance system,documented procedures,staff quality training,process audits,approved specifications,preventive controls,traceability records
+4,bus4-wall-productivity-improvements,B1,Changes that can improve labour productivity,better staff training,more effective tools,improved workflow,clearer work instructions,reduced machine downtime,better workplace layout
+4,bus4-wall-stock-shortage-effects,B1,Possible consequences of an inventory shortage,halted production,missed deliveries,lost sales,idle machinery,unfulfilled orders,emergency purchases
+4,bus4-wall-cost-compounds,A2,Words that can come before 'cost',fixed,variable,average,total,unit,labour
+4,bus4-wall-production-compounds,B1,Words that can come before 'production',job,batch,flow,lean,mass,sustainable
+4,bus4-wall-outsourcing-examples,B2,Activities that a manufacturer may outsource,contract cleaning,external payroll processing,third-party warehousing,outsourced IT support,subcontracted delivery,agency security services
+4,bus4-wall-warehouse-items,A1,Items used to store and move goods in a warehouse,pallet,racking,pallet truck,storage bin,loading ramp,shipping container
+4,bus4-wall-renewable-energy,A2,Renewable energy sources,solar power,wind power,hydroelectric power,tidal power,geothermal energy,wave power
+4,bus4-wall-process-measures,C1,Measures used to assess a production process,cycle time,throughput rate,defect rate,capacity utilisation,first-pass yield,machine downtime
+5,bus5-wall-financial-documents,A1,Documents used in business transactions,invoice,receipt,credit note,purchase order,delivery note,statement of account
+5,bus5-wall-cash-inflows,A1,Examples of cash entering a business,customer payment received,bank loan received,share issue proceeds,owner's cash injection,cash from an asset sale,grant received
+5,bus5-wall-cash-outflows,A1,Examples of cash leaving a business,supplier payment made,wages paid,rent paid,equipment purchased for cash,loan principal repaid,tax paid
+5,bus5-wall-current-assets,A2,Examples of current assets,cash,bank balance,inventory,trade receivables,short-term investments,prepayments
+5,bus5-wall-current-liabilities,B1,Examples of current liabilities,trade payables,bank overdraft,tax payable,wages payable,short-term bank loan,current portion of long-term debt
+5,bus5-wall-noncurrent-assets,A2,Classes of tangible non-current assets,buildings,machinery,equipment,vehicles,furniture,fixtures
+5,bus5-wall-finance-sources,B1,Sources or arrangements for external business finance,bank loan,bank overdraft,leasing,hire purchase,venture capital,crowdfunding
+5,bus5-wall-loan-terms,B1,Terms and conditions of a bank loan,interest rate,repayment period,collateral,repayment instalment,arrangement fee,early-repayment charge
+5,bus5-wall-financial-ratios,B2,Financial ratios,gross profit margin,profit margin,return on capital employed,current ratio,acid-test ratio,debt-to-equity ratio
+5,bus5-wall-cash-planning,B1,Terms used in cash-flow planning,opening balance,cash inflows,cash outflows,net cash flow,closing balance,minimum cash buffer
+5,bus5-wall-income-statement,B1,Items in an income statement,revenue,cost of sales,gross profit,operating expenses,interest expense,profit for the year
+5,bus5-wall-financial-position,B1,Headings in a statement of financial position,non-current assets,current assets,total assets,current liabilities,non-current liabilities,equity
+5,bus5-wall-admin-expenses,A2,Examples of office and administrative expenses,office rent,administrative salaries,accountancy fees,office stationery,office insurance,office cleaning
+5,bus5-wall-lender-evidence,B2,Information a lender may request,financial statements,cash-flow forecast,bank statements,credit report,business plan,security valuation
+5,bus5-wall-liquidity-pressure,B1,Situations that can put pressure on cash flow,customers paying late,too much cash tied up in stock,large cash equipment purchases,suppliers demanding earlier payment,unexpected cash expenses,rapid expansion before receipts arrive
+5,bus5-wall-cash-improvements,B2,Actions that can bring cash in sooner or delay payment,collect overdue debts,negotiate longer supplier credit,request customer deposits,invoice customers promptly,sell surplus stock,offer an early-payment discount
+5,bus5-wall-profit-improvements,B2,Changes that can improve profit if other factors stay equal,higher sales revenue,lower purchase costs,less material waste,lower administrative expenses,reduced interest expense,fewer costly product returns
+5,bus5-wall-capital-outlays,A2,Examples of capital expenditure,purchase of a factory,purchase of a delivery van,purchase of a production line,purchase of office computers,purchase of a warehouse,purchase of a forklift
+5,bus5-wall-asset-disposals,B1,Sales of non-current assets to raise cash,sale of an unused van,sale of spare machinery,sale of vacant premises,sale of old office furniture,sale of surplus land,sale of redundant equipment
+5,bus5-wall-credit-control,B2,Tools and procedures for managing customer credit,credit check,customer credit limit,payment reminder,aged receivables report,overdue-account review,agreed payment terms
+5,bus5-wall-working-capital,B2,Terms in the cash operating cycle,inventory-holding period,receivables collection period,payables payment period,raw-material purchase,credit sale,customer debt collection
+5,bus5-wall-share-funding,B1,Terms associated with raising finance through shares,share issue,share capital,shareholder,ordinary share,share subscription,new equity
+5,bus5-wall-noncash-items,C1,Examples of non-cash accounting charges,depreciation expense,amortisation expense,inventory write-down,bad-debt write-off,,
+5,bus5-wall-financial-users,B1,External users of published financial accounts,investor,lender,credit supplier,tax authority,credit-rating agency,financial analyst
+5,bus5-wall-loan-decision,B2,Factors in assessing an application for a business loan,ability to repay,credit history,security offered,purpose of borrowing,existing debt burden,forecast cash generation
+5,bus5-wall-money-compounds,A2,Words that can come before 'fund',pension,investment,emergency,reserve,trust,mutual
+5,bus5-wall-finance-duration,B2,Finance described by its repayment or investment horizon,short-term finance,medium-term finance,long-term finance,permanent capital,,
+5,bus5-wall-cash-classification,C1,Cash payments classified as financing activities,loan principal repaid,repayment of a shareholder loan,cash repayment of bonds,cash repurchase of own shares,,
+5,bus5-wall-finance-abbreviations,C1,Abbreviations used in financial reporting and analysis,ROCE,EPS,EBIT,EBITDA,COGS,P&L
+5,bus5-wall-financial-disclosures,C1,Examples of information in notes to financial statements,accounting policies,depreciation methods,debt maturity details,contingent liabilities,related-party transactions,lease commitments
+6,bus6-wall-currencies,A1,Names of currencies,US dollar,euro,pound sterling,Chinese yuan,Japanese yen,UAE dirham
+6,bus6-wall-taxes,A2,Types of tax or duty,income tax,corporation tax,value added tax,sales tax,import tariff,excise duty
+6,bus6-wall-public-projects,A1,Public services and infrastructure governments may fund,schools,hospitals,public roads,water networks,flood defences,public transport
+6,bus6-wall-pollution-types,A2,Types of pollution,air pollution,water pollution,noise pollution,land pollution,light pollution,thermal pollution
+6,bus6-wall-pressure-group-actions,B1,Ways pressure groups can try to influence a business,petition,boycott,public protest,lobbying,public meeting,awareness campaign
+6,bus6-wall-unethical-practices,B1,Examples of unethical treatment of workers,forced labour,unpaid agreed wages,dangerous child labour,unsafe working conditions,workplace discrimination,compulsory excessive overtime
+6,bus6-wall-ethical-sourcing,B2,Evidence used to assess ethical sourcing,supplier audit,product traceability,worker interviews,factory safety inspection,pay records,environmental certification
+6,bus6-wall-macro-indicators,B1,Indicators of the wider economy,inflation rate,unemployment rate,GDP growth,interest rate,exchange rate,consumer confidence
+6,bus6-wall-cycle-phases,B2,The four phases of a simple business-cycle model,expansion,peak,contraction,trough,,
+6,bus6-wall-trade-barriers,B1,Measures that restrict imports,import tariff,import quota,trade embargo,import ban,restrictive import licensing,restrictive product standards
+6,bus6-wall-exchange-vocab,B1,Currency-exchange vocabulary,appreciation,depreciation,exchange rate,foreign currency,domestic currency,currency conversion
+6,bus6-wall-multinationals,B2,Terms associated with multinational businesses,home country,host country,foreign direct investment,overseas subsidiary,profit repatriation,technology transfer
+6,bus6-wall-external-costs,B2,Examples of environmental costs imposed on third parties,factory fumes reaching neighbours,river contamination downstream,night-time noise disturbing residents,delivery traffic delaying commuters,litter spreading onto nearby land,habitat loss on neighbouring land
+6,bus6-wall-external-benefits,B2,Benefits received by third parties without paying the provider,free access to a firm's new road,useful knowledge spreading to other firms,neighbours enjoying a restored habitat,nearby homes gaining flood protection,,
+6,bus6-wall-business-disruptions,A2,Events that can disrupt business activity,earthquake,flood,storm,wildfire,power outage,port closure
+6,bus6-wall-environmental-protection,B1,Business actions that reduce environmental damage,wastewater treatment,emissions filtration,reusable packaging,rainwater collection,habitat restoration,reduced energy use
+6,bus6-wall-environmental-policy,B2,Government tools for influencing environmental behaviour,pollution tax,emissions limit,clean-energy subsidy,waste-disposal regulation,deposit-return scheme,tradable emissions permit
+6,bus6-wall-labour-protection,B1,Areas commonly covered by worker-protection rules,minimum pay,working-time limits,workplace safety,protection from discrimination,parental leave,protection from unfair dismissal
+6,bus6-wall-consumer-rules,B1,Business practices that consumer rules commonly regulate,misleading advertisements,unsafe products,false product descriptions,unfair contract terms,hidden compulsory charges,false quantity claims
+6,bus6-wall-data-protection,B2,Practices that support responsible use of personal data,collect only necessary data,state the purpose of collection,restrict access to records,store data securely,delete data no longer needed,correct inaccurate personal records
+6,bus6-wall-cross-border-transport,A2,Ways goods can cross national borders,container ship,cargo aircraft,freight train,road freight,oil tanker,gas pipeline
+6,bus6-wall-world-regions,A1,Regions used when describing international markets,East Asia,Southeast Asia,the Gulf,Western Europe,North America,Australasia
+6,bus6-wall-host-benefits,B2,Potential benefits to a host economy from inward investment,new local jobs,employee skills development,orders for local suppliers,additional tax revenue,new export capacity,access to new technology
+6,bus6-wall-host-risks,B2,Potential concerns about a multinational in a host country,profits sent abroad,footloose production,local firms squeezed out,dependence on one employer,pressure for tax concessions,decisions made far away
+6,bus6-wall-inflation-pressure,B1,Business costs that may rise during inflation,materials prices,wage demands,transport charges,replacement-equipment prices,insurance premiums,rent on a new lease
+6,bus6-wall-exchange-exposure,B2,Transactions exposed to changes in exchange rates,paying an overseas supplier,receiving export revenue,repaying a foreign-currency loan,paying staff in another currency,converting overseas profits,buying equipment priced abroad
+6,bus6-wall-trade-compounds,A2,Words that can come before 'trade',free,international,domestic,fair,retail,wholesale
+6,bus6-wall-rate-compounds,B1,Words that can come before 'rate',interest,exchange,unemployment,inflation,growth,tax
+6,bus6-wall-ethical-commitments,B2,Examples of commitments in an ethical business policy,fair treatment of suppliers,honest advertising,no bribery,respect for workers' rights,responsible sourcing,fair treatment of customers
+6,bus6-wall-global-entry,C1,Ways a business can enter or expand in a foreign market,direct exporting,international licensing,international franchising,overseas joint venture,foreign acquisition,new overseas factory

@@ -4,12 +4,8 @@
      until it exists), Staff Room (the teacher page), then My subjects (Essentials + the subjects ticked), About (Who are we?:
      greyed; Got an idea?). (9 Nov 2026, teacher: Big Ideas and Staff Room moved up; the Explore heading and The Future gone;
      For teachers renamed Staff Room.)
-   - Subjects (11 Nov 2026, teacher: in place of Home, "people know to click on the mouse to go home"): a panel that pops out
-     beside the sidebar with every subject there is, in its area, each with a tick box: the subjects ticked are the student's
-     subjects (My subjects, the home page) and the ones the Daily Circuit uses (aea:studying:v1, as before). Academic
-     Essentials and Reading are always ticked (greyed); no grey notes under the names (teacher, 11 Nov 2026). Any element with
-     data-open-subjects opens it (the home page, the Daily Circuit page). My classes and the Subjects menu that was in the
-     top bar are gone (11 Nov 2026), and the sidebar is tighter.
+   - Subjects opens the subject chooser. The English home and sidebar share six subjects;
+     the Daily Circuit's topic chooser and the Chinese edition use the original topic selections.
    - the top bar: the path on game pages (crumbs), then the days in a row, the points (points.js draws them) and the Log in
      button or the student's name (account.js puts it next to the points)
    - on phones (under 860px) the sidebar becomes a menu that slides in from the left (the ☰ button)
@@ -52,6 +48,7 @@ const LANG = POINTS === 'zh' || (AUTO && document.documentElement.dataset.siteSi
 if(LANG === 'zh' && POINTS === 'en') POINTS = 'zh';
 const ZH = LANG === 'zh';
 const LIST = SUBJ.forSide ? SUBJ.forSide(LANG) : {SUBJECTS: SUBJ.SUBJECTS, ordered: SUBJ.ordered};
+const catalog = !ZH && SUBJ.homeSubjects;
 // The instructions' language on the Chinese side (the English / 中文 switch: account.js): Chinese until the student picks English
 const uiLang = () => { try{ return localStorage.getItem('aea:ui-lang') === 'en' ? 'en' : 'zh'; }catch(e){ return 'zh'; } };
 if(ZH && !document.documentElement.hasAttribute('data-ui')) document.documentElement.setAttribute('data-ui', uiLang());
@@ -68,6 +65,7 @@ const guest = () => raw('aeaGuestPlay') === '1';
 const enHome = () => ROOT + (account() || guest() ? 'en/index.html' : 'index.html');
 const homeHref = () => ZH ? ROOT + 'zh/index.html' : enHome();
 function studying(){
+  if(catalog) return [...catalog.selected(), ...catalog.shared];
   const on = ((read('aea:studying:v1') || {})[LANG]) || {};
   return LIST.ordered().filter(s=>!s.soon && (s.always || on[s.path] || on[norm(s.path)+'index.html']));
 }
@@ -92,7 +90,10 @@ function levelIn(path){
   return ZH ? L(LEVELS[b], LEVELS_ZH[b]) : LEVELS[b];
 }
 // The subject this page belongs to (a topic page, or a page inside it such as Close reading)
-const here = LIST.SUBJECTS.find(s=>s.path && PAGE.indexOf(norm(s.path)) === 0 && norm(s.path) !== '');
+const matchesPage = s => s.path && PAGE.startsWith(norm(s.path));
+const here = catalog
+  ? catalog.shared.find(matchesPage) || catalog.subjects.find(s=>matchesPage(s) || s.topics?.some(matchesPage))
+  : LIST.SUBJECTS.find(matchesPage);
 const activeNav = ['en/index.html', 'en/', '', 'index.html', 'zh/index.html', 'zh/'].indexOf(PAGE) >= 0 ? 'home'
   : PAGE.indexOf('en/circuit/') === 0 || PAGE.indexOf('zh/circuit/') === 0 ? 'circuit' : PAGE.indexOf('progress/') === 0 ? 'progress'
   : PAGE.indexOf('teacher/') === 0 ? 'staff' : '';
@@ -137,8 +138,14 @@ const logo = cls => `<img class="${cls} aea-logo-light" src="${ROOT}images/logo/
 // ----- the sidebar -----
 const link = (href, label, ico, on) => `<li><a class="aea-nav${on?' on':''}" href="${esc(href)}"${on?' aria-current="page"':''}>${icon(ico)}<span>${label}</span></a></li>`;
 const soon = (label, ico) => `<li><span class="aea-nav off" aria-disabled="true" title="${A('Coming soon', '即将推出')}">${ico ? icon(ico) : ''}<span>${label}</span><span class="aea-sr"> ${L('(coming soon)', '（即将推出）')}</span></span></li>`;
+function subjectGroup(heading, className, entries, showHint){
+  return `<div class="aea-sec"><p class="aea-sec-h">${heading}</p>
+      <ul class="aea-list ${className}">${entries.map(s=>{ const on = here && here.path === s.path;
+        return `<li><a class="aea-nav aea-subject${on?' on':''}" href="${esc(ROOT + s.path)}"${on?' aria-current="true"':''}><span class="aea-dot" aria-hidden="true"><i style="background:${SUBJ.areaOf(s.area).color}"></i></span><span>${nameOf(s)}</span></a></li>`; }).join('')}</ul>
+      ${showHint ? `<p class="aea-hint"><button type="button" class="aea-linkbtn" data-open-subjects>${L('Choose your subjects', '选择你的科目')}</button></p>` : ''}</div>`;
+}
 function sideHtml(){
-  const mine = studying();
+  const mine = catalog ? catalog.selected() : studying();
   const home = ROOT + (ZH ? 'zh' : 'en') + '/index.html';
   const en = `<a href="${esc(enHome())}"${ZH ? '' : ' aria-current="true"'} data-lang="en">English${ZH ? '' : ' ' + icon('check', 16)}</a>`;
   const zh = `<a href="${ROOT}zh/index.html"${ZH ? ' aria-current="true"' : ''} data-lang="zh"><span lang="zh-CN">中文版</span>${ZH ? icon('check', 16) : '<small>Chinese</small>'}</a>`;
@@ -162,17 +169,15 @@ function sideHtml(){
       ${soon(L('Big Ideas', '大概念'), 'ideas')}
       ${link(ROOT + 'teacher/index.html', L('Staff Room', '教师办公室'), 'teach', activeNav === 'staff')}
     </ul>
-    <div class="aea-sec"><p class="aea-sec-h">${L('My subjects', '我的科目')}</p>
-      <ul class="aea-list aea-mine">${mine.map(s=>{ const on = here && here.path === s.path;
-        return `<li><a class="aea-nav aea-subject${on?' on':''}" href="${esc(ROOT + s.path)}"${on?' aria-current="true"':''}><span class="aea-dot" aria-hidden="true"><i style="background:${SUBJ.areaOf(s.area).color}"></i></span><span>${nameOf(s)}</span></a></li>`; }).join('')}</ul>
-      ${!mine.some(s=>!s.always) ? `<p class="aea-hint"><button type="button" class="aea-linkbtn" data-open-subjects>${L('Choose your subjects', '选择你的科目')}</button></p>` : ''}</div>
+    ${subjectGroup(L('My subjects', '我的科目'), 'aea-mine', mine, !mine.some(s=>!s.always))}
+    ${catalog ? subjectGroup('Every subject', 'aea-shared', catalog.shared, false) : ''}
     <div class="aea-sec"><p class="aea-sec-h">${L('About', '关于')}</p>
       <ul class="aea-list">${soon(L('Who are we?', '我们是谁？'), 'who')}${link(home + '#suggest', L('Got an idea?', '有想法吗？'), 'idea', false)}</ul></div>
   </nav>`;
 }
 
 // ----- the Subjects panel (11 Nov 2026): every subject, in its area, with a tick box -----
-let pickOpen = false;
+let pickOpen = false, pickingHomeSubjects = false;
 const isTicked = s => !!(((read('aea:studying:v1') || {})[LANG]) || {})[s.path];
 function setTicked(s, on){
   let all = read('aea:studying:v1'); if(!all || typeof all !== 'object') all = {}; all[LANG] = all[LANG] || {};
@@ -182,18 +187,21 @@ function setTicked(s, on){
   try{ window.dispatchEvent(new CustomEvent('aea:studying')); }catch(e){}   // the sidebar, the home page
 }
 function pickHtml(){
-  const areas = SUBJ.AREAS.filter(a=>LIST.SUBJECTS.some(s=>s.area === a.key && !s.soon));
+  const groups = pickingHomeSubjects
+    ? [{name:'Subjects', entries:catalog.subjects}, {name:'Every subject', entries:catalog.shared}]
+    : SUBJ.AREAS.map(a=>({...a, entries:LIST.SUBJECTS.filter(s=>s.area===a.key && !s.soon)})).filter(g=>g.entries.length);
+  const ticked = pickingHomeSubjects ? s=>catalog.selected().includes(s) : isTicked;
   const row = s => { const id = 'aea-pk-' + norm(s.path).replace(/[^a-z0-9]+/gi, '-');
     return `<li class="aea-pick-row${s.always ? ' always' : ''}">
-      <input type="checkbox" id="${id}" data-pick="${esc(s.path)}"${s.always || isTicked(s) ? ' checked' : ''}${s.always ? ' disabled' : ''}>
+      <input type="checkbox" id="${id}" data-pick="${esc(s.path)}"${s.always || ticked(s) ? ' checked' : ''}${s.always ? ' disabled' : ''}>
       <label for="${id}"><span class="nm">${nameOf(s)}</span>${s.always ? `<span class="aea-sr"> ${L('(everyone has this)', '（所有人都有）')}</span>` : ''}</label>
       <a class="aea-pick-go" href="${esc(ROOT + s.path)}" title="${esc(A('Open ' + s.name, '打开' + (s.zh || s.name)))}"><span class="aea-sr">${ZH ? L('Open ' + esc(s.name), '打开' + esc(s.zh || s.name)) : 'Open ' + esc(s.name)}</span>${icon('right', 18)}</a></li>`; };
-  return `<div class="aea-pick-head"><h2 id="aea-pick-h">${L('Subjects', '科目')}</h2>
+  return `<div class="aea-pick-head"><h2 id="aea-pick-h">${catalog && !pickingHomeSubjects ? 'Daily Circuit topics' : L('Subjects', '科目')}</h2>
       <button type="button" class="aea-pick-x" data-pick-close aria-label="${A('Close', '关闭')}">${icon('close', 22)}</button></div>
-    <p class="aea-pick-lead">${L('Tick the subjects you study. They go on your home page and into your Daily Circuit.', '勾选你在学的科目。它们会出现在你的首页和每日挑战中。')}</p>
-    <div class="aea-pick-groups">${areas.map(a=>`<section class="aea-pick-g" aria-label="${esc(A(a.name, a.zh || a.name))}">
-      <h3 style="color:${a.color}">${nameOf(a)}</h3>
-      <ul>${LIST.SUBJECTS.filter(s=>s.area === a.key && !s.soon).map(row).join('')}</ul></section>`).join('')}</div>
+    <p class="aea-pick-lead">${pickingHomeSubjects ? 'Tick the subjects you want on your home page.' : L(catalog ? 'Tick the topics you want in your Daily Circuit.' : 'Tick the subjects you study. They go on your home page and into your Daily Circuit.', '勾选你在学的科目。它们会出现在你的首页和每日挑战中。')}</p>
+    <div class="aea-pick-groups">${groups.map(a=>`<section class="aea-pick-g" aria-label="${esc(A(a.name, a.zh || a.name))}">
+      <h3${a.color ? ' style="color:'+a.color+'"' : ''}>${nameOf(a)}</h3>
+      <ul>${a.entries.map(row).join('')}</ul></section>`).join('')}</div>
     <div class="aea-pick-foot"><button type="button" class="aea-pick-done" data-pick-close>${L('Done', '完成')}</button></div>`;
 }
 // Beside the sidebar on a computer, level with the Subjects button; the whole screen on a phone (css/site.css)
@@ -202,10 +210,10 @@ function placePick(){
   const top = Math.max(8, Math.min(b.getBoundingClientRect().top - 10, window.innerHeight - 320));
   pk.style.setProperty('--pick-top', top + 'px');
 }
-function setPick(open, focusBack){
+function setPick(open, focusBack, circuitTopics=false){
   const pk = document.getElementById('aea-pick'); if(!pk) return;
   pickOpen = open;
-  if(open){ pk.innerHTML = pickHtml(); pk.hidden = false; placePick(); const f = pk.querySelector('input:not([disabled])') || pk.querySelector('.aea-pick-x'); if(f) f.focus({preventScroll: true}); }
+  if(open){ pickingHomeSubjects = !!catalog && !circuitTopics; pk.innerHTML = pickHtml(); pk.hidden = false; placePick(); const f = pk.querySelector('input:not([disabled])') || pk.querySelector('.aea-pick-x'); if(f) f.focus({preventScroll: true}); }
   else pk.hidden = true;
   document.documentElement.classList.toggle('aea-pick-open', open);
   document.querySelectorAll('.aea-subjects-btn').forEach(b=>{ b.setAttribute('aria-expanded', String(open)); b.classList.toggle('on', open); });
@@ -258,8 +266,12 @@ function redrawSide(){
   const open = document.documentElement.classList.contains('aea-menu-open');
   side.innerHTML = sideHtml();
   wireSide(side);
+  if(pickOpen && pickingHomeSubjects){
+    const paths = new Set(catalog.selected().map(s=>s.path));
+    for(const box of document.querySelectorAll('#aea-pick [data-pick]:not(:disabled)')) box.checked = paths.has(box.dataset.pick);
+  }
   if(window.AEA_POINTS) window.AEA_POINTS.render(POINTS, 0);
-  if(open) side.querySelector('.aea-close').focus({preventScroll: true});
+  if(open && !pickOpen) side.querySelector('.aea-close').focus({preventScroll: true});
 }
 
 // ----- behaviour -----
@@ -289,10 +301,13 @@ function wire(shell){
   document.addEventListener('click', e=>{
     const o = e.target.closest('[data-open-subjects]'); if(!o) return;
     e.preventDefault(); e.stopPropagation();
-    setPick(o.classList.contains('aea-subjects-btn') ? !pickOpen : true);
+    setPick(o.classList.contains('aea-subjects-btn') ? !pickOpen : true, false, o.dataset.openSubjects === 'circuit');
   }, true);
   pk.addEventListener('change', e=>{ const c = e.target.closest('[data-pick]'); if(!c) return;
-    const s = LIST.SUBJECTS.find(x=>x.path === c.dataset.pick); if(s && !s.always) setTicked(s, c.checked); });
+    const entries = pickingHomeSubjects ? catalog.subjects : LIST.SUBJECTS;
+    const s = entries.find(x=>x.path===c.dataset.pick);
+    if(s && !s.always) (pickingHomeSubjects ? catalog.setSelected : setTicked)(s, c.checked);
+  });
   pk.addEventListener('click', e=>{ if(e.target.closest('[data-pick-close]')) setPick(false, true); });
   window.addEventListener('resize', ()=>{ if(pickOpen) placePick(); });
   // Click outside a menu or press Escape: it closes
@@ -310,7 +325,13 @@ function wire(shell){
   window.addEventListener('resize', ()=>{ if(!phone() && document.documentElement.classList.contains('aea-menu-open')) setMenu(false); });
   // A link in the phone menu that only changes the hash (Got an idea? on the home page): close the menu
   shell.querySelector('#aea-side').addEventListener('click', e=>{ if(e.target.closest('a[href]') && phone()) setTimeout(()=>setMenu(false), 0); });
-  window.addEventListener('storage', e=>{ if(['aea:studying:v1', 'aea:account', 'aea:progress:v1'].indexOf(e.key) >= 0){ redrawSide(); drawStreak(); } });
+  window.addEventListener('storage', e=>{
+    if(!e.key || e.key===catalog?.selectionKey || ['aea:studying:v1','aea:account','aea:progress:v1'].includes(e.key)){
+      redrawSide(); drawStreak();
+    }
+  });
+  window.addEventListener('aea:home-subjects', redrawSide);
+  window.addEventListener('pageshow', e=>{ if(e.persisted) redrawSide(); });
   window.addEventListener('aea:synced', ()=>{ redrawSide(); drawStreak(); });
   window.addEventListener('aea:studying', redrawSide);   // the home page's switches
   setInterval(drawStreak, 30000);

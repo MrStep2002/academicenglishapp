@@ -1,1 +1,31 @@
 ﻿id,level,group,word1,word2,word3,word4,word5,word6
+bus5-wall-financial-documents,A1,Documents used in business transactions,invoice,receipt,credit note,purchase order,delivery note,statement of account
+bus5-wall-cash-inflows,A1,Examples of cash entering a business,customer payment received,bank loan received,share issue proceeds,owner's cash injection,cash from an asset sale,grant received
+bus5-wall-cash-outflows,A1,Examples of cash leaving a business,supplier payment made,wages paid,rent paid,equipment purchased for cash,loan principal repaid,tax paid
+bus5-wall-current-assets,A2,Examples of current assets,cash,bank balance,inventory,trade receivables,short-term investments,prepayments
+bus5-wall-current-liabilities,B1,Examples of current liabilities,trade payables,bank overdraft,tax payable,wages payable,short-term bank loan,current portion of long-term debt
+bus5-wall-noncurrent-assets,A2,Classes of tangible non-current assets,buildings,machinery,equipment,vehicles,furniture,fixtures
+bus5-wall-finance-sources,B1,Sources or arrangements for external business finance,bank loan,bank overdraft,leasing,hire purchase,venture capital,crowdfunding
+bus5-wall-loan-terms,B1,Terms and conditions of a bank loan,interest rate,repayment period,collateral,repayment instalment,arrangement fee,early-repayment charge
+bus5-wall-financial-ratios,B2,Financial ratios,gross profit margin,profit margin,return on capital employed,current ratio,acid-test ratio,debt-to-equity ratio
+bus5-wall-cash-planning,B1,Terms used in cash-flow planning,opening balance,cash inflows,cash outflows,net cash flow,closing balance,minimum cash buffer
+bus5-wall-income-statement,B1,Items in an income statement,revenue,cost of sales,gross profit,operating expenses,interest expense,profit for the year
+bus5-wall-financial-position,B1,Headings in a statement of financial position,non-current assets,current assets,total assets,current liabilities,non-current liabilities,equity
+bus5-wall-admin-expenses,A2,Examples of office and administrative expenses,office rent,administrative salaries,accountancy fees,office stationery,office insurance,office cleaning
+bus5-wall-lender-evidence,B2,Information a lender may request,financial statements,cash-flow forecast,bank statements,credit report,business plan,security valuation
+bus5-wall-liquidity-pressure,B1,Situations that can put pressure on cash flow,customers paying late,too much cash tied up in stock,large cash equipment purchases,suppliers demanding earlier payment,unexpected cash expenses,rapid expansion before receipts arrive
+bus5-wall-cash-improvements,B2,Actions that can bring cash in sooner or delay payment,collect overdue debts,negotiate longer supplier credit,request customer deposits,invoice customers promptly,sell surplus stock,offer an early-payment discount
+bus5-wall-profit-improvements,B2,Changes that can improve profit if other factors stay equal,higher sales revenue,lower purchase costs,less material waste,lower administrative expenses,reduced interest expense,fewer costly product returns
+bus5-wall-capital-outlays,A2,Examples of capital expenditure,purchase of a factory,purchase of a delivery van,purchase of a production line,purchase of office computers,purchase of a warehouse,purchase of a forklift
+bus5-wall-asset-disposals,B1,Sales of non-current assets to raise cash,sale of an unused van,sale of spare machinery,sale of vacant premises,sale of old office furniture,sale of surplus land,sale of redundant equipment
+bus5-wall-credit-control,B2,Tools and procedures for managing customer credit,credit check,customer credit limit,payment reminder,aged receivables report,overdue-account review,agreed payment terms
+bus5-wall-working-capital,B2,Terms in the cash operating cycle,inventory-holding period,receivables collection period,payables payment period,raw-material purchase,credit sale,customer debt collection
+bus5-wall-share-funding,B1,Terms associated with raising finance through shares,share issue,share capital,shareholder,ordinary share,share subscription,new equity
+bus5-wall-noncash-items,C1,Examples of non-cash accounting charges,depreciation expense,amortisation expense,inventory write-down,bad-debt write-off,,
+bus5-wall-financial-users,B1,External users of published financial accounts,investor,lender,credit supplier,tax authority,credit-rating agency,financial analyst
+bus5-wall-loan-decision,B2,Factors in assessing an application for a business loan,ability to repay,credit history,security offered,purpose of borrowing,existing debt burden,forecast cash generation
+bus5-wall-money-compounds,A2,Words that can come before 'fund',pension,investment,emergency,reserve,trust,mutual
+bus5-wall-finance-duration,B2,Finance described by its repayment or investment horizon,short-term finance,medium-term finance,long-term finance,permanent capital,,
+bus5-wall-cash-classification,C1,Cash payments classified as financing activities,loan principal repaid,repayment of a shareholder loan,cash repayment of bonds,cash repurchase of own shares,,
+bus5-wall-finance-abbreviations,C1,Abbreviations used in financial reporting and analysis,ROCE,EPS,EBIT,EBITDA,COGS,P&L
+bus5-wall-financial-disclosures,C1,Examples of information in notes to financial statements,accounting policies,depreciation methods,debt maturity details,contingent liabilities,related-party transactions,lease commitments

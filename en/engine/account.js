@@ -19,7 +19,7 @@ const ACCT = 'aea:account', GUEST = 'aea:guest:', EVERY = 15000;
 const section = location.pathname.slice(new URL(ROOT, location.href).pathname.length).split('/')[0];
 const chineseEdition = (document.documentElement.dataset.siteSide || section) === 'zh';
 const api = () => { let a = ''; try{ a = localStorage.getItem('aea:api') || ''; }catch(e){} return (a || 'https://api.academicenglishapp.com').replace(/\/+$/, ''); };
-const isSynced = k => /^aea:/.test(k) && !/^aea:(account|guest:|api|sync)/.test(k);
+const isSynced = k => /^aea:/.test(k) && !/^aea:(account|guest:|api|sync|preview:)/.test(k);
 const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const read = k => { try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } };
 

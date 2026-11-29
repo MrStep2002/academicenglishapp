@@ -16,7 +16,8 @@
 'use strict';
 const SRC = (document.currentScript && document.currentScript.src) || '';
 const ROOT = SRC ? SRC.replace(/en\/engine\/circuit\.js([?#].*)?$/, '') : location.origin + '/';
-const KEY = 'aea:circuit:v1', STUDY = 'aea:studying:v1';
+const collection=document.querySelector('#app[data-collection]') && window.AEA_COLLECTION;
+const KEY = collection ? 'aea:circuit:'+document.getElementById('app').dataset.collection+':v1' : 'aea:circuit:v1', STUDY = 'aea:studying:v1';
 const STATIONS = 5, SECS = 60;
 const PLAN = [['short',60], ['arcade',60], ['match',60], ['arcade',60], ['short',60]];   // both sides: [kind, seconds]; short = quick-fire, match = Match the meaning
 const STALE = 30*60*1000;               // a circuit left alone for 30 minutes is dropped
@@ -62,8 +63,9 @@ function makePlan(topics, side){ const out=[]; let last=null;
   let slot=0;   // the arcade stations are numbered, so each plays a different arcade game
   return out.map((path,i)=>Object.assign({path, kind:PLAN[i][0], secs:PLAN[i][1]}, PLAN[i][0]==='arcade' ? {slot:slot++} : {})); }
 const go = path => { location.href = ROOT + path + '#circuit'; };
-const resultsUrl = side => ROOT + side + '/circuit/index.html#done';
-function start(side){ const topics=Object.keys(studying(side)); if(!topics.length) return false;
+const resultsUrl = side => collection ? location.pathname+'#done' : ROOT + side + '/circuit/index.html#done';
+const runTopics = side => collection ? [pathOf(location.href)] : Object.keys(studying(side));
+function start(side){ const topics=runTopics(side); if(!topics.length) return false;
   const d=load(), now=Date.now();
   d.arcade=(d.arcade||0)+1;   // the arcade games take turns, one circuit each
   d.run={side, started:now, touched:now, n:STATIONS, arcade:d.arcade, plan:makePlan(topics, side), i:0, cur:null, results:[], skip:[]};
@@ -95,7 +97,7 @@ function endStation(){ return mutate((r, d)=>{ const c=r.cur; let res=null;
 function skipTopic(path){
   const side=(active()||{}).side;
   const next=mutate((r, d)=>{ r.skip.push(norm(path));
-    const pool=[...new Set([...Object.keys(studying(r.side)), ...r.plan.map(x=>x.path)])].filter(p=>!r.skip.includes(norm(p)));
+    const pool=[...new Set([...runTopics(r.side), ...r.plan.map(x=>x.path)])].filter(p=>!r.skip.includes(norm(p)));
     if(!pool.length){ r.empty=true; finish(r, d); return null; }
     for(let k=r.i; k<r.n; k++) if(r.skip.includes(norm(r.plan[k].path))) r.plan[k].path=pool[Math.floor(Math.random()*pool.length)];
     return r.plan[r.i].path; });
@@ -106,7 +108,7 @@ function skipTopic(path){
 // game (and its subjects can be tried again for that). Says where to go next: null when a short station has none anywhere.
 function retryStation(path){
   return mutate(r=>{ const st=r.plan[r.i]; st.tried=st.tried||[]; if(!st.tried.includes(norm(path))) st.tried.push(norm(path));
-    const pool=Object.keys(studying(r.side)).filter(p=>!st.tried.includes(norm(p)) && !r.skip.includes(norm(p)));
+    const pool=runTopics(r.side).filter(p=>!st.tried.includes(norm(p)) && !r.skip.includes(norm(p)));
     if(pool.length){ st.path=pool[Math.floor(Math.random()*pool.length)]; return st.path; }
     if(st.kind==='short') return null;
     st.kind='short'; st.secs=PLAN[0][1]; st.path=path; st.tried=[]; return path; });
@@ -118,6 +120,8 @@ function streak(side){ const d=load(), x=new Date(); let n=0;
   return n; }
 
 window.AEA_CIRCUIT = {ROOT, STATIONS, SECS, norm, active, station, begin, resume, pause, count, endStation, skipTopic, retryStation, resultsUrl, studying, today, streak};
+
+if(collection) Object.assign(window.AEA_CIRCUIT, {start, cont, results:circuitPage});
 
 // ---------- the topic list pages (en/index.html, zh/index.html): switches and the Circuit card ----------
 // Chinese side: both languages in their own spans; the page shows one (the English / 中文 switch, 26 Oct; see app.js T)
@@ -153,8 +157,8 @@ function circuitPage(box){
     const subs=Object.values(studying(side)), run=active(side), d=load(), last=d.last && d.last.side===side ? d.last : null;
     const t=today(side), st=streak(side);
     const streakLine = st ? `<p class="cc-streak">${T(zh, `${st} day${st===1?'':'s'} in a row`, `连续 ${st} 天`)}</p>` : '';
-    const subjects = subs.length ? `<p class="cc-k">${T(zh, 'Your subjects', '你的科目')}</p><p class="cc-chips">${subs.map(n=>`<span class="cc-chip">${NT(zh, n)}</span>`).join('')}</p>
-      <p class="cc-small"><a href="${esc(back)}" data-open-subjects>${T(zh, 'Change your subjects', '修改科目')}</a></p>` : '';
+    const subjects = !collection && subs.length ? `<p class="cc-k">${T(zh, 'Your subjects', '你的科目')}</p><p class="cc-chips">${subs.map(n=>`<span class="cc-chip">${NT(zh, n)}</span>`).join('')}</p>
+      <p class="cc-small"><a href="${esc(back)}" data-open-subjects="circuit">${T(zh, zh ? 'Change your subjects' : 'Change your topics', '修改科目')}</a></p>` : '';
     let main;
     if(location.hash==='#done' && last){
       const R=last.results, right=R.reduce((s,x)=>s+x.right,0), ans=R.reduce((s,x)=>s+x.answered,0), pts=R.reduce((s,x)=>s+x.pts,0);
@@ -186,6 +190,8 @@ function circuitPage(box){
     const c=box.querySelector('[data-continue]'); if(c) c.onclick=()=>cont(side);
   };
   draw();
+  if(collection) return;  // The collection renders its results once on entry.
+  if(!zh) window.addEventListener('aea:studying', draw);
   window.addEventListener('hashchange', draw); window.addEventListener('pageshow', draw);
 }
 

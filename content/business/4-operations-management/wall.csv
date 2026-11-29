@@ -1,1 +1,31 @@
 ﻿id,level,group,word1,word2,word3,word4,word5,word6
+bus4-wall-bike-components,A1,Components of a bicycle,tyre,chain,brake,saddle,pedal,gear
+bus4-wall-factory-actions,A1,Manufacturing and packing operations,cutting,drilling,assembling,painting,packing,sewing
+bus4-wall-bespoke-products,A2,Products made to an individual order,bespoke suit,custom wedding cake,commissioned portrait,made-to-measure curtains,custom-built yacht,personalised trophy
+bus4-wall-batch-examples,A2,Examples of production in batches,a run of 200 shirts,a tray of 40 biscuits,a lot of blue paint,a print run of 500 books,a batch of 100 rolls,a run of scented candles
+bus4-wall-production-abbreviations,B1,Abbreviations used in operations,CAD,CAM,CNC,JIT,QC,QA
+bus4-wall-factory-equipment,A2,Equipment used in a factory,conveyor belt,industrial robot,drill press,forklift,injection-moulding machine,industrial sewing machine
+bus4-wall-quality-tests,A2,Tests and checks on physical products,leak test,weight check,dimension check,strength test,surface inspection,fit check
+bus4-wall-inventory-planning,B1,Inventory-planning terms,reorder level,lead time,buffer stock,stock balance,order quantity,maximum stock level
+bus4-wall-stockholding-costs,B1,Costs and losses associated with holding inventory,storage rent,stock insurance,spoilage,obsolescence,warehouse security,stock handling
+bus4-wall-lean-wastes,B2,Examples of waste targeted by lean production,overproduction,waiting,unnecessary transport,overprocessing,excess inventory,unnecessary motion
+bus4-wall-factory-metals,A1,Metals used in manufacturing,steel,aluminium,copper,brass,zinc,tin
+bus4-wall-maintenance-actions,A2,Routine machinery-maintenance actions,lubrication,calibration,machine cleaning,belt inspection,filter replacement,safety servicing
+bus4-wall-product-faults,A2,Examples of product defects,leaking lid,loose joint,cracked screen,uneven finish,incorrect dimensions,missing component
+bus4-wall-fixed-cost-examples,B1,Costs that can stay fixed as short-run output changes,monthly premises rent,fixed annual insurance,fixed manager's salary,monthly equipment lease,,
+bus4-wall-variable-cost-examples,B1,Costs explicitly linked to the number of units,materials per item,packaging per item,piece-rate wages,per-unit sales commission,per-item delivery charge,per-unit production royalty
+bus4-wall-economies-of-scale,B2,Types of internal economies of scale,purchasing economies,technical economies,financial economies,managerial economies,marketing economies,
+bus4-wall-diseconomy-problems,B2,Problems that can cause diseconomies of scale,slower communication,coordination failures,duplicated management,conflicting instructions,worker alienation,longer decision chains
+bus4-wall-factory-location,B1,Factors in choosing a factory location,labour availability,transport links,land cost,proximity to suppliers,utility connections,access to customers
+bus4-wall-break-even-chart,B2,Features of a break-even chart,total revenue line,total cost line,fixed cost line,break-even intersection,output axis,cost-and-revenue axis
+bus4-wall-production-planning,B1,Production-scheduling terms,production schedule,task sequence,machine availability,completion deadline,capacity allocation,planned downtime
+bus4-wall-automation-components,B2,Components of an automated control system,sensor,controller,actuator,control software,feedback signal,control panel
+bus4-wall-quality-system,B2,Practices within a quality-assurance system,documented procedures,staff quality training,process audits,approved specifications,preventive controls,traceability records
+bus4-wall-productivity-improvements,B1,Changes that can improve labour productivity,better staff training,more effective tools,improved workflow,clearer work instructions,reduced machine downtime,better workplace layout
+bus4-wall-stock-shortage-effects,B1,Possible consequences of an inventory shortage,halted production,missed deliveries,lost sales,idle machinery,unfulfilled orders,emergency purchases
+bus4-wall-cost-compounds,A2,Words that can come before 'cost',fixed,variable,average,total,unit,labour
+bus4-wall-production-compounds,B1,Words that can come before 'production',job,batch,flow,lean,mass,sustainable
+bus4-wall-outsourcing-examples,B2,Activities that a manufacturer may outsource,contract cleaning,external payroll processing,third-party warehousing,outsourced IT support,subcontracted delivery,agency security services
+bus4-wall-warehouse-items,A1,Items used to store and move goods in a warehouse,pallet,racking,pallet truck,storage bin,loading ramp,shipping container
+bus4-wall-renewable-energy,A2,Renewable energy sources,solar power,wind power,hydroelectric power,tidal power,geothermal energy,wave power
+bus4-wall-process-measures,C1,Measures used to assess a production process,cycle time,throughput rate,defect rate,capacity utilisation,first-pass yield,machine downtime

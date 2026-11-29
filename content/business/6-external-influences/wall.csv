@@ -1,1 +1,31 @@
 ﻿id,level,group,word1,word2,word3,word4,word5,word6
+bus6-wall-currencies,A1,Names of currencies,US dollar,euro,pound sterling,Chinese yuan,Japanese yen,UAE dirham
+bus6-wall-taxes,A2,Types of tax or duty,income tax,corporation tax,value added tax,sales tax,import tariff,excise duty
+bus6-wall-public-projects,A1,Public services and infrastructure governments may fund,schools,hospitals,public roads,water networks,flood defences,public transport
+bus6-wall-pollution-types,A2,Types of pollution,air pollution,water pollution,noise pollution,land pollution,light pollution,thermal pollution
+bus6-wall-pressure-group-actions,B1,Ways pressure groups can try to influence a business,petition,boycott,public protest,lobbying,public meeting,awareness campaign
+bus6-wall-unethical-practices,B1,Examples of unethical treatment of workers,forced labour,unpaid agreed wages,dangerous child labour,unsafe working conditions,workplace discrimination,compulsory excessive overtime
+bus6-wall-ethical-sourcing,B2,Evidence used to assess ethical sourcing,supplier audit,product traceability,worker interviews,factory safety inspection,pay records,environmental certification
+bus6-wall-macro-indicators,B1,Indicators of the wider economy,inflation rate,unemployment rate,GDP growth,interest rate,exchange rate,consumer confidence
+bus6-wall-cycle-phases,B2,The four phases of a simple business-cycle model,expansion,peak,contraction,trough,,
+bus6-wall-trade-barriers,B1,Measures that restrict imports,import tariff,import quota,trade embargo,import ban,restrictive import licensing,restrictive product standards
+bus6-wall-exchange-vocab,B1,Currency-exchange vocabulary,appreciation,depreciation,exchange rate,foreign currency,domestic currency,currency conversion
+bus6-wall-multinationals,B2,Terms associated with multinational businesses,home country,host country,foreign direct investment,overseas subsidiary,profit repatriation,technology transfer
+bus6-wall-external-costs,B2,Examples of environmental costs imposed on third parties,factory fumes reaching neighbours,river contamination downstream,night-time noise disturbing residents,delivery traffic delaying commuters,litter spreading onto nearby land,habitat loss on neighbouring land
+bus6-wall-external-benefits,B2,Benefits received by third parties without paying the provider,free access to a firm's new road,useful knowledge spreading to other firms,neighbours enjoying a restored habitat,nearby homes gaining flood protection,,
+bus6-wall-business-disruptions,A2,Events that can disrupt business activity,earthquake,flood,storm,wildfire,power outage,port closure
+bus6-wall-environmental-protection,B1,Business actions that reduce environmental damage,wastewater treatment,emissions filtration,reusable packaging,rainwater collection,habitat restoration,reduced energy use
+bus6-wall-environmental-policy,B2,Government tools for influencing environmental behaviour,pollution tax,emissions limit,clean-energy subsidy,waste-disposal regulation,deposit-return scheme,tradable emissions permit
+bus6-wall-labour-protection,B1,Areas commonly covered by worker-protection rules,minimum pay,working-time limits,workplace safety,protection from discrimination,parental leave,protection from unfair dismissal
+bus6-wall-consumer-rules,B1,Business practices that consumer rules commonly regulate,misleading advertisements,unsafe products,false product descriptions,unfair contract terms,hidden compulsory charges,false quantity claims
+bus6-wall-data-protection,B2,Practices that support responsible use of personal data,collect only necessary data,state the purpose of collection,restrict access to records,store data securely,delete data no longer needed,correct inaccurate personal records
+bus6-wall-cross-border-transport,A2,Ways goods can cross national borders,container ship,cargo aircraft,freight train,road freight,oil tanker,gas pipeline
+bus6-wall-world-regions,A1,Regions used when describing international markets,East Asia,Southeast Asia,the Gulf,Western Europe,North America,Australasia
+bus6-wall-host-benefits,B2,Potential benefits to a host economy from inward investment,new local jobs,employee skills development,orders for local suppliers,additional tax revenue,new export capacity,access to new technology
+bus6-wall-host-risks,B2,Potential concerns about a multinational in a host country,profits sent abroad,footloose production,local firms squeezed out,dependence on one employer,pressure for tax concessions,decisions made far away
+bus6-wall-inflation-pressure,B1,Business costs that may rise during inflation,materials prices,wage demands,transport charges,replacement-equipment prices,insurance premiums,rent on a new lease
+bus6-wall-exchange-exposure,B2,Transactions exposed to changes in exchange rates,paying an overseas supplier,receiving export revenue,repaying a foreign-currency loan,paying staff in another currency,converting overseas profits,buying equipment priced abroad
+bus6-wall-trade-compounds,A2,Words that can come before 'trade',free,international,domestic,fair,retail,wholesale
+bus6-wall-rate-compounds,B1,Words that can come before 'rate',interest,exchange,unemployment,inflation,growth,tax
+bus6-wall-ethical-commitments,B2,Examples of commitments in an ethical business policy,fair treatment of suppliers,honest advertising,no bribery,respect for workers' rights,responsible sourcing,fair treatment of customers
+bus6-wall-global-entry,C1,Ways a business can enter or expand in a foreign market,direct exporting,international licensing,international franchising,overseas joint venture,foreign acquisition,new overseas factory

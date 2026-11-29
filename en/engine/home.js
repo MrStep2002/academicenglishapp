@@ -4,10 +4,8 @@
      straight to their home by a few lines in index.html's <head>.
    en/index.html [data-home]: the student's home: greeting and overall level, class games, the Daily Circuit with this
      week's circuits, this week's points, Your subjects, then the suggestions box.
-     Your subjects (11 Nov 2026, teacher): only the subjects the student has ticked (in Subjects, the panel at the top of
-     the sidebar: shell.js), in their areas, four boxes across. Each box: the name (half the old size, two lines at most,
-     then …), the level and an Open (or Continue) button, all the boxes the same size with the button at the same height.
-     More subjects (the rest, with switches) and the words known / last played lines are gone.
+     The English home shows Let's Go and the selected subject collections. The Chinese home keeps its Daily Circuit
+     card and topic groups. Both use the native weekly progress and student records.
    Everything comes from the subject list (subjects.js) and what the games save in this browser (or the account):
      aea:progress:v1 (levels, words, days), aea:points:v1, aea:circuit:v1, aea:studying:v1 (the switches, the same format as
      circuit.js), aea:lastgame:v1 (the last game played on each topic page: app.js).
@@ -24,6 +22,7 @@ const HOME = document.querySelector('[data-home]'), LAND = document.querySelecto
 if(!SUBJ || !(HOME || LAND)) return;
 // The side: en, or zh (the Chinese version's home)
 const SIDE = HOME && HOME.getAttribute('data-side') === 'zh' ? 'zh' : 'en', ZH = SIDE === 'zh';
+const catalog = !ZH && HOME?.querySelector('#home-practice-tile') && SUBJ.homeSubjects;
 const LIST = ZH && SUBJ.forSide ? SUBJ.forSide('zh') : {SUBJECTS: SUBJ.SUBJECTS, ordered: SUBJ.ordered};
 // Both languages on the Chinese side (the CSS shows one); A() for attributes and other places that hold only text
 const L = (en, zh) => ZH ? `<span class="t-en">${en}</span><span class="t-zh" lang="zh-CN">${zh}</span>` : en;
@@ -64,6 +63,22 @@ function progressOf(d, s){
   const t = (((read('aea:maths:v1') || {}).topics) || {})[m[1]];
   return t && t.n ? {n: t.n, r: t.r, last: t.last} : null;
 }
+function subjectProgress(d, subject) {
+  let rows;
+  if (subject.topics) {
+    rows = [subject, ...subject.topics].map(s => topicFor(d, s.path));
+  } else if (subject.area === 'maths') {
+    rows = Object.values((read('aea:maths:v1') || {}).topics || {});
+  } else {
+    return progressOf(d, subject);
+  }
+  let n = 0, total = 0;
+  for (const row of rows) {
+    if (row?.n > 0 && Number.isFinite(row.r)) { n += row.n; total += row.r * row.n; }
+  }
+  return n ? {n, r: total / n} : null;
+}
+
 // ----- the subjects ticked (in Subjects: shell.js; the same storage as the Daily Circuit: circuit.js) -----
 const studyingMap = () => ((read('aea:studying:v1') || {})[SIDE]) || {};
 const isOn = s => s.always || !!studyingMap()[s.path];
@@ -89,10 +104,31 @@ function hello(d){
       ? `<p class="aea-mono" style="margin:0">Your level: <b>${esc(L_.name)}</b></p><div class="aea-bar" role="img" aria-label="${L_.next ? `${L_.pct}% of the way to ${esc(L_.next)}` : 'Top level'}"><i style="width:${L_.pct}%"></i></div>`
       : `<p class="aea-mono" style="margin:0">Your level</p><p style="margin:0;color:var(--sh-ink2)">It shows after ${CAL} answers in any subject.</p>`}</div>`;
 }
-function today(){
+function practiceHref(subject){
+  return ROOT + subject.path + (subject.topics ? '#main-game' : '');
+}
+function practiceTile(week){
+  const tile = HOME.querySelector('#home-practice-tile').content.firstElementChild.cloneNode(true);
+  const choices = catalog.selected(), play = tile.querySelector('[data-home-play]');
+  if(choices.length===1) play.href = practiceHref(choices[0]);
+  else play.setAttribute('aria-haspopup','dialog');
+  tile.querySelector('.aea-week ol').innerHTML = week;
+  return tile.outerHTML;
+}
+function dailyTile(week){
   const C = window.AEA_CIRCUIT, run = C ? C.active(SIDE) : null, t = C ? C.today(SIDE) : null;
   const st = run ? L(`In progress · station ${Math.min(run.i + 1, run.n)} of ${run.n}`, `进行中 · 第 ${Math.min(run.i + 1, run.n)} 站，共 ${run.n} 站`) : t && t.runs ? L('Done today', '今天已完成') : L('Not done today', '今天还没完成');
   const go = run ? L('Continue', '继续') : t && t.runs ? L('Play again', '再玩一次') : L('Start the circuit', '开始挑战');
+  return `<div class="aea-circuit">
+      <div class="aea-circuit-main">
+        <p style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px"><span class="aea-badge5">${L('5 MIN', '5 分钟')}</span><span class="aea-circuit-st">${st}</span></p>
+        <h2>${L('Daily Circuit', '每日挑战')}</h2>
+        <a class="aea-btn aea-btn-y" href="${ROOT}${SIDE}/circuit/index.html">${go} ${svg(ARROW)}</a>
+      </div>
+      <div class="aea-week"><ol aria-label="${A('Circuits this week', '本周的挑战')}">${week}</ol></div>
+    </div>`;
+}
+function today(){
   // This week's circuits, Monday to Sunday
   const days = ((read('aea:circuit:v1') || {}).days) || {}, now = new Date(), mon = new Date(now); mon.setDate(now.getDate() - ((now.getDay() + 6) % 7));
   const NAMES = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], todayK = dayKey(now);
@@ -108,15 +144,8 @@ function today(){
   const pts = NAMES.map((n, i)=>{ const x = new Date(mon); x.setDate(mon.getDate() + i); return (pdays[dayKey(x)] || {}).p || 0; });
   const max = Math.max(1, ...pts), nowI = (now.getDay() + 6) % 7;
   const words = Object.values(progress().words), known = words.filter(w=>w && w.s >= 4).length, learning = words.filter(w=>w && w.s >= 1 && w.s < 4).length;
-  return `<div class="aea-circuit">
-      <div class="aea-circuit-main">
-        <p style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px"><span class="aea-badge5">${L('5 MIN', '5 分钟')}</span><span class="aea-circuit-st">${st}</span></p>
-        <h2>${L('Daily Circuit', '每日挑战')}</h2>
-        <a class="aea-btn aea-btn-y" href="${ROOT}${SIDE}/circuit/index.html">${go} ${svg(ARROW)}</a>
-      </div>
-      <div class="aea-week"><ol aria-label="${A('Circuits this week', '本周的挑战')}">${week}</ol></div>
-    </div>
-    <div class="aea-card aea-thisweek">
+  return (catalog ? practiceTile(week) : dailyTile(week)) + `
+        <div class="aea-card aea-thisweek">
       <div class="aea-thisweek-top"><h2>${L('This week', '本周')}</h2><a href="${ROOT}progress/index.html?from=${SIDE}" style="font-size:15px;font-weight:700">${L('My progress', '我的进步')}</a></div>
       <p class="aea-big">${L(`<b>${fmt(tot.w)}</b> of ${target} points`, `<b>${fmt(tot.w)}</b> / ${target} 积分`)}</p>
       <div class="aea-chart" aria-hidden="true">${pts.map((v, i)=>`<div><span class="col"><i class="${i === nowI ? 'now' : ''}" style="height:${Math.round(v / max * 100)}%"></i></span><span>${L('MTWTFSS'[i], ONE_ZH[i])}</span></div>`).join('')}</div>
@@ -125,9 +154,9 @@ function today(){
     </div>`;
 }
 function mine(d){
-  const list = LIST.ordered().filter(s=>!s.soon && isOn(s)), last = read('aea:lastgame:v1') || {};
+  const list = catalog ? catalog.selected() : LIST.ordered().filter(s=>!s.soon && isOn(s)), last = read('aea:lastgame:v1') || {};
   const box = s=>{
-    const t = progressOf(d, s), found = t && t.n >= CAL, lv = found ? label(t.r) : null, lg = last[s.path];
+    const t = catalog ? subjectProgress(d, s) : progressOf(d, s), found = t && t.n >= CAL, lv = found ? label(t.r) : null, lg = (!catalog || s.always) && last[s.path];
     const cta = lg && lg.key ? {href: ROOT + s.path + '#play-' + encodeURIComponent(lg.key), html: ZH ? L('Continue: ' + esc(lg.name), '继续：' + esc(lg.zh || lg.name)) : esc('Continue: ' + lg.name)}
       : {href: ROOT + s.path, html: t ? L('Open', '打开') : L('Start', '开始')};
     const left = t ? CAL - t.n : 0;
@@ -139,6 +168,11 @@ function mine(d){
       <div class="aea-box-lv">${lvl}</div>
       <a class="aea-btn aea-btn-line" href="${esc(cta.href)}"><span class="lbl">${cta.html}</span> ${svg(ARROW, 16, 2.6)}</a>
     </article>`; };
+  if(catalog){
+    const grid = entries => '<div class="aea-grid4">' + entries.map(box).join('') + '</div>';
+    const picked = list.length ? grid(list) : '<div class="aea-add"><button class="aea-btn aea-btn-dark" data-open-subjects>Choose your subjects</button></div>';
+    return picked + '<section class="aea-group" aria-label="Every subject"><h3 class="aea-group-h">Every subject</h3>' + grid(catalog.shared) + '</section>';
+  }
   // One group per area, in the areas' order (Every subject, English, Media, Maths, Science)
   const groups = SUBJ.AREAS.map(a=>({a, list: list.filter(s=>s.area === a.key)})).filter(g=>g.list.length).map(g=>`<section class="aea-group" aria-label="${esc(A(g.a.name, g.a.zh || g.a.name))}">
       <h3 class="aea-group-h" style="color:${g.a.color}">${nameOf(g.a)}</h3>
@@ -153,15 +187,38 @@ function drawHome(){
   const put = (k, html) => { const el = HOME.querySelector(`[data-h="${k}"]`); if(el) el.innerHTML = html; };
   put('hello', hello(d)); put('today', today()); put('mine', mine(d));
 }
+function wirePractice(){
+  const dialog = document.getElementById('practice-picker');
+  HOME.addEventListener('click', e=>{
+    if(!e.target.closest('[data-home-play]')) return;
+    const choices = catalog.selected();
+    if(choices.length===1) return;
+    e.preventDefault();
+    if(!choices.length){
+      e.stopPropagation();
+      window.AEA_SHELL.openSubjects();
+      return;
+    }
+    dialog.querySelector('ul').replaceChildren(...choices.map(s=>{
+      const item = document.createElement('li'), link = document.createElement('a');
+      link.href = practiceHref(s); link.textContent = s.name;
+      item.append(link);
+      return item;
+    }));
+    dialog.showModal();
+  });
+  window.addEventListener('pagehide', ()=>{ if(dialog.open) dialog.close(); });
+}
 function wireHome(){
+  if(catalog) wirePractice();
   // Ticking a subject in Subjects (shell.js) redraws Your subjects straight away
-  window.addEventListener('aea:studying', ()=>{ const y = window.scrollY; drawHome(); window.scrollTo(0, y); });
+  window.addEventListener(catalog ? 'aea:home-subjects' : 'aea:studying', ()=>{ const y = window.scrollY; drawHome(); window.scrollTo(0, y); });
   // Visiting the English home means this browser plays: the landing page sends it straight to a home next time (the side
   // chosen in the language menu, or the side played last: index.html)
   try{ localStorage.setItem('aeaGuestPlay', '1'); }catch(e){}
   window.addEventListener('pageshow', e=>{ if(e.persisted) drawHome(); });
   window.addEventListener('aea:synced', drawHome);
-  window.addEventListener('storage', e=>{ if(/^aea:(progress|points|circuit|studying|lastgame|account)/.test(e.key || '')) drawHome(); });
+  window.addEventListener('storage', e=>{ if(!e.key || e.key===catalog?.selectionKey || /^aea:(progress|points|circuit|studying|lastgame|account|maths)/.test(e.key)) drawHome(); });
   // A link to a section (Got an idea?, All subjects) from another page: the page is drawn by now, so go there
   if(location.hash){ const el = document.getElementById(location.hash.slice(1)); if(el) setTimeout(()=>el.scrollIntoView(), 0); }
 }

@@ -1,7 +1,6 @@
-/* THE ENGLISH SUBJECT LIST (stage 1 of the redesign, 8 Nov 2026). One list for the whole English side:
-   the sidebar's "My subjects", the Subjects panel at the top of the sidebar (tick boxes: the Daily Circuit's subjects),
-   the home page (Your subjects), the landing page and the Site content pages (status/) all read it. To add a topic: copy a topic page (see README),
-   then add one line below in its area. Nothing else needs changing.
+/* Shared topic registry and English subject catalogue. The original topic lists support the game
+   engines, Daily Circuit and site content pages. The English home and sidebar use homeSubjects.
+   To add a topic, add its page to SUBJECTS in the appropriate area.
    - path: the page, from the site's top folder (the same address the Daily Circuit switches use)
    - area: one of AREAS (the order of AREAS is the order on the pages)
    - always: everyone has it, always ticked (Academic Essentials; since 11 Nov 2026 also Reading, teacher: "everyone has to do
@@ -102,5 +101,34 @@ function legacyHtml(){
 // One side's list: {SUBJECTS, ordered()} for 'en' (also maths) or 'zh'
 const forSide = side => { const list = side === 'zh' ? ZH_SUBJECTS : SUBJECTS; return {SUBJECTS: list, ordered: () => AREAS.flatMap(a=>list.filter(s=>s.area===a.key))}; };
 
-window.AEA_SUBJECTS = {AREAS, SUBJECTS, ZH_SUBJECTS, areaOf, ordered, switchable, legacyHtml, forSide};
+// The English home and sidebar share subject choices. Topic switches for the Daily Circuit
+// keep their original storage and paths. Only an explicit home choice creates a saved preference.
+const collection = (name, area, folder) => ({
+  name, area, path: 'en/'+folder+'/index.html', topics: SUBJECTS.filter(s=>s.area===area && !s.soon)
+});
+const subjects = [
+  collection('English', 'eng', 'english'),
+  collection('Media', 'media', 'media-studies'),
+  ...SUBJECTS.filter(s=>!s.soon && (s.area==='maths' || s.area==='sci')),
+  collection('Business Studies', 'business', 'business-studies')
+];
+const selectionKey = 'aea:home-subjects:en:v1';
+let unsavedPaths = null;
+function selected(){
+  if(unsavedPaths) return subjects.filter(s=>unsavedPaths.includes(s.path));
+  let paths;
+  try{ paths = JSON.parse(localStorage.getItem(selectionKey)); }catch{}
+  return Array.isArray(paths) ? subjects.filter(s=>paths.includes(s.path)) : subjects.slice();
+}
+function setSelected(subject, on){
+  const paths = new Set(selected().map(s=>s.path));
+  if(on) paths.add(subject.path); else paths.delete(subject.path);
+  const next = [...paths];
+  try{ localStorage.setItem(selectionKey, JSON.stringify(next)); unsavedPaths = null; }
+  catch{ unsavedPaths = next; }
+  window.dispatchEvent(new Event('aea:home-subjects'));
+}
+const homeSubjects = {subjects, shared: SUBJECTS.filter(s=>s.always && !s.soon), selected, setSelected, selectionKey};
+
+window.AEA_SUBJECTS = {homeSubjects, AREAS, SUBJECTS, ZH_SUBJECTS, areaOf, ordered, switchable, legacyHtml, forSide};
 })();

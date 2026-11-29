@@ -645,7 +645,7 @@ function mount(game, data){
     '<div class="bg-scores" role="group" aria-label="Scores. Click a team to change its score."></div>' +
     '<p class="bg-prompt" aria-live="polite"></p>' +
     '<div class="bg-stage"><div class="bg-grid"></div></div>' +
-    (game.kind === 'xw' ? '<p class="bg-keys">Click a clue or a square, or type a clue\'s number and then <kbd>A</kbd> (across) or <kbd>D</kbd> (down). In a clue: <kbd>Y</kbd> right · <kbd>N</kbd> wrong · <kbd>L</kbd> reveal a letter · <kbd>S</kbd> show the answer · <kbd>Space</kbd> pause the timer · <kbd>Esc</kbd> close</p>'
+    (game.kind === 'xw' ? '<p class="bg-keys">Click a clue or a square, or type a clue\'s number and then <kbd>A</kbd> (across) or <kbd>D</kbd> (down). Type into the highlighted squares. <kbd>Enter</kbd> checks your answer. <kbd>Esc</kbd> returns to the clues.</p>'
       : game.kind === 'hints' ? '<p class="bg-keys"><kbd>Space</kbd> start, pause, next team · <kbd>Y</kbd> got it · <kbd>N</kbd> next hint · <kbd>W</kbd> the wheel · <kbd>A</kbd> show the word · On the wheel: <kbd>Space</kbd> spin, <kbd>Y</kbd> right, <kbd>N</kbd> wrong</p>'
       : game.kind === 'cats' ? '<p class="bg-keys">Click a square, or move with the arrow keys and press <kbd>Enter</kbd>. In a question: <kbd>Space</kbd> pause the timer · <kbd>A</kbd>–<kbd>D</kbd> the team\'s answer · <kbd>S</kbd> show the answer · <kbd>Y</kbd> right · <kbd>N</kbd> wrong · <kbd>Esc</kbd> close</p>'
       : taboo ? '<p class="bg-keys"><kbd>Space</kbd> start, pause, next team · <kbd>G</kbd> got it · <kbd>S</kbd> skip · <kbd>X</kbd> said a red word · <kbd>H</kbd> hint</p>'
@@ -662,7 +662,7 @@ function mount(game, data){
   addEventListener('resize', P.onResize); addEventListener('keydown', P.onKey, true); document.addEventListener('fullscreenchange', P.onFs);
   tools(); sizeUp(); drawScores();
   if (taboo) { P.paused = game.stage === 'play'; drawTaboo(); if (game.stage === 'over') endScreen(); return; }   // carried on mid-turn: the clock waits for Space
-  if (game.kind === 'xw') { P.stage.classList.add('xb-stage'); xwDraw(); if (!xwLeft(game)) endScreen(); return; }
+  if (game.kind === 'xw') { P.stage.classList.add('xb-stage'); xwDraw(); if (game.open) xwFocus(); if (!xwLeft(game)) endScreen(); return; }
   drawGrid(); drawPrompt();
   if (!P.data) dataFor(game.cfg.topics).then(d => { if (P && P.game === game) P.data = d; }).catch(() => {});   // for New question
   if (game.tiles.every(t => t.done)) allDone();
@@ -1879,12 +1879,8 @@ function hKey(e){
 
 // ---------- Crossword (9 Nov 2026, teacher: "Could we do a crosswords game? Can that be added to the board games…") ----------
 // A crossword for the whole class, made by the site's crossword maker (en/engine/crossword.js) from the topics' words.csv.
-// Teams take turns. The team whose turn it is chooses a clue (click it in the list, or click a square of its word; or type its
-// number, then A or D), and it opens beside the grid with its squares lit up. ✓ Right fills the word in, in the team's colour;
-// ✗ Wrong passes it to the next team that hasn't tried (each team once); when every team has tried, the answer is filled in
-// grey. A word is worth a point for each of its squares still empty when it's answered, so a brave early guess scores most,
-// and later words, with letters showing from the words that cross them, score less. Reveal a letter fills one square for a
-// stuck team (the word is then worth a point less); Show the answer fills it in with no points. Then it's the next team's turn.
+// Teams type in the grid and check their answer to score one point per newly solved square.
+// Confirmed crossings and hints stay locked. A revealed answer scores no points.
 // Clues: the meanings, the Chinese, or both. Words: 8 to 15, from every topic and level chosen. A word whose meaning (or
 // Chinese) contains the word itself is left out: it would give itself away.
 // Saved as it goes (aeaBoard:games): the grid, the letters showing, who answered what, the clue that is open.
@@ -1940,8 +1936,7 @@ function xwForm(id){
       sel('b-clues', 'The clues are', X_CLUES, cfg.clues) +
       sel('b-n', 'Words in the crossword', [[8, '8'], [10, '10'], [12, '12'], [15, '15']], cfg.n) +
       sel('b-secs', 'Time to answer', [[0, 'No timer'], [20, '20 seconds'], [30, '30 seconds'], [45, '45 seconds'], [60, '1 minute']], cfg.secs) +
-    '</div><p class="note">Points: a word is worth a point for each of its squares still empty when it\'s answered, so a brave early guess scores most. ' +
-      'A wrong answer passes the clue to the next team; each team has one try.</p></fieldset>' +
+    '</div><p class="note">Type a word and check it to score one point for each square your team solves. Letters supplied by a hint or a solved crossing are already filled in. You can edit a guess or choose another team to answer.</p></fieldset>' +
     '<hr><fieldset><legend>Teams</legend>' +
       '<div class="row"><label class="lab" for="b-nteams">How many</label><select id="b-nteams">' + [2, 3, 4, 5, 6, 7, 8].map(n => opt(n, n, cfg.teams.length)).join('') + '</select>' +
       '<button class="btn small alt" type="button" id="b-renames">New names for every team</button></div>' +
@@ -2024,27 +2019,63 @@ function xwPrompt(){
   const g = P.game, t = g.teams[g.turn], o = g.open;
   if (!xwLeft(g)) { P.prompt.innerHTML = 'Every word is in!'; return; }
   if (o) { const x = g.lay.words[o.i], a = g.teams[o.team];
-    P.prompt.innerHTML = '<b style="color:' + a.c + '">' + esc(a.name) + '</b>' + (o.tried.length ? ' can try' : ' are answering') + ' ' + x.num + ' ' + xwDirName(x.d); return; }
+    P.prompt.innerHTML = '<b style="color:' + a.c + '">' + esc(a.name) + '</b> are answering ' + x.num + ' ' + xwDirName(x.d); return; }
   P.prompt.innerHTML = '<b style="color:' + t.c + '">' + esc(t.name) + '</b>, choose a clue';
 }
 function xwDraw(){
-  const g = P.game, L = g.lay, show = xwShowing(g), o = g.open, on = new Set(o ? L.words[o.i].cells : []);
-  // Each square: its number, its letter once it's showing, in the colour of the team that answered (grey: nobody)
-  const by = {}; Object.keys(g.done).forEach(i => { const d = g.done[i]; L.words[i].cells.forEach(k => { if (!(k in by) || by[k] < 0) by[k] = d.team; }); });
+  const g = P.game, L = g.lay, o = g.open;
+  g.entries ??= {}; // Games saved before direct typing have only revealed and completed cells.
+  if (o && o.cell == null) o.cell = xwStart(L.words[o.i], xwShowing(g));
   if (!P.xb) {
     P.stage.innerHTML = '<div class="xb"><div class="xb-gridbox"><div class="xb-grid" style="--w:' + L.w + ';--h:' + L.h + '">' +
       L.cells.map((ch, k) => ch ? '<button type="button" class="xb-c" data-k="' + k + '" tabindex="-1">' + (L.nums[k] ? '<span class="n">' + L.nums[k] + '</span>' : '') + '<span class="l"></span></button>' : '<span class="xb-x"></span>').join('') +
-      '</div></div><div class="xb-side"></div></div>';
+      '<input class="xb-input" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" hidden></div></div><div class="xb-side"></div></div>';
     P.xb = P.stage.querySelector('.xb');
     P.xb.querySelectorAll('.xb-c').forEach(b => b.onclick = () => xwSquare(+b.dataset.k));
+    const input = P.xb.querySelector('.xb-input');
+    input.onkeydown = e => {
+      if (!e.isComposing && !e.ctrlKey && !e.metaKey && !e.altKey) xwEditKey(e);
+    };
+    // Native text input also covers touch keyboards, dictation and paste.
+    input.oninput = e => {
+      if (!e.isComposing) xwType(input.value);
+    };
+    input.oncompositionend = () => { if (input.value) xwType(input.value); };
+    input.onbeforeinput = e => {
+      if (e.cancelable && ['deleteContentBackward', 'deleteContentForward'].includes(e.inputType)) {
+        e.preventDefault(); xwDelete(e.inputType === 'deleteContentBackward');
+      }
+    };
   }
-  P.xb.querySelectorAll('.xb-c').forEach(b => { const k = +b.dataset.k, sh = show.has(k), team = by[k];
-    b.querySelector('.l').textContent = sh ? L.cells[k] : '';
-    b.className = 'xb-c' + (on.has(k) ? ' on' : '') + (sh ? ' sh' : '') + (team != null ? (team >= 0 ? ' got' : ' gone') : '');
-    if (team != null && team >= 0) b.style.setProperty('--tc', g.teams[team].c); else b.style.removeProperty('--tc'); });
+  xwPaint();
   const side = P.xb.querySelector('.xb-side');
   if (o) xwOpenCard(side); else xwList(side);
   xwPrompt(); drawScores(); xwLayout();
+}
+function xwPaint(){
+  const g = P.game, L = g.lay, o = g.open, word = o && L.words[o.i], show = xwShowing(g);
+  const owners = {};
+  for (const [i, result] of Object.entries(g.done)) {
+    for (const k of L.words[i].cells) if (!(k in owners) || owners[k] < 0) owners[k] = result.team;
+  }
+  for (const b of P.xb.querySelectorAll('.xb-c')) {
+    const k = +b.dataset.k, team = owners[k], letter = show.has(k) ? L.cells[k] : g.entries[k] || '';
+    b.querySelector('.l').textContent = letter;
+    b.className = 'xb-c' + (word?.cells.includes(k) ? ' on' : '') + (show.has(k) ? ' sh' : '') +
+      (team == null ? '' : team >= 0 ? ' got' : ' gone') + (o?.cell === k ? ' current' : '') + (o?.wrong?.includes(k) ? ' wrong' : '');
+    if (team >= 0) b.style.setProperty('--tc', g.teams[team].c);
+    else b.style.removeProperty('--tc');
+  }
+  const input = P.xb.querySelector('.xb-input');
+  input.hidden = !o;
+  if (!o) return;
+  input.style.left = 'calc(' + (o.cell % L.w) + ' * var(--cs))';
+  input.style.top = 'calc(' + Math.floor(o.cell / L.w) + ' * var(--cs))';
+  input.setAttribute('aria-label', word.num + ' ' + xwDirName(word.d) + ', letter ' +
+    (word.cells.indexOf(o.cell) + 1) + ' of ' + word.cells.length + ', ' + (show.has(o.cell) ? L.cells[o.cell] + ' given' : g.entries[o.cell] || 'blank'));
+}
+function xwFocus(){
+  P.xb.querySelector('.xb-input').focus({preventScroll: true});
 }
 function xwList(side){
   const g = P.game, L = g.lay; P.card = null; P.xwFor = null; stopTimer();
@@ -2054,7 +2085,7 @@ function xwList(side){
       (d ? (team ? '<span class="xb-by" style="--tc:' + team.c + '">+' + d.pts + '</span>' : '<span class="xb-by none">–</span>') : '<span class="xb-val">' + xwValue(g, i) + '</span>') + '</button></li>'; };
   const across = L.words.filter(x => x.d === 'a').sort((a, b) => a.num - b.num), down = L.words.filter(x => x.d === 'd').sort((a, b) => a.num - b.num);
   side.innerHTML = '<div class="xb-lists"><div class="xb-col"><h2>Across</h2><ol>' + across.map(li).join('') + '</ol></div><div class="xb-col"><h2>Down</h2><ol>' + down.map(li).join('') + '</ol></div></div>' +
-    '<p class="xb-tip">The number beside a clue is what it\'s worth now: a point for each empty square.</p>';
+    '<p class="xb-tip">The number beside a clue is what it\'s worth now: a point for each square still to solve.</p>';
   side.querySelectorAll('.xb-clue:not(.done)').forEach(b => b.onclick = () => xwOpen(+b.dataset.i));
 }
 function xwOpenCard(side){
@@ -2062,25 +2093,25 @@ function xwOpenCard(side){
   side.innerHTML = '<div class="xb-open">' +
     '<div class="bg-card-top"><span class="bg-num">' + x.num + '</span><div class="bg-meta"><span class="k">' + xwDirName(x.d) + '</span><span class="s">' + esc([topicName(x.t), x.lv != null ? LEVEL_NAME[band(x.lv)] : ''].filter(Boolean).join(' · ')) + '</span></div>' +
       '<span class="bg-pts">' + val + ' point' + (val === 1 ? '' : 's') + '</span>' +
-      (secs ? '<button type="button" class="bg-timer" title="Pause or restart the timer (Space)" aria-label="Timer"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="42"/><circle class="arc" cx="50" cy="50" r="42"/></svg><span class="t"></span></button>' : '') +
+      (secs ? '<button type="button" class="bg-timer" title="Pause or restart the timer" aria-label="Timer"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="42"/><circle class="arc" cx="50" cy="50" r="42"/></svg><span class="t"></span></button>' : '') +
       '<button type="button" class="bg-x" title="Close: choose another clue (Esc)" aria-label="Close">×</button></div>' +
     '<div class="xb-q">' + xwClueHTML(g, x, true) + '</div>' +
     '<div class="bg-mark"><div class="bg-who"><span class="lab">Answering:</span>' + g.teams.map((tm, i) => '<button type="button" data-team="' + i + '" style="--tc:' + tm.c + '">' + esc(tm.name) + '</button>').join('') + '</div>' +
       '<div class="bg-acts">' +
-        '<button type="button" class="bg-btn" data-a="letter">Reveal a letter <kbd>L</kbd></button>' +
-        '<button type="button" class="bg-btn" data-a="show">Show the answer <kbd>S</kbd></button>' +
-        '<button type="button" class="bg-btn right" data-a="right">✓ Right +' + val + ' <kbd>Y</kbd></button>' +
-        '<button type="button" class="bg-btn wrong" data-a="wrong">✗ Wrong <kbd>N</kbd></button>' +
-      '</div><p class="bg-said' + (o.said ? ' bad' : '') + '" aria-live="polite">' + esc(o.said || '') + '</p></div></div>';
+        '<button type="button" class="bg-btn right" data-a="check">Check answer <kbd>Enter</kbd></button>' +
+        '<button type="button" class="bg-btn" data-a="letter">Reveal a letter</button>' +
+        '<button type="button" class="bg-btn" data-a="show">Show the answer</button>' +
+      '</div><p class="bg-said" aria-live="polite">' + esc(o.said || '') + '</p></div></div>';
   const card = side.querySelector('.xb-open'); P.card = card;
-  card.querySelector('.bg-x').onclick = () => xwClose();
-  card.querySelector('[data-a=letter]').onclick = () => xwLetter();
-  card.querySelector('[data-a=show]').onclick = () => xwShowAnswer();
-  card.querySelector('[data-a=right]').onclick = () => xwMark(true);
-  card.querySelector('[data-a=wrong]').onclick = () => xwMark(false);
-  card.querySelectorAll('[data-team]').forEach(b => { const i = +b.dataset.team, off = o.tried.includes(i);
-    b.setAttribute('aria-pressed', i === o.team); b.disabled = off; b.style.opacity = off ? .4 : '';
-    b.onclick = () => { if (o.tried.includes(i)) return; o.team = i; save(); xwDraw(); }; });
+  card.querySelector('.bg-x').onclick = xwClose;
+  card.querySelector('[data-a=letter]').onclick = xwLetter;
+  card.querySelector('[data-a=show]').onclick = xwShowAnswer;
+  card.querySelector('[data-a=check]').onclick = xwCheck;
+  card.querySelectorAll('[data-team]').forEach(b => {
+    const i = +b.dataset.team;
+    b.setAttribute('aria-pressed', i === o.team);
+    b.onclick = () => { if (i !== o.team) o.k = Date.now(); o.team = i; save(); xwDraw(); xwFocus(); };
+  });
   card.querySelector('[data-a=letter]').disabled = val <= 1;
   const tb = card.querySelector('.bg-timer');   // the timer starts when the clue opens, and again for each team that tries
   if (tb) { tb.onclick = () => toggleTimer(); if (P.xwFor !== o.k) { P.xwFor = o.k; startTimer(secs); } else if (P.timer) paintTimer(); }
@@ -2096,52 +2127,129 @@ function xwLayout(){
   let f = max * P.u; side.style.setProperty('--lf', f + 'px');
   for (let k = 0; k < 30 && f > 11 && (fit.scrollHeight > fit.clientHeight + 1 || side.scrollHeight > side.clientHeight + 1); k++) { f *= .92; side.style.setProperty('--lf', f + 'px'); }
 }
-// Choosing a clue: the team whose turn it is answers first
-function xwOpen(i){
-  const g = P.game; if (g.open || g.done[i] || P.endEl) return;
-  C.touch(); closePop();
-  g.open = {i, k: Date.now(), team: g.turn, tried: [], said: ''};
-  save(); sfx('open'); xwDraw();
+// The type-in controls follow AEA's starter crossword. Drafts belong to squares so crossings agree.
+function xwStart(word, locked){
+  return word.cells.find(k => !locked.has(k) && !P.game.entries[k]) ??
+    word.cells.find(k => !locked.has(k)) ?? word.cells[0];
 }
-// A square: its unanswered word across (or down); the same square again, before anyone has answered, turns it the other way
+function xwOpen(i, cell){
+  const g = P.game;
+  if (i < 0 || g.done[i] || P.endEl) return;
+  closePop();
+  const word = g.lay.words[i], team = g.open?.team ?? g.turn;
+  if (i !== g.open?.i) {
+    g.open = {i, k: Date.now(), team, said: ''};
+    sfx('open');
+  }
+  g.open.cell = cell ?? xwStart(word, xwShowing(g));
+  save(); xwDraw(); xwFocus();
+}
 function xwSquare(k){
-  const g = P.game, L = g.lay, a = xwAt(L, 'a', k), d = xwAt(L, 'd', k), free = i => i >= 0 && !g.done[i];
-  if (g.open) { const o = g.open; if (o.tried.length || !L.words[o.i].cells.includes(k)) return;
-    const other = L.words[o.i].d === 'a' ? d : a; if (free(other)) { o.i = other; o.k = Date.now(); save(); xwDraw(); } return; }
-  const i = free(a) ? a : free(d) ? d : -1; if (i >= 0) xwOpen(i);
+  const g = P.game, o = g.open, word = o && g.lay.words[o.i];
+  const across = xwAt(g.lay, 'a', k), down = xwAt(g.lay, 'd', k);
+  if (word?.cells.includes(k)) {
+    const other = word.d === 'a' ? down : across;
+    if (o.cell === k && other >= 0 && !g.done[other]) return xwOpen(other, k);
+    o.cell = k; save(); xwPaint(); xwFocus(); return;
+  }
+  xwOpen(across >= 0 && !g.done[across] ? across : down, k);
 }
-function xwClose(){ const g = P.game; if (!g.open) return; if (g.open.tried.length) return xwShowAnswer(); g.open = null; stopTimer(); save(); xwDraw(); }
+function xwClose(){
+  P.game.open = null; stopTimer(); save(); xwDraw();
+  P.xb.querySelector('.xb-clue:not(.done)')?.focus({preventScroll: true});
+}
+function xwMove(step, locked){
+  const g = P.game, o = g.open, cells = g.lay.words[o.i].cells;
+  let j = cells.indexOf(o.cell) + step;
+  while (j >= 0 && j < cells.length && locked.has(cells[j])) j += step;
+  if (j < 0 || j >= cells.length) return false;
+  o.cell = cells[j]; return true;
+}
+function xwEdited(){
+  const o = P.game.open;
+  o.said = '';
+  P.card.querySelector('.bg-said').textContent = '';
+  save(); xwPaint();
+}
+function xwType(text){
+  const input = P.xb.querySelector('.xb-input');
+  input.value = '';
+  const g = P.game, o = g.open;
+  if (!o) return;
+  const locked = xwShowing(g), letters = text.toUpperCase().replace(/[^A-Z]/g, '');
+  if (!letters) return;
+  const cells = g.lay.words[o.i].cells;
+  if (letters.length === cells.length && letters.length > 1) {
+    cells.forEach((k, i) => { if (!locked.has(k)) g.entries[k] = letters[i]; });
+    o.wrong = []; o.cell = cells[cells.length - 1];
+  } else {
+    for (const letter of letters) {
+      if (locked.has(o.cell) && !xwMove(1, locked)) break;
+      g.entries[o.cell] = letter;
+      o.wrong = o.wrong?.filter(k => k !== o.cell);
+      if (!xwMove(1, locked)) break;
+    }
+  }
+  xwEdited();
+}
+function xwDelete(backward){
+  const g = P.game, o = g.open, locked = xwShowing(g);
+  if (backward && (!g.entries[o.cell] || locked.has(o.cell))) xwMove(-1, locked);
+  if (locked.has(o.cell)) return;
+  delete g.entries[o.cell];
+  o.wrong = o.wrong?.filter(k => k !== o.cell);
+  xwEdited();
+}
+function xwEditKey(e){
+  const g = P.game, o = g.open, key = e.key;
+  if (!o) return;
+  if (key === 'Enter') { e.preventDefault(); if (!e.repeat) xwCheck(); }
+  else if (key === 'Escape') { e.preventDefault(); xwClose(); }
+  else if (key === 'Backspace' || key === 'Delete') { e.preventDefault(); xwDelete(key === 'Backspace'); }
+  else if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(key)) {
+    e.preventDefault();
+    const d = key === 'ArrowLeft' || key === 'ArrowRight' ? 'a' : 'd';
+    if (g.lay.words[o.i].d !== d) return xwOpen(xwAt(g.lay, d, o.cell), o.cell);
+    xwMove(key === 'ArrowLeft' || key === 'ArrowUp' ? -1 : 1, xwShowing(g));
+    save(); xwPaint();
+  }
+}
 function xwFinish(){
   const g = P.game; g.open = null; g.turn = (g.turn + 1) % g.teams.length; stopTimer(); save(); xwDraw();
   if (!xwLeft(g)) setTimeout(() => { if (P && P.game === g && !P.endEl) endScreen(); }, 1600);
 }
-function xwMark(ok){
-  const g = P.game, o = g.open; if (!o) return; C.touch();
-  const x = g.lay.words[o.i];
-  if (ok) { const pts = xwValue(g, o.i), team = o.team;
-    g.done[o.i] = {team, pts}; g.teams[team].s += pts; sfx('right');
-    xwFinish(); drawScores({[team]: pts}); xwPop(x); return; }
-  sfx('wrong'); o.tried.push(o.team);
-  const next = g.teams.map((t, k) => (o.team + 1 + k) % g.teams.length).find(k => !o.tried.includes(k));
-  if (next == null) { g.done[o.i] = {team: -1, pts: 0}; xwFinish(); xwPop(x); return; }   // every team has tried: the answer goes in grey
-  o.said = g.teams[o.team].name + ': not right. ' + g.teams[next].name + ' can try.'; o.team = next; o.k = Date.now(); save(); xwDraw();
+function xwCheck(){
+  const g = P.game, o = g.open, word = g.lay.words[o.i], locked = xwShowing(g);
+  const editable = word.cells.filter(k => !locked.has(k));
+  const blank = editable.find(k => !g.entries[k]);
+  o.wrong = editable.filter(k => g.entries[k] && g.entries[k] !== g.lay.cells[k]);
+  if (blank != null || o.wrong.length) {
+    o.cell = o.wrong[0] ?? blank;
+    o.said = o.wrong.length ? o.wrong.length + (o.wrong.length === 1 ? ' letter needs' : ' letters need') + ' changing.' : 'Fill the remaining squares, then check again.';
+    P.card.querySelector('.bg-said').textContent = o.said;
+    save(); xwPaint(); xwFocus(); return;
+  }
+  const pts = editable.length, team = o.team;
+  g.done[o.i] = {team, pts}; g.teams[team].s += pts; sfx('right');
+  xwFinish(); drawScores({[team]: pts}); xwPop(word);
 }
 function xwLetter(){
-  const g = P.game, o = g.open; if (!o) return; const x = g.lay.words[o.i], show = xwShowing(g), hidden = x.cells.filter(k => !show.has(k));
+  const g = P.game, o = g.open, x = g.lay.words[o.i], locked = xwShowing(g);
+  const hidden = x.cells.filter(k => !locked.has(k));
   if (hidden.length <= 1) return;
-  g.rev.push(hidden[Math.floor(Math.random() * hidden.length)]); C.touch(); save(); xwDraw();
+  const hint = hidden.includes(o.cell) ? o.cell : hidden[0];
+  g.rev.push(hint); delete g.entries[hint]; o.wrong = o.wrong?.filter(k => k !== hint);
+  o.cell = xwStart(x, xwShowing(g)); o.said = '';
+  save(); xwDraw(); xwFocus();
 }
 function xwShowAnswer(){ const g = P.game, o = g.open; if (!o) return; const x = g.lay.words[o.i]; g.done[o.i] = {team: -1, pts: 0}; xwFinish(); xwPop(x); }
 function xwPop(x){ if (!P || !P.xb) return; x.cells.forEach((k, j) => { const b = P.xb.querySelector('.xb-c[data-k="' + k + '"]'); if (b) { b.style.animationDelay = (j * 60) + 'ms'; b.classList.add('pop'); } }); }
 function xwKey(e){
   const g = P.game, k = e.key, lk = k.toLowerCase();
   if (g.open) {
-    if (k === 'Escape') { e.preventDefault(); xwClose(); return; }
-    if (k === ' ') { e.preventDefault(); toggleTimer(); return; }
-    if (lk === 'y') { e.preventDefault(); xwMark(true); return; }
-    if (lk === 'n') { e.preventDefault(); xwMark(false); return; }
-    if (lk === 'l') { e.preventDefault(); xwLetter(); return; }
-    if (lk === 's') { e.preventDefault(); xwShowAnswer(); }
+    if (e.target.closest('button') && (k === 'Enter' || k === ' ')) return;
+    if (/^[a-z]$/i.test(k)) { e.preventDefault(); xwFocus(); xwType(k); }
+    else xwEditKey(e);
     return;
   }
   // A clue by its number: type the number, then A (across) or D (down)

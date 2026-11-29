@@ -1,1 +1,31 @@
 ﻿id,level,group,word1,word2,word3,word4,word5,word6
+bus1-wall-primary-activities,A1,Primary-sector activities,crop farming,fishing,forestry,coal mining,oil extraction,quarrying
+bus1-wall-furniture-products,A1,Furniture sold by manufacturers,desk,chair,wardrobe,bookcase,sofa,dining table
+bus1-wall-personal-services,A1,Paid personal services,haircut,dental check-up,music lesson,car valeting,shoe repair,massage
+bus1-wall-business-premises,A1,Types of business premises,factory,warehouse,workshop,office,shop,hotel
+bus1-wall-retail-payment,A1,Ways customers can pay,cash,debit card,credit card,bank transfer,mobile wallet,gift card
+bus1-wall-textile-fibres,A1,Natural textile fibres,cotton,wool,silk,flax,hemp,jute
+bus1-wall-production-factors,A2,The four factors of production,land,labour,capital,enterprise,,
+bus1-wall-ownership-forms,A2,Forms of business ownership,sole trader,partnership,private limited company,public limited company,cooperative,state-owned enterprise
+bus1-wall-business-objectives,A2,Common objectives for a business,survival,growth,profit,market share,customer satisfaction,social objective
+bus1-wall-entrepreneur-qualities,A2,Qualities associated with entrepreneurship,initiative,creativity,resilience,risk-taking,innovation,self-confidence
+bus1-wall-external-stakeholders,A2,Stakeholders outside the business,customer,supplier,lender,government,local community,pressure group
+bus1-wall-business-size,B1,Measures used to compare business size,number of employees,sales value,sales volume,value of output,capital employed,number of branches
+bus1-wall-business-plan,B1,Sections of a business plan,executive summary,market analysis,marketing plan,operations plan,financial forecasts,funding requirements
+bus1-wall-government-support,B1,Government support for start-ups,government grant,subsidised loan,training scheme,business advice,start-up workshop,tax relief
+bus1-wall-franchise-relationship,B1,Franchising vocabulary,franchisor,franchisee,franchise fee,royalty,brand licence,operating manual
+bus1-wall-internal-stakeholders,A2,Stakeholders within the business,owner,manager,employee,shareholder,,
+bus1-wall-shares-trading,B1,Stock-market trading terms,stock exchange,stockbroker,share price,buy order,sell order,trading volume
+bus1-wall-internal-expansion,B1,Examples of internal expansion,opening another branch,expanding an existing factory,hiring additional staff,adding a production line,developing a new product,increasing existing capacity
+bus1-wall-external-expansion,B1,External growth and integration,merger,takeover,horizontal integration,vertical integration,,
+bus1-wall-partnership-agreement,B2,Matters covered by a partnership agreement,profit-sharing ratio,partners' contributions,decision-making powers,partners' responsibilities,admission of partners,dispute procedures
+bus1-wall-upstream-bike,B2,Upstream suppliers to a bicycle maker,steel tube supplier,tyre manufacturer,wheel builder,brake manufacturer,paint supplier,component wholesaler
+bus1-wall-downstream-bike,B2,Retail routes for finished bicycles,cycle showroom,online bike shop,independent bike dealer,cycle retail chain,sports superstore,own-brand cycle shop
+bus1-wall-company-concepts,B2,Limited-company concepts,incorporation,limited liability,separate legal identity,shareholder,director,share capital
+bus1-wall-counts-of-size,B2,Business-size measures expressed as counts,number of employees,sales volume,number of branches,number of orders,units produced,customers served
+bus1-wall-money-measures,B2,Measures expressed in money,sales value,value of output,capital employed,share capital,profit,added value
+bus1-wall-digital-startup,A2,Digital resources for a start-up,domain name,business website,online booking tool,digital storefront,cloud storage,accounting software
+bus1-wall-stakeholder-tradeoffs,B2,Examples of stakeholder trade-offs,pay versus profit,low prices versus margins,jobs versus automation,quiet streets versus deliveries,low fees versus service,local jobs versus relocation
+bus1-wall-secondary-activities,A2,Secondary-sector activities,car assembly,bread baking,furniture making,textile manufacturing,steelmaking,house building
+bus1-wall-luxury-goods,A1,Examples of luxury goods,designer handbag,luxury yacht,sports car,diamond bracelet,private jet,prestige watch
+bus1-wall-startup-outlays,B1,Common start-up outlays,business registration fee,opening inventory,premises deposit,initial equipment,launch advertising,fit-out cost

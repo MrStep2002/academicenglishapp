@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#151935">
+<title>Home preview · Academic English App</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../css/site.css?v=2026-11-11a">
+<link rel="stylesheet" href="../engine/collection/subject.css">
+<link rel="stylesheet" href="preview.css">
+</head>
+<body class="aea-page">
+<main class="aea-wrap" data-home>
+  <section class="aea-hello" data-h="hello" aria-label="Welcome"><h1 class="aea-h1">Welcome</h1></section>
+  <div class="aea-classes" data-class-games></div>
+  <section class="aea-row" data-h="today" aria-label="Today"></section>
+  <section class="aea-sec-wrap" id="subjects" aria-labelledby="mine-h">
+    <div class="aea-sec-top"><h2 class="aea-h2" id="mine-h">Your subjects</h2><button type="button" class="aea-linkbtn" data-open-subjects>Choose subjects</button></div>
+    <div class="aea-groups" data-h="mine"></div>
+  </section>
+  <section class="suggest" id="suggest" data-suggest data-side="en"></section>
+  <noscript><p>This page needs JavaScript switched on.</p></noscript>
+</main>
+<dialog id="practice-picker" aria-labelledby="practice-title">
+  <div class="aea-pick-head"><h2 id="practice-title">Choose a subject</h2>
+    <form method="dialog"><button class="aea-pick-x" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+  </div>
+  <ul></ul>
+</dialog>
+<script src="../engine/points.js?v=2026-10-29b"></script>
+<script src="../engine/circuit.js?v=2026-11-11b"></script>
+<script src="../engine/account.js?v=2026-11-08v"></script>
+<script src="../engine/subjects.js?v=2026-11-25f"></script>
+<script src="catalog.js"></script>
+<script src="shell.js"></script>
+<script src="../engine/classgame.js?v=2026-11-08s"></script>
+<script src="../engine/suggest.js?v=2026-11-03a"></script>
+<script src="home.js"></script>
+</body>
+</html>
