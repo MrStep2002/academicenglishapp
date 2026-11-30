@@ -1,0 +1,31 @@
+/* The home row still uses its original flex sizing and the progress card's own styles. */
+.home-practice { container-type: inline-size; display: flex; padding: 0; align-items: stretch; }
+.home-practice .business-go {
+  flex: 1; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr auto;
+  gap: 10px 20px; width: 100%; padding: 22px 26px; border-radius: 14px;
+}
+.home-practice .business-go-copy { display: grid; grid-column: 1; grid-row: 1 / 3; align-content: center; grid-template-rows: auto auto auto; }
+.home-practice .business-go-copy h2 { grid-area: auto; }
+.home-practice .business-go-copy .aea-btn { margin-top: 4px; }
+.home-practice .business-mouse { grid-column: 2; grid-row: 1; width: 148px; height: 148px; justify-self: center; }
+.home-practice .aea-week { grid-column: 2; grid-row: 2; align-self: end; justify-self: center; }
+.home-practice .business-go:hover .aea-btn { background: var(--sh-yellow-hover); }
+.home-practice .business-go:focus-visible { outline: 3px solid var(--sh-link); outline-offset: 3px; }
+@container (max-width: 630px) {
+  .home-practice .business-go { grid-template-columns: minmax(0,1fr) minmax(90px,32%); gap: 16px 14px; padding: 20px; }
+  .home-practice .business-go-copy { grid-column: 1; grid-row: 1; }
+  .home-practice .business-mouse { grid-column: 2; grid-row: 1; max-width: 100%; height: auto; }
+  .home-practice .aea-week { grid-column: 1 / -1; justify-self: start; }
+  .home-practice .aea-week ol { gap: clamp(3px,1.5cqw,8px); }
+  .home-practice .aea-week .c { width: clamp(24px,8.5cqw,38px); height: clamp(24px,8.5cqw,38px); }
+}
+#practice-picker { width: min(370px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 14px 18px 18px; color: var(--sh-ink); background: var(--sh-card); border: 1px solid var(--sh-line); border-radius: 14px; }
+#practice-picker::backdrop { background: rgba(15,18,40,.45); }
+#practice-picker .aea-pick-head { padding: 0 0 10px; }
+#practice-picker h2 { font: 400 28px/1.1 var(--sh-serif); }
+#practice-picker ul { margin: 0; padding: 0; list-style: none; }
+#practice-picker li { border-top: 1px solid var(--sh-line2); }
+#practice-picker li a { display: block; padding: 12px 6px; font-weight: 700; }
+.home-practice .business-go { position: relative; }
+.home-practice [data-home-play]::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+.home-practice [data-home-play]:focus-visible::after { outline: 3px solid var(--sh-link); outline-offset: 3px; }
