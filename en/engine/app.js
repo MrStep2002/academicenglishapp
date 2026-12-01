@@ -148,10 +148,14 @@ function buildSubject(T, topicConfig=CFG){
   const wrongs=(r,b)=>[1,2,3,4].map(k=>r['wrong'+k+(b||'')]).filter(Boolean);
   // Words. "similar": words never offered as wrong answers for this one; "accept": words Type it also accepts. Both list words (or ids), separated by ;
   const ids=new Set();
-  (T.words||[]).forEach(r=>{ if(!r.id||!r.word||!r.meaning) return warn('words',r,'skipped: it needs an id, a word and a meaning');
+  const ownWords=T.words||[];
+  const ownIds=new Set(ownWords.map(w=>w.id));
+  const dictionary=ownWords.concat((T.references||[]).filter(w=>!ownIds.has(w.id)));
+  dictionary.forEach(r=>{ if(!r.id||!r.word||!r.meaning) return warn('words',r,'skipped: it needs an id, a word and a meaning');
     if(ids.has(r.id)) return warn('words',r,'skipped: this id is used twice'); ids.add(r.id);
     const syn=listOf(r.synonyms);
     S.words.push({id:r.id, level:lv('words',r), w:r.word, pos:r.pos||'', def:r.meaning, ex:r.example||'', syn:syn.length?syn:undefined,
+      tfFalse:r.tf_false, tfMeaning:r.tf_meaning,
       zh:r.zh||'', group:r.group||'', note:r.note||'', sim:listOf(r.similar), acc:listOf(r.accept),
       lists:listOf(r.list).map(s=>s.toLowerCase())}); });
   const byId=Object.fromEntries(S.words.map(w=>[w.id,w])), byText={};
@@ -262,6 +266,7 @@ function buildSubject(T, topicConfig=CFG){
   // data-linked="yes" on a page: its other games use only content linked to its own words (Fill the gap rows whose word
   // is on the page); everything else stays on the main page. Used by Describing people.
   S.allWords=S.words;
+  if(T.references) S.words=S.words.filter(w=>ownIds.has(w.id));
   const want=String(topicConfig.list||'').split(/[\s,;]+/).map(x=>x.trim().toLowerCase()).filter(Boolean);
   if(want.length){
     S.words=S.words.filter(w=>!w.lists.length || w.lists.some(l=>want.includes(l)));
@@ -278,10 +283,60 @@ function buildSubject(T, topicConfig=CFG){
 // The Use of English files (10 Nov 2026) are only in the topic folders that have them so far; a topic without them just has
 // none of those games (its browser console notes the missing files, as the Chinese side does for translation.csv).
 const FILES = ['words','gaps','builds','errors','tf','right-wrong','reads','questions','extracts','knowledge','evidence', ...Object.keys(CLOZE_FILES)];
+const ZH_FILES = ['words','builds','evidence','translation'];
+const classReportTopics = new Map();
+async function loadBusinessClassBank(){
+  const files=SIDE==='zh' ? ZH_FILES : FILES;
+  const banks=await Promise.all(AEA_SUBJECTS.businessTopics.map(async topic=>{
+    const tables=await Promise.all(files.map(async file=>{
+      const response=await fetch(ROOT+'content/'+topic.dir+'/'+file+'.csv',{cache:'no-cache'});
+      if(response.status===404 && file!=='words') return [file,[]];
+      if(!response.ok) throw new Error('Could not load '+response.url);
+      return [file,parseCSV(await response.text())];
+    }));
+    // Resolve each exercise's word references within its original section first.
+    const bank=buildSubject(Object.fromEntries(tables));
+    const reportTopic=topic.dir.split('/').pop().replace(/^\d+-/,'');
+    for(const rows of Object.values(bank)) if(Array.isArray(rows)){
+      for(const item of rows) if(item.id) classReportTopics.set(item.id,reportTopic);
+    }
+    return bank;
+  }));
+  const combined=buildSubject({});
+  for(const field of Object.keys(combined)){
+    if(Array.isArray(combined[field])) combined[field]=banks.flatMap(bank=>bank[field]);
+  }
+  return combined;
+}
 let readingState = 'none';
+let scienceLayout;
+async function loadScienceLayout(){
+  const base=ROOT+'en/engine/collection/';
+  const stylesheet=document.createElement('link');
+  stylesheet.rel='stylesheet';
+  stylesheet.href=base+'subject.css?v=2026-11-30-science';
+  const styled=new Promise((resolve,reject)=>{
+    stylesheet.onload=resolve;
+    stylesheet.onerror=()=>reject(new Error('Subject dashboard stylesheet unavailable'));
+  });
+  document.head.append(stylesheet);
+  try{
+    const [markup]=await Promise.all([fetch(base+'layout.html').then(response=>{
+      if(!response.ok) throw new Error('Subject dashboard layout unavailable');
+      return response.text();
+    }),styled]);
+    const template=document.createElement('template');
+    template.innerHTML=markup;
+    scienceLayout=template;
+  }catch(error){
+    stylesheet.remove();
+    console.warn('Using the standard science page:',error);
+  }
+}
 function boot(){
-  if(collection){
-    collection.load(FILES, parseCSV, buildSubject, levelNum).then(subject=>{
+  if(collection || CFG.classBank==='business'){
+    const bank=collection ? collection.load(FILES, parseCSV, buildSubject, levelNum) : loadBusinessClassBank();
+    bank.then(subject=>{
       window.AEA_SUBJECT=subject;
       main(subject);
     }).catch(error=>{
@@ -293,22 +348,36 @@ function boot(){
   }
   const dir=CFG.content ? CFG.content.replace(/\/*$/,'/') : '';
   // data-only="quiz" (General knowledge, 11 Nov 2026): the folder's knowledge.csv only, played on its own (route())
-  const jobs=(dir ? (SIDE==='zh' ? ['words','builds','evidence','translation'] : CFG.only==='quiz' ? ['knowledge'] : FILES) : []).map(f=>[f, dir+f+'.csv']);
+  const topic=KEY.replace(/^en-/, '');
+  const filename=f=>SIDE==='en' && window.AEA_SUBJECTS ? AEA_SUBJECTS.englishFile(topic,f) : f+'.csv';
+  const jobs=(dir ? (SIDE==='zh' ? ZH_FILES : CFG.only==='quiz' ? ['knowledge'] : FILES) : []).map(f=>[f, dir+filename(f)]);
   if(dir && GEN && GEN.files) GEN.files.forEach(f=>jobs.push([f, dir+f+'.csv']));   // a science page's data tables (both sides)
   // Must-know general knowledge for everyone (content/general/, 1 Nov 2026): one round in every Daily Circuit quick-fire station
   if(dir && CFG.only!=='quiz') jobs.push(['general', ROOT+'content/general/knowledge.csv']);
   if(CFG.reading) jobs.push(['reading', CFG.reading]);
   if(jobs.some(j=>j[0]==='reading')) readingState='loading';
   if(jobs.length) $app.innerHTML='<p class="notice loading">Loading…</p>';
-  Promise.all(jobs.map(([f,url])=>fetch(url, {cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status+' '+url); return r.text(); })
-    .then(t=>[f,parseCSV(t)], e=>{ console.warn('Not loaded: '+url, e); return [f,null]; })))
-  .then(res=>{
+  const read=url=>fetch(url,{cache:'no-cache'}).then(async r=>{
+    if(!r.ok) throw new Error(r.status+' '+url);
+    return parseCSV(await r.text());
+  });
+  const tables=jobs.map(async ([f,url])=>{
+    try{ return [f,await read(url)]; }
+    catch(e){ console.warn('Not loaded: '+url,e); return [f,null]; }
+  });
+  if(CFG.wordReferences) tables.push(window.AEA_SUBJECTS.referenceWords(new URL(dir,document.baseURI),read).then(rows=>['references',rows]));
+  Promise.all([Promise.all(tables),GEN && SIDE==='en' ? loadScienceLayout() : null])
+  .then(([res])=>{
     const T={}; res.forEach(([f,rows])=>{ T[f]=rows; });
     if('reading' in T) readingState = T.reading ? 'ok' : 'failed';
     if(dir && !T.words && !(CFG.only==='quiz' && T.knowledge)){ if(mix?.active()) return mix.unavailable(); $app.innerHTML=`<p class="notice">The games could not be loaded. They load when the site is online. <a href="${esc(CFG.back||'../index.html')}">Back</a></p>`; return; }
     const S=buildSubject(T); window.AEA_SUBJECT=S;
     if(GEN) genPrepare(S, T);
     main(S);
+  }).catch(e=>{
+    console.error('Could not load '+CFG.name,e);
+    if(mix?.active()) return mix.unavailable();
+    $app.innerHTML='<p class="notice">The games could not be loaded. <a href="">Try again</a></p>';
   });
 }
 
@@ -561,11 +630,13 @@ const REPORT_THANKS = ["Thanks for the feedback. We'll look into it.", '谢谢�
 const apiBase = () => { try{ if(window.AEA_ACCOUNT && AEA_ACCOUNT.api) return AEA_ACCOUNT.api(); }catch(e){}
   let a=''; try{ a=localStorage.getItem('aea:api')||''; }catch(e){} return (a||'https://api.academicenglishapp.com').replace(/\/+$/,''); };
 let HIDDEN = new Set(), CUR_GAME = '', lastMiss = null;
+const reportTopicFor = id => TOPIC || collection?.reportTopic?.(id) || (classReportTopics.size && classReportTopics.get(String(id).split('#')[0]));
 const useHidden = list => { const h=new Set();
-  (Array.isArray(list)?list:[]).forEach(x=>{ if(!x || x.topic!==TOPIC) return; const id=String(x.item); h.add(x.game+'|'+id); h.add(x.game+'|'+id.split('#')[0]); });   // part of a passage: the whole passage
+  (Array.isArray(list)?list:[]).forEach(x=>{ if(!x?.topic || x.topic!==reportTopicFor(x.item)) return;
+    const id=String(x.item); h.add(x.game+'|'+id); h.add(x.game+'|'+id.split('#')[0]); });   // part of a passage: the whole passage
   HIDDEN=h; };
 try{ useHidden(JSON.parse(localStorage.getItem(HID_KEY)||'[]')); }catch(e){}
-if(TOPIC && window.fetch) fetch(apiBase()+'/api/hidden', {cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+if((TOPIC || collection?.hasReportTopics || classReportTopics.size) && window.fetch) fetch(apiBase()+'/api/hidden', {cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
   if(d && Array.isArray(d.hidden)){ try{ localStorage.setItem(HID_KEY, JSON.stringify(d.hidden)); }catch(e){} useHidden(d.hidden); } }).catch(()=>{});
 const hiddenItem = x => !!(HIDDEN.size && x && x.id!=null && HIDDEN.has(CUR_GAME+'|'+x.id));
 const repDay = () => { const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
@@ -591,7 +662,8 @@ function cardText(card){
     feedback: ((card.querySelector('.fb')||{}).innerText||'').trim()};
 }
 function reportButton(card, row, miss){
-  if(!TOPIC || !miss || !miss.item || miss.item.id==null) return;
+  const topic=reportTopicFor(miss?.item?.id);
+  if(!topic || miss?.item?.id==null) return;
   const key=miss.game+'|'+miss.item.id, teacher=!!teacherLogin();
   const b=document.createElement('button'); b.type='button'; b.className='report-btn';
   const done=()=>{ b.innerHTML=T('Reported ✓','已报告 ✓'); b.disabled=true; };
@@ -621,7 +693,7 @@ function reportButton(card, row, miss){
       send.disabled=true; msg.textContent=TX('Sending…','发送中…');
       const token=teacherLogin()||studentLogin(), item=miss.item, lv=item.level!=null && item.level!=='' ? levelName(item.level) : bandName(chosenBand());
       fetch(apiBase()+'/api/report', {method:'POST', headers:Object.assign({'Content-Type':'application/json'}, token?{Authorization:'Bearer '+token}:{}),
-        body:JSON.stringify({topic:TOPIC, game:miss.game, item:String(item.id), reason, comment:panel.querySelector('.report-note').value,
+        body:JSON.stringify({topic, game:miss.game, item:String(item.id), reason, comment:panel.querySelector('.report-note').value,
           shown:seen.shown, chosen:seen.chosen, feedback:seen.feedback, side:SIDE, page:PAGE, pageName:CFG.name||'', gameName:gameNameOf(miss.game), level:lv||'', device:device()})})
         .then(r=>r.json().catch(()=>({})).then(d=>{ if(!r.ok){ const err=new Error(d.error||''); err.server=true; err.full=r.status===429; throw err; }
           const l=repLog(); if(!teacher && !d.already) l.n++; l.sent.push(key); repSave(l); done();
@@ -809,7 +881,8 @@ const phoneOff = g => PHONE && !!(CATS[g.cat]||{}).desktop && !g.phone;
 // Games switched off on this page: data-hide="syn" (a game's key; several with spaces or commas). Its content stays in the files.
 const HIDE = new Set(String(CFG.hide||'').split(/[\s,]+/).filter(Boolean));
 // Match the meaning: meanings and synonym groups mixed, unless this topic has no synonyms or hides them (data-hide="syn")
-const matchMode = () => !HIDE.has('syn') && S.words.some(w=>w.syn&&w.syn.length) ? 'mix' : 'def';
+const matchSynonyms = w => w.syn?.length && !collection?.hideSynonyms?.(w);
+const matchMode = () => !HIDE.has('syn') && S.words.some(matchSynonyms) ? 'mix' : 'def';
 // Only games this subject has content for (and has not switched off)
 const ROWS = {match:'words',syn:'words',meaning:'words',wordsearch:'words',crossword:'words',gap:'gaps',build:'builds',error:'errors',tf:'words',mouse:'words',rw:'rw',own:'extracts',read:'reads',question:'questions',passage:'passages',gk:'gk',evidence:'evidence',wchoice:'wchoice',ocloze:'ocloze',wform:'wform'};
 const hasRows = g => g.gen ? g.all.length>0 : ((SYL ? SYL_FULL : S)[ROWS[g.key]]||[]).length>0;
@@ -955,6 +1028,50 @@ function topicPage(){
   tidyChoice();
   const sub=SUBJECT, area=sub && window.AEA_SUBJECTS ? AEA_SUBJECTS.areaOf(sub.area) : null;
   const eyebrow=CFG.eyebrow || (area ? area.name : 'English games');
+  if(scienceLayout){
+    const page=scienceLayout.content.cloneNode(true);
+    const find=selector=>page.querySelector(selector);
+    find('#tH').textContent=CFG.name;
+    find('.t-eyebrow').textContent=eyebrow;
+    if(area) find('.t-eyebrow').style.color=area.color;
+    find('.t-title').insertAdjacentHTML('beforeend',studyHtml());
+    find('#all-levels').remove();
+    const bands=find('.business-levels');
+    bands.style.gridTemplateColumns='repeat(auto-fit,minmax(38px,1fr))';
+    for(const button of bands.querySelectorAll('[data-level]')){
+      const band=LEVEL_CODES.indexOf(button.dataset.level);
+      if(!LEVELS.includes(band)){button.remove();continue;}
+      button.dataset.band=band;
+      button.setAttribute('aria-pressed',String(band===chosenBand()));
+    }
+    find('.business-current-level').outerHTML=levelLine();
+    find('.business-topics').outerHTML=sylPicker();
+    find('.business-dashboard').setAttribute('aria-label',CFG.name+' practice');
+    const cards=document.createElement('template');
+    cards.innerHTML=wordCardsHtml();
+    const vocab=find('.business-vocab'), progress=find('.business-progress');
+    const deck=cards.content.querySelector('.fc-area');
+    if(deck){
+      vocab.replaceChildren(cards.content.querySelector('.t-sec-top'),...deck.children);
+      progress.innerHTML=cards.content.querySelector('.t-mine').innerHTML;
+      progress.setAttribute('aria-labelledby','tMineH');
+    } else {
+      vocab.innerHTML='<h2>Words at this level</h2><p>No words for this selection. Choose another topic or level to see word cards.</p>';
+      progress.innerHTML='<h3>Your words</h3><p>No words to track in this selection.</p>';
+      progress.removeAttribute('aria-labelledby');
+    }
+    const play=find('#lets-go'), ready=!sylNone() && sciencePracticeGames().length>0;
+    play.setAttribute('aria-label','Start mixed '+CFG.name+' practice');
+    find('.business-go-copy p').textContent=ready?'Practise a mix of questions from your chosen topics at this level.':sylNone()?'Choose a topic to start practising.':'Choose another topic or level for mixed practice.';
+    if(!ready){play.removeAttribute('href');play.setAttribute('aria-disabled','true');}
+    find('.business-circuit p').textContent='Five quick rounds across the subjects you study.';
+    find('#start-circuit').outerHTML='<a class="aea-btn aea-btn-y" href="../circuit/index.html">Open the circuit</a>';
+    frame({href:CFG.back,label:CFG.backLabel},'',CFG.name,'topic');
+    $app.append(page);
+    $app.insertAdjacentHTML('beforeend',gameColumnsHtml());
+    wireLevels(()=>{fcOrder=null; menu();}); wireSyl(menu); wireStudy(); wireCards();
+    return;
+  }
   frame({href:CFG.back||'../index.html', label:CFG.backLabel||'Subjects'}, `
   <section class="t-head" aria-labelledby="tH">
     <div class="t-top"><div class="t-title"><p class="t-eyebrow"${area?` style="color:${area.color}"`:''}>${esc(eyebrow)}</p><h1 id="tH">${esc(CFG.name||'')}</h1></div>${studyHtml()}</div>
@@ -1744,7 +1861,7 @@ function playMatch(mode, withZh){
   const draw=(n,on)=>{ const out=[],skip=[]; let guard=0;
     while(out.length<n && guard++<400){ const w=deck.next(); if(clash(w,[...on,...out])) skip.push(w); else out.push(w); }
     skip.forEach(w=>deck.retry(w));
-    if(mode==='mix') out.forEach(w=>kind.set(w.id, w.syn&&w.syn.length&&Math.random()<.5 ? 'syn' : 'def'));
+    if(mode==='mix') out.forEach(w=>kind.set(w.id, matchSynonyms(w)&&Math.random()<.5 ? 'syn' : 'def'));
     return out; };
   const right = w => kindOf(w)==='def' ? esc(w.def) : w.syn.map(s=>`<span>${esc(s)}</span>`).join('');
   const L=new Array(PER).fill(null), R=new Array(PER).fill(null);
@@ -2002,10 +2119,16 @@ function playErr(){
 
 // ---------- GRAMMAR: True or false ----------
 // True or false mixes two sources (31 Oct, teacher): the written statements in tf.csv, and statements made from words.csv
-// (a word with its own meaning = TRUE, or with another word's meaning = FALSE; wrong meanings chosen as in Word or meaning,
-// so words marked similar never swap). Half and half when the level has both; otherwise whichever it has.
+// A bank with a tf_false column supplies its own reviewed false meaning for each word.
+// A blank in that column allows only the true meaning. Other banks use their existing distractors.
 const lcFirst = x => x ? x.charAt(0).toLowerCase()+x.slice(1) : x;
 function tfFromWord(w, pool){
+  if(w.tfFalse!==undefined){
+    const meaning=w.tfMeaning || w.def;
+    const t=!w.tfFalse || Math.random()<.5;
+    const gloss=(t ? meaning : w.tfFalse).replace(/\.$/, '');
+    return {w, t, s:`“${w.w}” means “${lcFirst(gloss)}”.`, why:`“${w.w}” means “${lcFirst(meaning).replace(/\.$/, '')}”.`};
+  }
   const truth=Math.random()<.5, other=truth ? w : (distractors(w, pool, 1)[0] || w), t=truth || other===w;
   return {w, t, s:`“${w.w}” means “${lcFirst(other.def)}”`, why: t ? `This is the meaning of “${w.w}”.` : `“${w.w}” means ${lcFirst(w.def)}`};
 }
@@ -4001,7 +4124,9 @@ const zhLevelWords = () => zhWords();   // (was: every word at the chosen level;
 // word bank (words met in Learn the words), and a game stayed locked until there were enough of them. Learn the words
 // is still there as an optional start; the word stages still move as words are answered in any game.
 const inBank = w => !!P.wordRec(w.id);
-const zhWords = () => zhPoolWords();
+// The combined assignment draws from every section at the class level. The personal
+// learning pool starts with the first words in CSV order, within a single section.
+const zhWords = () => classRun && CFG.classBank==='business' ? pick(zhBankAll()) : zhPoolWords();
 const zhBankAll = () => S.words.filter(w=>ZH[w.id]);   // every word with its Chinese, at every level
 // Wrong answers come from the word bank when it is big enough, otherwise from all the words at the level
 const zhPool = p => { if(p.length>=8) return p; const all=S.words.filter(w=>ZH[w.id]), b=zhBand(), l=all.filter(w=>(bandOf(w)??9)<=b); return l.length>=8 ? l : all; };
@@ -4837,6 +4962,7 @@ async function classOpen(id){
     <p>${T('Your teacher has closed it, or it is for another class.','老师已经关闭了它，或者它是别的班级的。')}</p>`);
   const bare=p=>String(p).replace(/index\.html$/, '');
   if(bare(g.path)!==bare(PAGE)){ location.replace(ROOT+g.path+'#class-'+id); return; }   // the student's version of the subject is the other one
+  if(SIDE==='en') g.name=CFG.name || g.name;
   const name=T(esc(g.name), esc(g.zh||g.name));
   if(g.status==='passed') return classPanel(`<p class="cg-k">${T('Class game','课堂游戏')} · ${name}</p><h1>✓ ${T('Done','完成')}</h1>
     <div class="cg-big">${g.score}<small> ${T('points','分')}</small></div><p>${T(`Score needed: ${g.minScore}.`, `目标分数：${g.minScore}。`)}${g.late?' '+T('Handed in late.','迟交。'):''}</p>
@@ -4870,7 +4996,7 @@ async function classBegin(id, failed){
   if(location.hash!=='#class-'+id) return;
   const a=r.attempt, here=classLocal()[a.id], mine=here && (here.right+here.wrong)>=(a.right+a.wrong) ? here : null;
   classRun={id, attempt:a.id, n:a.n, ends:Date.now()+a.msLeft, total:a.msTotal, minLevel:r.minLevel, minScore:r.game.minScore,
-    name:r.game.name, zh:r.game.zh, score:mine?mine.score:a.score, right:mine?mine.right:a.right, wrong:mine?mine.wrong:a.wrong,
+    name:SIDE==='en' ? CFG.name || r.game.name : r.game.name, zh:r.game.zh, score:mine?mine.score:a.score, right:mine?mine.right:a.right, wrong:mine?mine.wrong:a.wrong,
     games:(mine && mine.games) || a.games || [], station:-1, sent:0};
   classSave();
   if(a.msLeft<=0) return classEnd();
@@ -4973,6 +5099,10 @@ function lastGame(key, name, zh){
   const pg=/\/$/.test(PAGE) ? PAGE+'index.html' : PAGE;   // (the address without index.html: saved under the subject list's path)
   try{ const k='aea:lastgame:v1', m=JSON.parse(localStorage.getItem(k))||{}; m[pg]=zh ? {key, name, zh, t:Date.now()} : {key, name, t:Date.now()}; localStorage.setItem(k, JSON.stringify(m)); }catch(e){}
 }
+function sciencePracticeGames(){
+  const listed=new Set(GEN.columns.flatMap(column=>column.games));
+  return GAMES.filter(game=>listed.has(game.key) && (game.form || game.key==='gk') && !HIDE.has(game.key) && !phoneOff(game) && game.items().length>=game.min);
+}
 function route(){
   // Cheese Run's old addresses (#play-snake until 11 Nov 2026, briefly #play-cheese-run): the address bar shows the new one
   if((location.hash==='#play-snake' || location.hash==='#play-cheese-run') && history.replaceState){ try{ history.replaceState(history.state, '', location.pathname+location.search+'#play-cheeserun'); }catch(e){} }
@@ -4988,9 +5118,13 @@ function route(){
     frame, go, progress:P, refresh:route, gameColumnsHtml, stageOf, sayIt,
     games:GAMES.filter(g=>!HIDE.has(g.key) && !phoneOff(g))
   })) return;
+  if(scienceLayout && h==='main-game'){
+    if(sylNone() || !sciencePracticeGames().length) return go('');
+    history.replaceState(history.state,'',location.pathname+location.search);
+    return mix.start([SUBJECT.path]);
+  }
   if(GEN && mix?.active()){
-    const listed=new Set(GEN.columns.flatMap(column=>column.games));
-    const ready=GAMES.filter(g=>listed.has(g.key) && (g.form || g.key==='gk') && !HIDE.has(g.key) && !phoneOff(g) && g.items().length>=g.min);
+    const ready=sciencePracticeGames();
     if(sylNone() || !ready.length) return mix.unavailable();
     const game=mix.pickGame(ready);
     game.run();

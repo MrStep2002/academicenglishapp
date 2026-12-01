@@ -249,10 +249,8 @@ function drawLanding(){
     : `<a class="aea-btn aea-btn-dark" href="${ROOT}login/index.html?from=${from}">Log in</a><a class="plain" href="${ROOT}en/index.html" data-guest>Play without logging in</a>`;
   const subj = LAND.querySelector('[data-l="subjects"]');
   if(subj){
-    const ess = SUBJ.SUBJECTS.find(s=>s.always);
-    const areas = SUBJ.AREAS.filter(x=>x.key !== 'every' && SUBJ.SUBJECTS.some(s=>s.area === x.key));
-    subj.innerHTML = (ess ? `<article class="aea-card aea-ess"><div><p class="aea-eyebrow">Every subject</p><h3><a href="${esc(ROOT + ess.path)}">${esc(ess.name)}</a></h3></div>
-        <span class="aea-always">${svg(CHECK, 16, 2.6)}Always in the Daily Circuit</span></article>` : '') +
+    const areas = SUBJ.AREAS.filter(x=>SUBJ.SUBJECTS.some(s=>s.area === x.key && !s.soon));
+    subj.innerHTML =
       `<div class="aea-areas">${areas.map(x=>`<section class="aea-areabox" aria-label="${esc(x.name)}"><span class="rule" aria-hidden="true" style="background:${x.color}"></span><h3>${esc(x.name)}</h3>
         <ul>${SUBJ.SUBJECTS.filter(s=>s.area === x.key).map(s=> s.soon
           ? `<li><span class="soon"><span>${esc(s.name)}</span><small>Coming soon</small></span></li>`

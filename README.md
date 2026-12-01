@@ -33,7 +33,7 @@ sidebar: English / 中文版) switches side. The landing page still shows when a
 "← 选择语言" link on the Chinese pages) or with `?stay` in the address.
 
 - **English** (`en/`): all in English, starting at Intermediate (B1). Topics listed by subject, like the Chinese page:
-  All subjects → Academic English Essentials; Media → Web design, Representation; English Language → Reading Comprehension, Descriptive language.
+  English → Descriptive language, Argument and analysis, To Kill a Mockingbird. Reading is under Every subject.
   Each topic → Vocabulary, Grammar or Reading → a game.
   Every game plays on phones too (reading included, since 10 Nov 2026: teacher, "the kids can read on their phones if they want").
 - **Chinese version** (`zh/`): vocabulary games with Chinese support. Topics are listed by subject:
@@ -62,7 +62,7 @@ sidebar: English / 中文版) switches side. The landing page still shows when a
 | `en/engine/` | The shared English games: `app.js`, `styles.css`, `fonts.css`; `crossword.js`, the crossword maker (9 Nov 2026), also loaded by the teacher page (Crossword board game, starter and handout) |
 | `en/data/`, `zh/data/`, `en/reading/` | The old content files. Nothing uses them now: everything is in `content/` |
 | `zh/index.html` | Chinese version home (8 Nov 2026): the English home in Chinese (greeting and level, class games, the Daily Circuit, this week's points, Your subjects, More subjects, Got an idea?), drawn by `en/engine/home.js` from the Chinese subject list (`ZH_SUBJECTS` in `en/engine/subjects.js`) |
-| `zh/essentials/` | Academic English Essentials on the Chinese side. It shares `content/essentials/` with the English page, like every other topic (95 words, all with Chinese). `zh/keywords/` is its old address and forwards here |
+| `zh/essentials/` | Academic English Essentials on the Chinese side. Its 95 words are in `content/essentials/words.csv`. The English topic uses `words-en.csv` in that folder. `zh/keywords/` is its old address and forwards here |
 | `zh/web-design/`, `zh/representation/`, `zh/descriptive/` | The Chinese version of these topics. They share their folder in `content/` with the English pages and use the `zh` column of `words.csv` |
 | `representation/` | Old Year 9 Representation app. Nothing links to it now: its words are in `content/media/representation/` |
 | `y8media/` | Old Year 8 Website Words app. Nothing links to it now: its words are in `content/media/web-design/` |

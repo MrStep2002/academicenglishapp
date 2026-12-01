@@ -6,6 +6,7 @@ const catalogue = window.AEA_SUBJECTS;
 const areas = new Map(catalogue.SUBJECTS.filter(s => s.path.startsWith('en/')).map(s => [s.path.split('/')[1], s.area]));
 // Staff Room boards use the content folder key for Media Descriptors. Class games use its page key.
 areas.set('media-descriptors', areas.get('describing-people'));
+areas.set('all-business', 'business');
 let groups = null;
 const allowsGroup = key => groups === null || groups.includes(key);
 const allows = key => allowsGroup(areas.get(key));
@@ -58,7 +59,7 @@ function init({auth, read, save, remember, expired}){
   const esc = window.AEA_BOARD.lib.esc;
   list.innerHTML = available.map(a => '<li class="aea-pick-row"><input type="checkbox" id="staff-area-' + esc(a.key) + '" value="' + esc(a.key) +
     '"><label for="staff-area-' + esc(a.key) + '"><span class="nm">' + esc(a.name) + '</span>' +
-    (a.key === 'every' ? '<span class="note">Academic English Essentials and general knowledge</span>' : '') + '</label></li>').join('');
+    (a.key === 'every' ? '<span class="note">General knowledge</span>' : '') + '</label></li>').join('');
   const inputs = [...list.querySelectorAll('input')];
   let version = 0, token = null, saving = false;
   function current(n){

@@ -157,9 +157,9 @@
   </form>
 </dialog>
 <script src="../en/engine/crossword.js?v=2026-11-09a"></script>
-<script src="../en/engine/subjects.js?v=2026-11-29-home"></script>
-<script src="subjects.js?v=2026-11-27d"></script>
-<script src="board.js?v=2026-11-29xw"></script>
+<script src="../en/engine/subjects.js?v=2026-12-01-all-business"></script>
+<script src="subjects.js?v=2026-12-01-all-business"></script>
+<script src="board.js?v=2026-12-01-all-business"></script>
 <script src="starters.js?v=2026-11-27d"></script>
 <script src="handouts.js?v=2026-11-11a"></script>
 <script src="homework.js?v=2026-11-11a"></script>
@@ -614,7 +614,7 @@ function showGames(id){
   call('/api/teacher/classes/' + id + '/games').then(function(r){
     var c = r.class; setTitle(c.name + ': class games');
     var card = function(g){ var n = g.counts;
-      return '<a class="game-card' + (g.closed ? ' closed' : '') + '" href="#/game/' + g.id + '"><b>' + esc(g.name) + '</b>' +
+      return '<a class="game-card' + (g.closed ? ' closed' : '') + '" href="#/game/' + g.id + '"><b>' + esc(AEA_SUBJECTS.englishTopicName(g.subject, g.name)) + '</b>' +
         '<span class="note">' + g.minutes + ' minute' + (g.minutes === 1 ? '' : 's') + ' · pass: ' + g.minScore + ' · ' + esc(dueText(g.due)) + (g.closed ? ' · <b>closed</b>' : '') + '</span>' +
         '<span class="counts"><span><b>' + n.passed + '</b> passed' + (n.late ? ' (' + n.late + ' late)' : '') + '</span>' +
         (n.playing ? '<span><b>' + n.playing + '</b> playing</span>' : '') + (n.below ? '<span><b>' + n.below + '</b> below</span>' : '') +
@@ -637,7 +637,7 @@ function showGames(id){
     var select = document.getElementById('g-sub'), setGame = select.form.querySelector('[type=submit]');
     function drawSubjects(){
       var previous = select.value, choices = subjectPicker.filtered(r.subjects);
-      select.replaceChildren(...choices.map(s => new Option(s.name, s.key, false, s.key === previous)));
+      select.replaceChildren(...choices.map(s => new Option(AEA_SUBJECTS.englishTopicName(s.key, s.name), s.key, false, s.key === previous)));
       select.disabled = setGame.disabled = !choices.length;
       document.getElementById('g-empty').hidden = !!choices.length;
     }
@@ -694,7 +694,7 @@ function showGame(gid){
       if (location.hash !== '#/game/' + gid) return;
       var g = r.game; cid = r.class.id;
       if (first) {
-        first = false; setTitle(r.class.name + ': ' + g.name);
+        first = false; setTitle(r.class.name + ': ' + AEA_SUBJECTS.englishTopicName(g.subject, g.name));
         view.innerHTML =
           '<div class="spread" style="margin-bottom:14px"><a class="backlink" href="#/class/' + cid + '/games">← ' + esc(r.class.name) + ': class games</a>' +
           '<div class="row"><button class="btn alt" type="button" id="gclose">' + (g.closed ? 'Open it again' : 'Close the game') + '</button>' +

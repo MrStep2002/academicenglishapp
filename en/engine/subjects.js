@@ -3,8 +3,7 @@
    To add a topic, add its page to SUBJECTS in the appropriate area.
    - path: the page, from the site's top folder (the same address the Daily Circuit switches use)
    - area: one of AREAS (the order of AREAS is the order on the pages)
-   - always: everyone has it, always ticked (Academic Essentials; since 11 Nov 2026 also Reading, teacher: "everyone has to do
-     that", Quick Fire Maths and General knowledge). The first one (Academic Essentials) is the landing page's Every subject card.
+   - always: everyone has it, always ticked.
    - circuit: false = not in the Daily Circuit: Reading Comprehension, Maths (they can be ticked in Subjects, so they are on
      the student's home page, but circuit.js leaves them out of the circuit)
    - soon: shown greyed as "Coming soon", no page yet
@@ -14,8 +13,6 @@
    the list for that side. */
 (function(){
 'use strict';
-// Every subject: what everyone does, always ticked; at the bottom of the lists since 11 Nov 2026 (teacher: "drop that whole
-// group to the bottom of the list"): Academic Essentials, Reading, Quick Fire Maths, General knowledge
 const AREAS = [
   {key: 'eng',   name: 'English', zh: '英语', color: '#b4286a'},   // "English Language" until 11 Nov 2026 (teacher: English, with all the reading in it)
   {key: 'media', name: 'Media', zh: '媒体', color: '#1a5cb0'},
@@ -24,9 +21,15 @@ const AREAS = [
   {key: 'business', name: 'Business', zh: '商务', color: '#6c4493'},
   {key: 'every', name: 'Every subject', zh: '所有学科', color: 'var(--sh-ink, #151935)'}   // navy (white in dark mode)
 ];
+const businessTopics = [
+  {key:'business-activity', dir:'business/1-understanding-business-activity', name:'Understanding business activity'},
+  {key:'people-in-business', dir:'business/2-people-in-business', name:'People in business'},
+  {key:'marketing', dir:'business/3-marketing', name:'Marketing'},
+  {key:'operations-management', dir:'business/4-operations-management', name:'Operations management'},
+  {key:'financial-information-and-decisions', dir:'business/5-financial-information-and-decisions', name:'Financial information and decisions'},
+  {key:'external-influences', dir:'business/6-external-influences', name:'External influences on business activity'}
+];
 const SUBJECTS = [
-  // Names (11 Nov 2026, teacher): "Academic Essentials" (was Academic English Essentials), "Reading" (was Reading Comprehension)
-  {path: 'en/essentials/index.html',            name: 'Academic Essentials', area: 'every', always: true},
   {path: 'en/reading-comprehension/index.html', name: 'Reading',               area: 'every', always: true, circuit: false},
   // Quick Fire Maths and General knowledge (11 Nov 2026, teacher): KS3 mental maths (maths/engine/mental.js) and the
   // must-know quiz (content/general/). Not Daily Circuit stations yet (general knowledge already has a round in each one).
@@ -34,6 +37,8 @@ const SUBJECTS = [
   {path: 'maths/quick-fire/index.html?from=en', name: 'Quick Fire Maths',    area: 'every', always: true, circuit: false, progress: 'maths:mental'},
   {path: 'en/general/index.html',               name: 'General knowledge',   area: 'every', always: true, circuit: false},
   {path: 'en/descriptive/index.html',           name: 'Descriptive language',  area: 'eng'},
+  {path: 'en/doing-words/index.html',           name: 'Doing words',           area: 'eng'},
+  {path: 'en/essentials/index.html',            name: 'Argument and analysis', area: 'eng'},
   {path: 'en/mockingbird/index.html',           name: 'To Kill a Mockingbird', area: 'eng'},   // English version only (8 Nov 2026)
   // Listening: hidden until it is ready (26 Oct 2026). The page still works at en/listening/. To show it, remove the // below.
   // {path: 'en/listening/index.html',          name: 'Listening',             area: 'eng', circuit: false},
@@ -42,12 +47,7 @@ const SUBJECTS = [
   {path: 'en/describing-people/index.html',     name: 'Media Descriptors',     area: 'media'},
   {path: 'en/advertising/index.html',           name: 'Advertising',           area: 'media'},
   {path: 'maths/index.html?from=en',            name: 'Maths',                 area: 'maths', circuit: false},
-  {path: 'en/business-activity/index.html', name: 'Understanding business activity', area: 'business'},
-  {path: 'en/people-in-business/index.html', name: 'People in business', area: 'business'},
-  {path: 'en/marketing/index.html', name: 'Marketing', area: 'business'},
-  {path: 'en/operations-management/index.html', name: 'Operations management', area: 'business'},
-  {path: 'en/financial-information-and-decisions/index.html', name: 'Financial information and decisions', area: 'business'},
-  {path: 'en/external-influences/index.html', name: 'External influences on business activity', area: 'business'},
+  ...businessTopics.map(t => ({path: 'en/'+t.key+'/index.html', name: t.name, area: 'business'})),
   {path: 'en/chemistry/index.html',             name: 'Chemistry',             area: 'sci'},
   {path: 'en/physics/index.html',               name: 'Physics',               area: 'sci'},
   {path: '',                                    name: 'Biology',               area: 'sci', soon: true}
@@ -81,15 +81,12 @@ const ordered = () => AREAS.flatMap(a=>SUBJECTS.filter(s=>s.area===a.key));
 const switchable = s => !s.soon && !s.always && s.circuit !== false;
 
 // The old topic-list markup (the Site content pages in status/ used to read en/index.html for this; they now ask here):
-// Essentials as .ess-card, one section.topic-group per area with an h2, a.topic-link for topics with a switch, a.topic
-// for the others. Links are written as they were on en/index.html (from the en/ folder).
+// Links are relative to the English home.
 function legacyHtml(){
   const rel = p => p.indexOf('en/') === 0 ? p.slice(3) : '../' + p;
   let html = '';
-  const ess = SUBJECTS.find(s=>s.always);
-  if(ess) html += `<div class="ess-card"><a class="cc-btn" href="${esc(rel(ess.path))}">Essentials</a></div>`;
   AREAS.forEach(a=>{
-    const list = SUBJECTS.filter(s=>s.area===a.key && s !== ess && !s.soon);
+    const list = SUBJECTS.filter(s=>s.area===a.key && !s.soon);
     if(!list.length) return;
     html += `<section class="topic-group"><h2>${esc(a.name)}</h2>` + list.map(s=> switchable(s)
       ? `<div class="topic topic-sw"><a class="topic-link" href="${esc(rel(s.path))}"><span class="topic-name">${esc(s.name)}</span></a></div>`
@@ -130,5 +127,30 @@ function setSelected(subject, on){
 }
 const homeSubjects = {subjects, shared: SUBJECTS.filter(s=>s.always && !s.soon), selected, setSelected, selectionKey};
 
-window.AEA_SUBJECTS = {homeSubjects, AREAS, SUBJECTS, ZH_SUBJECTS, areaOf, ordered, switchable, legacyHtml, forSide};
+function englishTopicName(key, fallback){
+  return SUBJECTS.find(s=>s.path === 'en/'+key+'/index.html')?.name || fallback;
+}
+
+// Only the English edition uses these alternative files. The Chinese courses keep their original banks.
+const englishFiles = {
+  descriptive: {words:'words-en', builds:'builds-en'},
+  essentials: {words:'words-en'}
+};
+function englishFile(topic, file){ return (englishFiles[topic]?.[file] || file)+'.csv'; }
+// A literary passage can draw on words now taught in another topic. Only its own words are dealt.
+async function referenceWords(dir, read){
+  const sources=await read(new URL('word-references.csv',dir).href);
+  if(!sources) throw new Error('Could not load the word references for '+dir);
+  const groups=await Promise.all(sources.map(async source=>{
+    const words=await read(new URL(source.file,dir).href);
+    if(!words) throw new Error('Could not load '+source.file);
+    if(!source.id) return words;
+    const word=words.find(w=>w.id===source.id);
+    if(!word) throw new Error('Missing word '+source.id+' in '+source.file);
+    return [word];
+  }));
+  return groups.flat();
+}
+
+window.AEA_SUBJECTS = {businessTopics, englishFile, referenceWords, englishTopicName, homeSubjects, AREAS, SUBJECTS, ZH_SUBJECTS, areaOf, ordered, switchable, legacyHtml, forSide};
 })();

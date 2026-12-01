@@ -13,7 +13,7 @@
   const circuitKey = storagePrefix+':circuit-selection';
   const topics = [...topicButtons.querySelectorAll('[data-topic]')].map(b => ({
     id:b.dataset.topic, name:b.title || b.textContent, folder:b.dataset.folder,
-    store:b.dataset.store, list:b.dataset.list
+    store:b.dataset.store, wordReferences:b.dataset.wordReferences, list:b.dataset.list, reportTopic:b.dataset.reportTopic, hide:b.dataset.hide
   }));
   const stages = {known:'Known',fam:'Familiar',learn:'Learning',new:'New'};
   const $ = id => document.getElementById(id);
@@ -28,6 +28,7 @@
   let dashboardHtml, sharedKnowledge, full, subject, api, levelNumber;
   let session, rotation, matchTimer, ratingDeck;
   const sources = new WeakMap();
+  const reportTopics = new Map();
   const mixed = () => window.AEA_MIX?.active();
   function checkpoint(){
     if(!mixed()) return;
@@ -56,18 +57,32 @@
   async function load(files, parse, build, number){
     levelNumber=number;
     const base=new URL('../../content/'+cfg.collection+'/',document.baseURI);
-    async function table(folder,file){
-      const response=await fetch(new URL(folder+'/'+file+'.csv',base),{cache:'no-cache'});
-      if(response.status===404 && file!=='words') return [];
-      if(!response.ok) throw new Error('Could not load '+folder+'/'+file);
-      return parse(await response.text());
+    const requests=new Map();
+    function read(url){
+      if(!requests.has(url)) requests.set(url,fetch(url,{cache:'no-cache'}).then(async response=>{
+        if(response.status===404) return null;
+        if(!response.ok) throw new Error('Could not load '+url);
+        return parse(await response.text());
+      }));
+      return requests.get(url);
+    }
+    async function table(folder,file,topic){
+      const url=new URL(folder+'/'+window.AEA_SUBJECTS.englishFile(topic,file),base).href;
+      const rows=await read(url);
+      if(!rows && file==='words') throw new Error('Could not load '+url);
+      return rows||[];
     }
     const [layout,banks,knowledge]=await Promise.all([
       loadLayout(),
       Promise.all(topics.map(async topic=>{
-        const tables=await Promise.all(files.map(async f=>[f,await table(topic.folder,f)]));
+        const jobs=files.map(async f=>[f,await table(topic.folder,f,topic.id)]);
+        if(topic.wordReferences) jobs.push(window.AEA_SUBJECTS.referenceWords(new URL(topic.folder+'/',base),read).then(rows=>['references',rows]));
+        const tables=await Promise.all(jobs);
         const bank=build(Object.fromEntries(tables),topic);
-        for(const rows of Object.values(bank)) if(Array.isArray(rows)) for(const item of rows) sources.set(item,topic);
+        for(const [field,rows] of Object.entries(bank)) if(field!=='allWords' && Array.isArray(rows)) for(const item of rows){
+          sources.set(item,topic);
+          if(topic.reportTopic && item.id) reportTopics.set(item.id,topic.reportTopic);
+        }
         return bank;
       })),
       cfg.knowledgeFolder ? table(cfg.knowledgeFolder,'knowledge').then(rows=>build({knowledge:rows}).gk) : []
@@ -76,6 +91,8 @@
     sharedKnowledge=knowledge;
     full=build({});
     for(const field of Object.keys(full)) if(Array.isArray(full[field])) full[field]=banks.flatMap(b=>b[field]||[]);
+    // The dictionary must point at the same word objects the games deal and mark.
+    full.allWords=[...new Map([...full.allWords,...full.words].map(w=>[w.id,w])).values()];
     full.gk.push(...sharedKnowledge);
     subject={...full};
     return subject;
@@ -347,6 +364,9 @@
   window.addEventListener('hashchange',()=>{clearInterval(matchTimer);rotation=null;document.body.classList.remove('business-main');});
   window.AEA_COLLECTION={
     load,apply,route,dashboard,target,levelsLabel,order,dealt,measuredTopic,
+    get hasReportTopics(){return reportTopics.size>0;},
+    reportTopic(id){return id && reportTopics.get(String(id).split('#')[0]);},
+    hideSynonyms(word){return sources.get(word)?.hide==='syn';},
     get wordsForProgress(){return full.words;},
     get advance(){return rotation ? advance : null;},
     retry(item){if(rotation?.game!=='match')scheduleRetry(item);},

@@ -2,7 +2,7 @@
 
 Every game on the site takes its content from the CSV files in this folder: **one folder per topic, one file
 per kind of task**. The topic folders are grouped by subject (since 11 Nov 2026): `english/`, `media/`, `science/`,
-`business/`, `history/`, `geography/`. `essentials/`, `general/` and `templates/` serve every subject, so they stay here. Add rows, save, commit and push. No code changes are needed.
+`business/`, `history/`, `geography/`. The two editions use `essentials/` with separate word lists. Site-wide content and templates stay in `general/` and `templates/`. Add rows, save, commit and push. No code changes are needed.
 
 Every row has an **id** and a **level**. The games use the level to give each student work at their level.
 
@@ -10,8 +10,9 @@ Every row has an **id** and a **level**. The games use the level to give each st
 
 | Folder | Used by |
 |---|---|
-| `english/descriptive/` | English → Descriptive language, and Chinese version → Descriptive language |
-| `essentials/` | English → Academic English Essentials, and Chinese version → Academic English Essentials |
+| `english/descriptive/` | English → Descriptive language uses `words-en.csv` and `builds-en.csv`. The Chinese edition uses the original `words.csv` and `builds.csv`. |
+| `english/doing-words/` | English → Doing words. Verbs and adverbs, with their exercises and passages. |
+| `essentials/` | English → Argument and analysis uses `words-en.csv`. Chinese → Academic Essentials uses `words.csv`. |
 | `media/representation/` | English → Representation, and Chinese version → Representation |
 | `media/web-design/` | English → Web design, and Chinese version → Web design |
 | `media/media-descriptors/` | English → Media Descriptors, and Chinese version → Media Descriptors (pages `en/describing-people/`, `zh/describing-people/`). Its own folder since 3 Nov 2026: the 32 describing words and their 81 Fill the gap rows moved here from `representation/` (same ids). All the descriptors are in `words.csv` (239 words since 7 Nov 2026; `new-words.csv` and `words-2.csv` are gone) |
@@ -31,6 +32,8 @@ Every row has an **id** and a **level**. The games use the level to give each st
 | `history/`, `geography/` | Empty for now: a README in each until there are topic folders |
 | `general/` | Must-know general knowledge for every topic (see below) |
 | `templates/` | The headings and one example row for every kind of file |
+
+In the English literary topics, `word-references.csv` lists the other vocabulary files that a passage can draw on. An optional `id` selects a single word from a file. Referenced words supply definitions and progress links. The topic’s own word list supplies flashcards and word games. Keep a mixed passage in one topic with its complete text and original ID.
 
 Every topic folder has the same files (the table below). A file with only its heading row is simply empty for now.
 The Chinese version uses only `words.csv` (and its `zh` column), `builds.csv` (sentences with their Chinese), `evidence.csv` and `translation.csv`.

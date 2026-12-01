@@ -395,7 +395,14 @@ const SUBJECTS = [
   {key: 'advertising', name: 'Advertising', zh: '广告'},
   {key: 'descriptive', name: 'Descriptive language', zh: '描写性语言'},
   {key: 'chemistry', name: 'Chemistry', zh: '化学'},
-  {key: 'physics', name: 'Physics', zh: '物理'}
+  {key: 'physics', name: 'Physics', zh: '物理'},
+  {key: 'all-business', name: 'All Business', zh: '全部商务主题'},
+  {key: 'business-activity', name: 'Understanding business activity', zh: '理解商业活动'},
+  {key: 'people-in-business', name: 'People in business', zh: '企业中的人员'},
+  {key: 'marketing', name: 'Marketing', zh: '市场营销'},
+  {key: 'operations-management', name: 'Operations management', zh: '运营管理'},
+  {key: 'financial-information-and-decisions', name: 'Financial information and decisions', zh: '财务信息与决策'},
+  {key: 'external-influences', name: 'External influences on business activity', zh: '商业活动的外部影响'}
 ];
 const subjectOf = key => SUBJECTS.find(s => s.key === key) || {key, name: key, zh: ''};
 const pathFor = (key, side) => (side === 'zh' ? 'zh/' : 'en/') + key + '/index.html';

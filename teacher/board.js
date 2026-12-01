@@ -19,8 +19,9 @@ const K_SETS = 'aeaBoard:sets', K_GAMES = 'aeaBoard:games', K_SOUND = 'aeaBoard:
 // dir: the topic's folder in content/ (11 Nov 2026: subject folders, content/<subject>/<topic>/). This is the one list the
 // Staff Room tools (boards, starters, handouts, homework) use: a new topic needs a line here with its folder.
 const TOPICS = [
-  {key:'essentials', dir:'essentials', name:'Academic English Essentials'},
+  {key:'essentials', dir:'essentials', name:window.AEA_SUBJECTS.englishTopicName('essentials')},
   {key:'descriptive', dir:'english/descriptive', name:'Descriptive language'},
+  {key:'doing-words', dir:'english/doing-words', name:'Doing words'},
   // characters: Don't Say It! and Hints also play the topic's characters.csv (name, taboo1-4, hint1-4), 8 Nov 2026
   {key:'mockingbird', dir:'english/mockingbird', name:'To Kill a Mockingbird', characters:true},
   {key:'representation', dir:'media/representation', name:'Representation', list:'key'},
@@ -29,16 +30,11 @@ const TOPICS = [
   {key:'advertising', dir:'media/advertising', name:'Advertising'},
   {key:'chemistry', dir:'science/chemistry', name:'Chemistry'},
   {key:'physics', dir:'science/physics', name:'Physics'},
-  {key:'business-activity', dir:'business/1-understanding-business-activity', name:'Understanding business activity'},
-  {key:'people-in-business', dir:'business/2-people-in-business', name:'People in business'},
-  {key:'marketing', dir:'business/3-marketing', name:'Marketing'},
-  {key:'operations-management', dir:'business/4-operations-management', name:'Operations management'},
-  {key:'financial-information-and-decisions', dir:'business/5-financial-information-and-decisions', name:'Financial information and decisions'},
-  {key:'external-influences', dir:'business/6-external-influences', name:'External influences on business activity'},
+  ...window.AEA_SUBJECTS.businessTopics,
   {key:'general', dir:'general', name:'Must-know general knowledge', only:['gk']}
 ];
 const dirOf = key => ((TOPICS.find(t => t.key === key) || {}).dir || key);
-const csvURL = (key, f) => ROOT + 'content/' + dirOf(key) + '/' + f + '.csv';   // one of a topic's files
+const csvURL = (key, f) => ROOT + 'content/' + dirOf(key) + '/' + window.AEA_SUBJECTS.englishFile(key,f);   // one of a topic's files
 // The Reading Comprehension passages (Recall and Total Recall starters)
 const READING_DIR = 'english/reading-comprehension';
 // hid: the game keys a reported question can be hidden under (Reports on the teacher page; /api/hidden)

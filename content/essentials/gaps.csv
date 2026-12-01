@@ -799,3 +799,6 @@
 "ess-gap-798","C1","The plan usually ___ the most urgent repairs.","prioritises","prioritise","prioritised","prioritising","","Third-person present","prioritise"
 "ess-gap-799","C1","Yesterday, the managers ___ the most urgent repairs.","prioritised","prioritise","prioritises","prioritising","","Past tense","prioritise"
 "ess-gap-800","C1","The notes record the managers ___ the most urgent repairs.","prioritising","prioritise","prioritises","prioritised","","Present participle","prioritise"
+desc-gap-229,C1,"___, he came to apologise, but really he wanted to find out what we knew.",Ostensibly,Inadvertently,Unequivocally,Perceptibly,'But really' shows the stated reason was not the true reason: <b>ostensibly</b>.,,ostensibly
+desc-gap-230,C1,"The meeting was ___ about safety, but everyone knew it was really about job cuts.",ostensibly,inadvertently,unequivocally,perceptibly,Stated reason vs real reason = <b>ostensibly</b>.,,ostensibly
+desc-gap-231,C1,"He was ___ on holiday, but he was actually working for the government.",ostensibly,perceptibly,inadvertently,unequivocally,"What it appears to be, not what it is = <b>ostensibly</b>.",,ostensibly

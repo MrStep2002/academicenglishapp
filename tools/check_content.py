@@ -18,7 +18,7 @@ CODES = re.compile(r'^([ABC])([12])(\+)?$')
 NAMES = {'foundation': 1, 'foundation+': 2, 'intermediate': 3, 'intermediate+': 4, 'advanced': 5}
 LEVEL_NAMES = ['', 'Foundation', 'Foundation+', 'Intermediate', 'Intermediate+', 'Advanced']
 MIN_LEVEL = 6   # the same number as MIN_LEVEL in en/engine/app.js
-OPTIONAL = {'correction', 'extra1', 'extra2', 'extra3', 'list'}   # columns a file may leave out
+OPTIONAL = {'correction', 'extra1', 'extra2', 'extra3', 'list', 'tf_false', 'tf_meaning'}   # columns a file may leave out
 TABOO_PARTS = {'of', 'the', 'a', 'an', 'with', 'to', 'and', 'in', 'on', 'for', 'up', 'out', 'down', 'en'}   # never forbidden on their own
 # Science pages (3 Nov 2026): any file may also have "syllabus" (codes such as 2.4, separated by ;) and "extended"
 # (yes = Extended only), used by the topic choice. A science folder's data tables (ions.csv, elements.csv, reactions.csv in
@@ -31,7 +31,7 @@ SCIENCE = {'syllabus', 'extended'}
 NOTES = {'chapter', 'focus'}
 
 HEADS = {
-    'words': ['id', 'level', 'word', 'pos', 'meaning', 'example', 'synonyms', 'zh', 'group', 'similar', 'accept', 'note', 'list'],   # list: optional, see content/README.md
+    'words': ['id', 'level', 'word', 'pos', 'meaning', 'example', 'synonyms', 'zh', 'group', 'similar', 'accept', 'note', 'list', 'tf_false', 'tf_meaning'],   # list: optional, see content/README.md
     'gaps': ['id', 'level', 'sentence', 'answer', 'wrong1', 'wrong2', 'wrong3', 'explanation', 'focus', 'word'],
     'builds': ['id', 'level', 'goal', 'zh', 'pieces', 'decoys', 'also_right', 'explanation'],   # Build the sentence: Chinese version only
     'errors': ['id', 'level', 'title', 'text'],
@@ -116,13 +116,18 @@ def read(path):
     return head, [r for r in rows if any(r.values())]
 
 
+def english_file(folder, kind):
+    edition = os.path.join(folder, kind + '-en.csv')
+    return edition if os.path.isfile(edition) else os.path.join(folder, kind + '.csv')
+
+
 def check_folder(folder, all_word_ids):
     problems, counts = [], {}   # counts[kind][band] = n
     name = os.path.basename(os.path.normpath(folder))
     say = lambda f, r, msg: problems.append(f'{f}.csv {r.get("id") or "(no id)"}: {msg}')
     data = {}
     for kind, head in HEADS.items():
-        path = os.path.join(folder, kind + '.csv')
+        path = english_file(folder, kind)
         if not os.path.exists(path): continue
         h, rows = read(path)
         missing = [c for c in head if c not in h and c not in OPTIONAL and not re.match(r'(word|correct|wrong\d)(_?\d)?$', c)
@@ -135,11 +140,22 @@ def check_folder(folder, all_word_ids):
         data[kind] = rows
 
     words = data.get('words', [])
+    dictionary = words.copy()
+    refs = os.path.join(folder, 'word-references.csv')
+    if os.path.isfile(refs):
+        for source in read(refs)[1]:
+            path = os.path.join(folder, source['file'])
+            if not os.path.isfile(path):
+                problems.append(f'word-references.csv: missing {path}')
+                continue
+            linked = [w for w in read(path)[1] if not source['id'] or w.get('id') == source['id']]
+            if not linked: problems.append(f'word-references.csv: no matching word in {path}')
+            dictionary.extend(linked)
     by_text = {}
-    for w in words: by_text.setdefault(w.get('word', '').lower(), []).append(w.get('id'))
-    ids = {w.get('id') for w in words}
+    for w in dictionary: by_text.setdefault(w.get('word', '').lower(), []).append(w.get('id'))
+    ids = {w.get('id') for w in dictionary}
     known = lambda v: v in ids or v.lower() in by_text
-    pos_of = {w.get('word', '').lower(): (w.get('pos') or '').lower() for w in words}
+    pos_of = {w.get('word', '').lower(): (w.get('pos') or '').lower() for w in dictionary}
 
     def form_of(v):
         """Complete the text: the words.csv word a gap stands for (the word itself, or a simple form of it: drifts -> drift,
@@ -401,7 +417,7 @@ def main():
     # word ids across the whole site (they must be unique: progress is saved against them)
     all_ids = {}
     for d in topic_folders():
-        p = os.path.join(d, 'words.csv')
+        p = english_file(d, 'words')
         if not os.path.exists(p): continue
         for r in read(p)[1]:
             if r.get('id'): all_ids.setdefault(r['id'], os.path.basename(d))

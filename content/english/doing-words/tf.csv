@@ -1,0 +1,159 @@
+id,level,statement,answer,explanation
+desc-tf-003,A1,“carry” means “hold and move something from one place to another”.,TRUE,“carry” means “hold and move something from one place to another”.
+desc-tf-004,A1,“shout” means “push yourself off the ground using your legs”.,FALSE,“shout” means “speak or call out in a very loud voice”.
+desc-tf-009,A1,“watch” is similar in meaning to “stand”.,FALSE,“watch” means “look at something carefully over a period of time”.
+desc-tf-010,A1,“We listened to the rain on the roof.” We paid attention to the sound it made.,TRUE,To listen is to pay attention to a sound.
+desc-tf-017,A1,“well” is similar in meaning to “skilfully”.,TRUE,“skilfully” is a synonym of “well”.
+desc-tf-018,A1,“The children laughed at the cartoon.” They found it funny.,TRUE,"Here, laughing shows that the children were amused."
+desc-tf-019,A1,“talk” means “have a conversation by exchanging words with someone”.,TRUE,“talk” means “have a conversation by exchanging words with someone”.
+desc-tf-020,A1,“stop” means “cease moving or doing a particular activity”.,TRUE,“stop” means “cease moving or doing a particular activity”.
+desc-tf-022,A1,“stand” means “be upright with your weight supported on your feet”.,TRUE,“stand” means “be upright with your weight supported on your feet”.
+desc-tf-023,A1,"“She quietly closes the classroom door.” Here, “quietly” means “with a loud bang”.",FALSE,She closes the door with very little noise.
+desc-tf-024,A1,“fly” is similar in meaning to “soar”.,TRUE,“soar” is a synonym of “fly”.
+desc-tf-025,A1,"“eat” means “put food in your mouth, chew it and swallow”.",TRUE,"“eat” means “put food in your mouth, chew it and swallow”."
+desc-tf-026,A1,“sleep” means “rest with your eyes closed and without normal awareness”.,TRUE,“sleep” means “rest with your eyes closed and without normal awareness”.
+desc-tf-030,A1,“jump” is similar in meaning to “leap”.,TRUE,“leap” is a synonym of “jump”.
+desc-tf-031,A1,“walk” is similar in meaning to “stroll”.,TRUE,“stroll” is a synonym of “walk”.
+desc-tf-038,A1,“open” means “look at something carefully over a period of time”.,FALSE,“open” means “move something so an entrance or inside becomes accessible”.
+desc-tf-041,A1,“The rabbit ran quickly into the trees.” It moved slowly.,FALSE,It ran at high speed.
+desc-tf-045,A1,“always” is similar in meaning to “every time”.,TRUE,“every time” is a synonym of “always”.
+desc-tf-046,A1,“look” means “produce words aloud using your voice”.,FALSE,“look” means “turn your eyes towards something to see it”.
+desc-tf-054,A2,“I could smell bread baking next door.” I noticed the bread with my nose.,TRUE,The smell reached the speaker from next door.
+desc-tf-059,A2,“hide” means “put something where other people cannot see or find it”.,TRUE,“hide” means “put something where other people cannot see or find it”.
+desc-tf-061,A2,“push” means “stop and hold something that is moving through the air”.,FALSE,“push” means “use force to move something away from yourself”.
+desc-tf-062,A2,“lift” is similar in meaning to “raise”.,TRUE,“raise” is a synonym of “lift”.
+desc-tf-064,A2,“ride” is similar in meaning to “applaud”.,FALSE,“ride” means “travel on an animal or a vehicle such as a bicycle”.
+desc-tf-066,A2,“brightly” is similar in meaning to “readily”.,FALSE,“brightly” means “with a strong or noticeable amount of light”.
+desc-tf-071,A2,“sound” means “come into view or become visible to someone”.,FALSE,“sound” means “seem a particular way because of what can be heard”.
+desc-tf-072,A2,“catch” is similar in meaning to “blaze”.,FALSE,“catch” means “stop and hold something that is moving through the air”.
+desc-tf-073,A2,“I carelessly left the gate open.” I left it open because I wasn’t paying enough attention.,TRUE,“Carelessly” tells us how the mistake happened.
+desc-tf-075,A2,“politely” means “with a feeling of pleasure or satisfaction”.,FALSE,“politely” means “with good manners and respect for other people”.
+desc-tf-076,A2,“The wind made the windows shake.” The windows moved back and forth.,TRUE,To shake is to move quickly back and forth or up and down.
+desc-tf-077,A2,"“We sang a song on the way home.” Here, “sang” means “listened without making a sound”.",FALSE,They used their voices to make music.
+desc-tf-079,A2,“Sam kicked the ball over the fence.” He struck it with his foot.,TRUE,A kick uses the foot.
+desc-tf-080,A2,“The dog turned when it heard its name.” It kept facing the same way.,FALSE,The dog changed the direction it was facing.
+desc-tf-081,A2,“happily” means “with a feeling of pleasure or satisfaction”.,TRUE,“happily” means “with a feeling of pleasure or satisfaction”.
+desc-tf-082,A2,“hug” is similar in meaning to “embrace”.,TRUE,“embrace” is a synonym of “hug”.
+desc-tf-086,A2,“We watched the fox disappear behind the wall.” The fox came into view.,FALSE,The fox went out of sight.
+desc-tf-088,A2,“point” is similar in meaning to “emerge”.,FALSE,“point” means “direct your finger towards something to show its position”.
+desc-tf-089,A2,“drop” means “let something fall from your hand or a higher position”.,TRUE,“drop” means “let something fall from your hand or a higher position”.
+desc-tf-091,A2,“throw” means “send something through the air with a movement of your arm”.,TRUE,“throw” means “send something through the air with a movement of your arm”.
+desc-tf-093,A2,“wave” is similar in meaning to “gesture in greeting”.,TRUE,“gesture in greeting” is a synonym of “wave”.
+desc-tf-094,A2,“We clapped at the end of the song.” We brought our hands together to make a sound.,TRUE,The clapping showed our appreciation.
+desc-tf-097,A2,“I looked sadly at the empty chair.” I felt unhappy as I looked at it.,TRUE,“Sadly” tells us how the speaker felt.
+desc-tf-101,A2,“easily” is similar in meaning to “readily”.,TRUE,“readily” is a synonym of “easily”.
+desc-tf-102,A2,“fight” is similar in meaning to “blaze”.,FALSE,“fight” means “use physical force against someone in a struggle”.
+desc-tf-106,A2,“A ball hit the window.” The ball missed the glass.,FALSE,The ball struck the glass.
+desc-tf-112,A2,“appear” means “come into view or become visible to someone”.,TRUE,“appear” means “come into view or become visible to someone”.
+desc-tf-119,A2,“shine” means “move downwards without being held or supported”.,FALSE,“shine” means “give out or reflect a noticeable amount of light”.
+desc-tf-121,A2,"“We hurry along the path before the rain begins.” Here, “hurry” means “take your time and go slowly”.",FALSE,They move quickly to get there before it rains.
+desc-tf-123,A2,“burn” is similar in meaning to “let fall”.,FALSE,"“burn” means “produce flames, heat and light while being damaged by fire”."
+desc-tf-127,A2,“carefully” means “with attention to detail in order to avoid mistakes or harm”.,TRUE,“carefully” means “with attention to detail in order to avoid mistakes or harm”.
+desc-tf-128,A2,“follow” means “move behind someone or something going in the same direction”.,TRUE,“follow” means “move behind someone or something going in the same direction”.
+desc-tf-129,A2,“pull” means “stop and hold something that is moving through the air”.,FALSE,“pull” means “use force to move something closer to yourself”.
+desc-tf-131,A2,"“She spoke softly so the baby could sleep.” Here, “softly” means “in a quiet voice”.",TRUE,She kept her voice low to avoid waking the baby.
+desc-tf-132,A2,“The lights suddenly went out.” They faded little by little over an hour.,FALSE,The lights went out all at once.
+desc-tf-133,A2,"“I reached for the cup on the shelf.” Here, “reached” means “pulled my hand away”.",FALSE,The speaker stretched a hand towards the cup.
+desc-tf-137,A2,“Please knock before you come in.” You are being asked to open the door without making a sound.,FALSE,You are being asked to tap on the door so the person inside can hear you.
+desc-tf-140,A2,“arrive” means “raise something from a lower position to a higher one”.,FALSE,“arrive” means “reach the place where a journey ends”.
+desc-tf-143,A2,“She pushed her chair back angrily.” She did it with delight.,FALSE,“Angrily” tells us she was upset or cross.
+desc-tf-146,A2,“fall” means “move downwards without being held or supported”.,TRUE,“fall” means “move downwards without being held or supported”.
+desc-tf-152,B1,“I waited anxiously for the test results.” I felt worried while I waited.,TRUE,The uncertainty made the speaker anxious.
+desc-tf-158,B1,“eagerly” means “with strong interest or enthusiasm”.,TRUE,“eagerly” means “with strong interest or enthusiasm”.
+desc-tf-161,B1,“grab” is similar in meaning to “mumble”.,FALSE,“grab” means “take hold of something suddenly or quickly”.
+desc-tf-163,B1,“swing” means “move backwards and forwards around a fixed support”.,TRUE,“swing” means “move backwards and forwards around a fixed support”.
+desc-tf-165,B1,“rush” means “move or act very quickly because of urgency”.,TRUE,“rush” means “move or act very quickly because of urgency”.
+desc-tf-166,B1,“stare” means “look at something for a long time with eyes held wide or fixed”.,TRUE,“stare” means “look at something for a long time with eyes held wide or fixed”.
+desc-tf-167,B1,"“We wandered through the old town.” Here, “wandered” means “followed a carefully planned route”.",FALSE,They walked around without following a fixed route.
+desc-tf-170,B1,“bend” means “change a straight shape into an angle or curve”.,TRUE,“bend” means “change a straight shape into an angle or curve”.
+desc-tf-172,B1,“seize” means “take hold of something quickly and firmly”.,TRUE,“seize” means “take hold of something quickly and firmly”.
+desc-tf-173,B1,"“scratch” means “shake slightly through fear, cold or strong emotion”.",FALSE,“scratch” means “rub or scrape a surface with a sharp point or nails”.
+desc-tf-179,B1,“tremble” is similar in meaning to “mumble”.,FALSE,"“tremble” means “shake slightly through fear, cold or strong emotion”."
+desc-tf-182,B1,“I had to stretch to reach the top shelf.” I drew my arm back towards my body.,FALSE,The speaker extended their arm to reach higher.
+desc-tf-184,B1,“mutter” means “move without a fixed route or destination”.,FALSE,"“mutter” means “speak quietly and indistinctly, often in annoyance”."
+desc-tf-188,B1,"“We sat silently while the baby slept.” Here, “silently” means “making a lot of noise”.",FALSE,They sat without making a sound.
+desc-tf-189,B1,“bravely” is similar in meaning to “courageously”.,TRUE,“courageously” is a synonym of “bravely”.
+desc-tf-190,B1,“whisper” means “speak very quietly without using your normal speaking voice”.,TRUE,“whisper” means “speak very quietly without using your normal speaking voice”.
+desc-tf-192,B1,“sigh” is similar in meaning to “come nearer”.,FALSE,“sigh” means “breathe out slowly and audibly because of an emotion”.
+desc-tf-193,B1,“hesitate” means “pause because you are uncertain”.,TRUE,“hesitate” means “pause because you are uncertain”.
+desc-tf-194,B1,“We watched the clouds race across the sky.” The clouds appeared to move quickly.,TRUE,"Here, “race” describes speed."
+desc-tf-197,B1,“lean” means “rest or place your weight against a supporting surface”.,TRUE,“lean” means “rest or place your weight against a supporting surface”.
+desc-tf-198,B1,"“He tried to creep past the sleeping dog without waking it.” Here, “creep” means “move with loud, heavy steps”.",FALSE,He moves slowly and quietly to avoid waking the dog.
+desc-tf-199,B1,"“gently” means “suddenly and unexpectedly, sometimes rudely”.",FALSE,“gently” means “with little force and care to avoid hurting or damaging”.
+desc-tf-202,B1,“glance” means “look quickly or briefly”.,TRUE,“glance” means “look quickly or briefly”.
+desc-tf-206,B1,"“struggle” means “speak quietly and indistinctly, often in annoyance”.",FALSE,“struggle” means “try very hard to do something difficult”.
+desc-tf-207,B1,“She deliberately left the last question blank.” She did it on purpose.,TRUE,“Deliberately” describes an intentional choice.
+desc-tf-209,B1,“drift” is similar in meaning to “float”.,TRUE,“float” is a synonym of “drift”.
+desc-tf-210,B1,“cheerfully” means “in a noticeably happy and positive way”.,TRUE,“cheerfully” means “in a noticeably happy and positive way”.
+desc-tf-212,B1,"“The band marched across the field.” Here, “marched” means “stood still”.",FALSE,The band moved across the field with regular steps.
+desc-tf-214,B1,"“The baby crawled under the table.” Here, “crawled” means “ran upright”.",FALSE,The baby moved close to the floor on hands and knees.
+desc-tf-217,B1,“leap” means “pause because you are uncertain”.,FALSE,“leap” means “make a large or sudden jump”.
+desc-tf-219,B1,“pause” is similar in meaning to “stop briefly”.,TRUE,“stop briefly” is a synonym of “pause”.
+desc-tf-223,B1,“He ended the call abruptly.” The call ended suddenly.,TRUE,“Abruptly” suggests the conversation stopped with little warning.
+desc-tf-224,B1,“grin” is similar in meaning to “pause”.,FALSE,"“grin” means “smile broadly, often showing your teeth”."
+desc-tf-228,B1,"“The puck slid across the ice.” Here, “slid” means “bounced high into the air”.",FALSE,The puck moved along the surface of the ice.
+desc-tf-234,B1,“We stopped to gaze at the stars.” We spent a while looking at them.,TRUE,To gaze is to look steadily at something.
+desc-tf-242,B1,“She nodded in agreement.” She moved her head up and down.,TRUE,A nod is an up-and-down movement of the head.
+desc-tf-243,B1,“patiently” means “without becoming annoyed while waiting or facing difficulty”.,TRUE,“patiently” means “without becoming annoyed while waiting or facing difficulty”.
+desc-tf-245,B1,"“She reluctantly handed over her phone.” Here, “reluctantly” means “gladly and willingly”.",FALSE,She handed it over even though she didn’t want to.
+desc-tf-246,B1,“chase” is similar in meaning to “pause”.,FALSE,“chase” means “run after someone or something in order to catch them”.
+desc-tf-248,B1,“approach” is similar in meaning to “curve”.,FALSE,“approach” means “move closer to someone or something”.
+desc-tf-253,B2,“unevenly” is similar in meaning to “intensely”.,FALSE,“unevenly” means “in a way that varies rather than remaining level or regular”.
+desc-tf-254,B2,“clench” means “stay longer than expected or be slow to disappear”.,FALSE,"“clench” means “close or press something together tightly, especially fists or teeth”."
+desc-tf-256,B2,"“evade” means “avoid something, often deliberately or skilfully”.",TRUE,"“evade” means “avoid something, often deliberately or skilfully”."
+desc-tf-259,B2,“They complained bitterly about the decision.” Their complaints expressed strong resentment.,TRUE,"Here, “bitterly” tells us how strongly they resented the decision."
+desc-tf-261,B2,"“She strode across the platform.” She walked with long, purposeful steps.",TRUE,“Strode” is the past tense of “stride”.
+desc-tf-265,B2,“hesitantly” means “with uncertainty or a lack of confidence”.,TRUE,“hesitantly” means “with uncertainty or a lack of confidence”.
+desc-tf-271,B2,"“intensify” means “lose strength, confidence or steadiness”.",FALSE,"“intensify” means “become stronger, or make something stronger”."
+desc-tf-275,B2,“flinch” is similar in meaning to “wince”.,TRUE,“wince” is a synonym of “flinch”.
+desc-tf-281,B2,“dismissively” is similar in meaning to “repeatedly”.,FALSE,“dismissively” means “as though something deserves little attention or respect”.
+desc-tf-284,B2,“erode” is similar in meaning to “face”.,FALSE,“erode” means “gradually wear away or weaken”.
+desc-tf-291,B2,"“When the bus braked, I lurched forward and grabbed the rail.” Here, “lurched” means “moved suddenly and unsteadily”.",TRUE,"A lurch is a sudden, unsteady movement."
+desc-tf-292,B2,“drag” means “face a difficult person or situation directly”.,FALSE,"“drag” means “pull something along a surface, often with effort”."
+desc-tf-293,B2,"“A light glimmered in the distance.” Here, “glimmered” means “shone with a blinding glare”.",FALSE,The distant light shone faintly.
+desc-tf-296,B2,“She persistently asked for an answer.” She kept asking.,TRUE,Her repeated efforts show persistence.
+desc-tf-299,B2,"“slump” means “fall or sink heavily into a loose, unsupported position”.",TRUE,"“slump” means “fall or sink heavily into a loose, unsupported position”."
+desc-tf-300,B2,“quiver” is similar in meaning to “face”.,FALSE,"“quiver” means “shake with small, rapid movements, often through fear or emotion”."
+desc-tf-301,B2,"“recoil” means “move back suddenly through fear, shock or disgust”.",TRUE,"“recoil” means “move back suddenly through fear, shock or disgust”."
+desc-tf-302,B2,“fiercely” means “as though something deserves little attention or respect”.,FALSE,"“fiercely” means “with great force, intensity or determined aggression”."
+desc-tf-303,B2,"“She tentatively suggested a different solution.” Here, “tentatively” means “with complete certainty and no hesitation”.",FALSE,She offers the idea with some uncertainty.
+desc-tf-304,B2,“steadily” means “at a regular rate or in a controlled way”.,TRUE,“steadily” means “at a regular rate or in a controlled way”.
+desc-tf-310,B2,“loom” means “stay longer than expected or be slow to disappear”.,FALSE,"“loom” means “appear as a large, unclear or threatening shape”."
+desc-tf-313,B2,“She crumpled the letter.” She crushed it into a wrinkled shape.,TRUE,Crumpling paper leaves it creased and uneven.
+desc-tf-315,B2,“recede” means “stay longer than expected or be slow to disappear”.,FALSE,"“recede” means “move away or become less close, strong or noticeable”."
+desc-tf-317,B2,“suppress” means “examine very closely and carefully”.,FALSE,"“suppress” means “prevent a feeling, reaction or activity from being expressed”."
+desc-tf-319,B2,“He clutched the rail as the boat rocked.” He held the rail tightly.,TRUE,A tight grip helped him keep his balance.
+desc-tf-320,B2,“conceal” means “hide something or prevent it from being known”.,TRUE,“conceal” means “hide something or prevent it from being known”.
+desc-tf-321,B2,“subtly” means “in a delicate or indirect way that may be difficult to notice”.,TRUE,“subtly” means “in a delicate or indirect way that may be difficult to notice”.
+desc-tf-322,B2,“scrutinise” means “examine very closely and carefully”.,TRUE,“scrutinise” means “examine very closely and carefully”.
+desc-tf-327,B2,“defiantly” means “in a way that openly challenges authority or opposition”.,TRUE,“defiantly” means “in a way that openly challenges authority or opposition”.
+desc-tf-329,B2,“confront” is similar in meaning to “hide”.,FALSE,“confront” means “face a difficult person or situation directly”.
+desc-tf-331,B2,“I shuddered as I stepped into the icy water.” My body stayed perfectly still.,FALSE,A shudder is a sudden shake of the body.
+desc-tf-332,B2,"“undermine” means “weaken someone's confidence, authority or position”.",TRUE,"“undermine” means “weaken someone's confidence, authority or position”."
+desc-tf-337,B2,“stagger” means “move unsteadily as though you might fall”.,TRUE,“stagger” means “move unsteadily as though you might fall”.
+desc-tf-341,B2,“Her voice began to falter.” Her voice became louder and more confident with every word.,FALSE,A faltering voice loses strength or steadiness.
+desc-tf-343,B2,“dart” means “move suddenly and quickly in a particular direction”.,TRUE,“dart” means “move suddenly and quickly in a particular direction”.
+desc-tf-344,B2,“soar” is similar in meaning to “face”.,FALSE,“soar” means “rise high through the air or fly at a great height”.
+desc-tf-347,B2,“grasp” is similar in meaning to “grip”.,TRUE,“grip” is a synonym of “grasp”.
+desc-tf-348,B2,“murmur” means “hold something firmly”.,FALSE,"“murmur” means “speak in a low, soft voice, often without clear words”."
+desc-tf-349,B2,"“The smell of smoke lingered in the room.” Here, “lingered” means “vanished at once”.",FALSE,The smell remained for some time.
+desc-tf-350,B2,“plunge” means “hold something firmly”.,FALSE,“plunge” means “move or fall suddenly and forcefully downwards or into something”.
+desc-tf-351,C1,"“contemplate” means “look at someone with a sustained, angry expression”.",FALSE,“contemplate” means “think carefully and deeply about something before deciding or understanding”.
+desc-tf-358,C1,“prowl” means “move quietly around an area while searching or watching for something”.,TRUE,“prowl” means “move quietly around an area while searching or watching for something”.
+desc-tf-360,C1,“smoulder” means “make an existing problem worse”.,FALSE,“smoulder” means “burn slowly with smoke and little or no flame”.
+desc-tf-361,C1,“envelop” is similar in meaning to “surround”.,TRUE,“surround” is a synonym of “envelop”.
+desc-tf-365,C1,“dwindle” means “make an existing problem worse”.,FALSE,"“dwindle” means “gradually become smaller in amount, number or strength”."
+desc-tf-367,C1,“I covered my mouth to stifle a laugh.” I tried to hold the laugh back.,TRUE,To stifle a laugh is to keep it from escaping.
+desc-tf-372,C1,“He glanced furtively at his phone under the desk.” He was trying to avoid being seen.,TRUE,A furtive action is done in secret.
+desc-tf-376,C1,“exacerbate” is similar in meaning to “consider”.,FALSE,“exacerbate” means “make an existing problem worse”.
+desc-tf-378,C1,“seethe” means “feel strong anger that is difficult to express or control openly”.,TRUE,“seethe” means “feel strong anger that is difficult to express or control openly”.
+desc-tf-379,C1,“nonchalantly” is similar in meaning to “stealthily”.,FALSE,“nonchalantly” means “in a casually relaxed way that shows little concern or interest”.
+desc-tf-381,C1,“imperceptibly” means “so slightly or gradually that the change cannot be noticed”.,TRUE,“imperceptibly” means “so slightly or gradually that the change cannot be noticed”.
+desc-tf-383,C1,“The river meandered through the valley.” It followed a perfectly straight course.,FALSE,A meandering river winds from side to side.
+desc-tf-385,C1,“He insinuated that I had copied my answer.” He openly cleared me of any suspicion of copying.,FALSE,He hinted that the speaker had copied.
+desc-tf-388,C1,"“perceptibly” means “according to appearances or the stated reason, which may hide another reason”.",FALSE,“perceptibly” means “enough to be noticed”.
+desc-tf-390,C1,"“After lunch, we sauntered back to the hotel.” We ran there at full speed.",FALSE,"To saunter is to walk at an easy, unhurried pace."
+desc-tf-393,C1,“brood” is similar in meaning to “dwell on”.,TRUE,“dwell on” is a synonym of “brood”.
+desc-tf-394,C1,“The caretaker glowered at the muddy footprints.” He smiled at them in approval.,FALSE,He looked at the footprints angrily.
+desc-tf-395,C1,"“My ankle began to throb after the fall.” Here, “throb” means “hurt just once, for an instant”.",FALSE,Throbbing pain comes in repeated pulses.
+desc-tf-397,C1,“permeate” is similar in meaning to “spread through”.,TRUE,“spread through” is a synonym of “permeate”.

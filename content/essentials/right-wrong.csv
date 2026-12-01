@@ -399,3 +399,4 @@ ess-rw-397,B2,Her dismissive reply reveals a negative tone towards the plan.,WRO
 ess-rw-398,A2,The report lists several detail about the method.,WRONG,“Several” requires the plural noun “details”.
 ess-rw-399,B1,The sample was small; as a result the conclusion remain tentative.,WRONG,The singular subject “conclusion” takes “remains”.
 ess-rw-400,B2,"The findings suggests a link, although they do not establish causation.",WRONG,The plural subject “findings” takes “suggest”.
+"right-wrong-470","C1","Ostensibly, he came to apologise, but he spent the visit asking questions.","Right","The sentence is grammatically correct. “ostensibly” means according to appearances or the stated reason, which may hide another reason."

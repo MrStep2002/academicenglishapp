@@ -34,7 +34,9 @@ function style(){
 
 let manyClasses=false;   // in more than one class (e.g. English and Media): each card says which class set it
 function card(g){
-  const href=A.ROOT+g.path+'#class-'+g.id, name=L(esc(g.name), esc(g.zh||''));
+  const href=A.ROOT+g.path+'#class-'+g.id;
+  const title=side==='en' ? window.AEA_SUBJECTS?.englishTopicName?.(g.subject, g.name) : g.name;
+  const name=L(esc(title || g.name), esc(g.zh||''));
   const sub=[L(`${g.minutes} minute${g.minutes===1?'':'s'}`, `${g.minutes} 分钟`), g.minScore ? L(`score needed: ${g.minScore}`, `目标分数：${g.minScore}`) : '', dueText(g.due)].filter(Boolean).join(' · ');
   let status='', btn='';
   if(g.status==='playing'){ status=`<b>${L(`In progress: ${clock(g.live.msLeft)} left · score ${g.live.score}`, `进行中：还剩 ${clock(g.live.msLeft)} · 得分 ${g.live.score}`)}</b>`;
