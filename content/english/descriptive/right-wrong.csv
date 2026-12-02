@@ -301,3 +301,633 @@
 "right-wrong-496","C1","The taciturn gardener answered our greeting with a nod before returning to the flowerbeds.","Right","The sentence is grammatically correct. “taciturn” means habitually speaking little and rarely joining conversations."
 "right-wrong-498","C1","His impassive expression revealed nothing as the unexpected result was read aloud.","Right","The sentence is grammatically correct. “impassive” means showing no emotion in your face or outward behaviour."
 "right-wrong-500","C1","The labyrinthine corridors turned so often that we soon lost all sense of the entrance's direction, the situation changes quickly.","Wrong","Two complete clauses cannot be joined by a comma alone. Correct: The labyrinthine corridors turned so often that we soon lost all sense of the entrance's direction; the situation changes quickly."
+right-wrong-501,B1,The horse was still there by the gate at the end of the lane.,Right,
+right-wrong-502,B1,"The doctor normally works there on Tuesdays, but she was covering another clinic this week.",Right,
+right-wrong-503,B1,I left the cooks there last onion on the chopping board.,Wrong,Use “their” before a noun to say that something belongs to them. Correct: I left the cooks their last onion on the chopping board.
+right-wrong-504,B1,"I had there spare key, but the guests arrived before me.",Wrong,"Use “their” before a noun to say that something belongs to them. Correct: I had their spare key, but the guests arrived before me."
+right-wrong-505,B1,There was nobody on the bus by the time it reached the last stop.,Right,
+right-wrong-506,B1,"There repairing the bridge, so the road along the river is shut.",Wrong,"“They’re” is short for “they are”. Correct: They’re repairing the bridge, so the road along the river is shut."
+right-wrong-507,B1,There opening the garden to visitors this weekend.,Wrong,“They’re” is short for “they are”. Correct: They’re opening the garden to visitors this weekend.
+right-wrong-508,B1,"The boys left there belt in the changing room, and I put it in the lost property box.",Wrong,"Use “their” before a noun to say that something belongs to them. Correct: The boys left their belt in the changing room, and I put it in the lost property box."
+right-wrong-509,B1,There’s a hammer in the drawer under the workbench.,Right,
+right-wrong-510,B1,Nobody went near the hive while there was still a bee in the room.,Right,
+right-wrong-511,B1,One of the neighbours had left they’re bread in our kitchen.,Wrong,Use “their” before a noun to say that something belongs to them. Correct: One of the neighbours had left their bread in our kitchen.
+right-wrong-512,B1,"They’re growing a flower for the show, but the pot is too small.",Right,
+right-wrong-513,B1,They’re fitting a new engine to the boat at the yard.,Right,
+right-wrong-514,B1,"They’re museum opens on Sundays, but it closes at four.",Wrong,"Use “their” before a noun to say that something belongs to them. Correct: Their museum opens on Sundays, but it closes at four."
+right-wrong-515,B1,They’re replacing the lamp because the glass has cracked.,Right,
+right-wrong-516,B1,"They’re writing a letter to the council, and they’ve asked for our street name.",Right,
+right-wrong-517,B1,Could you put they’re hammer back in the toolbox?,Wrong,Use “their” before a noun to say that something belongs to them. Correct: Could you put their hammer back in the toolbox?
+right-wrong-518,B1,"They dug around the plant, but they’re spade snapped on a thick root.",Wrong,"Use “their” before a noun to say that something belongs to them. Correct: They dug around the plant, but their spade snapped on a thick root."
+right-wrong-519,B1,They’re was a visitor in the hall with a box of cakes.,Wrong,Use “there” to refer to a place or to say that something exists. Correct: There was a visitor in the hall with a box of cakes.
+right-wrong-520,B1,"When they’re moving an aeroplane across the runway, the road stays closed.",Right,
+right-wrong-521,B1,The children carried their stone down to the river in a bucket.,Right,
+right-wrong-522,B1,"Their tying a ribbon around the flower, and I’m writing the label.",Wrong,"“They’re” is short for “they are”. Correct: They’re tying a ribbon around the flower, and I’m writing the label."
+right-wrong-523,B1,Their was one piece of cake left on the plate.,Wrong,Use “there” to refer to a place or to say that something exists. Correct: There was one piece of cake left on the plate.
+right-wrong-524,B1,"Their dog kept barking, so the neighbours came out to see it.",Right,
+right-wrong-525,B1,I checked the box for a label after their was a mix-up with the photograph.,Wrong,Use “there” to refer to a place or to say that something exists. Correct: I checked the box for a label after there was a mix-up with the photograph.
+right-wrong-526,B1,"Their breaking the journey in York, but we’re going straight through.",Wrong,"“They’re” is short for “they are”. Correct: They’re breaking the journey in York, but we’re going straight through."
+right-wrong-527,B1,Their was an aeroplane on display outside the terminal.,Wrong,Use “there” to refer to a place or to say that something exists. Correct: There was an aeroplane on display outside the terminal.
+right-wrong-528,B1,"Their neighbour checked the post, but there was nothing for them.",Right,
+right-wrong-529,B1,The brothers parked their tractor under the old cart shed.,Right,
+right-wrong-530,B1,I understood their decision once I saw the repair bill.,Right,
+right-wrong-531,B1,Your museum ticket includes a visit to the upstairs gallery.,Right,
+right-wrong-532,B1,"Your using the last of the milk, so please put it on the shopping list.",Wrong,"“You’re” is short for “you are”. Correct: You’re using the last of the milk, so please put it on the shopping list."
+right-wrong-533,B1,I left your cheese beside the olives in the fridge.,Right,
+right-wrong-534,B1,"Your button came off in the wash, but I found it in the machine.",Right,
+right-wrong-535,B1,"If your worried about the brake, take the bicycle back to the shop.",Wrong,"“You’re” is short for “you are”. Correct: If you’re worried about the brake, take the bicycle back to the shop."
+right-wrong-536,B1,"Your making a long journey today, so I’ll pack enough food for lunch.",Wrong,"“You’re” is short for “you are”. Correct: You’re making a long journey today, so I’ll pack enough food for lunch."
+right-wrong-537,B1,Does your school have a quiet room for reading at lunchtime?,Right,
+right-wrong-538,B1,"Your memory of the picnic is very clear, but I can hardly remember it.",Right,
+right-wrong-539,B1,Your leaving without the milk for the kitchen.,Wrong,“You’re” is short for “you are”. Correct: You’re leaving without the milk for the kitchen.
+right-wrong-540,B1,I’ll wait here until your back from the whale display.,Wrong,“You’re” is short for “you are”. Correct: I’ll wait here until you’re back from the whale display.
+right-wrong-541,B1,You’re halfway up the mountain already in this photograph.,Right,
+right-wrong-542,B1,"You’re booked to see the doctor at ten, but the clinic might open late.",Right,
+right-wrong-543,B1,I put you’re cheese in a separate bag at the market.,Wrong,Use “your” before a noun to say that something belongs to the person you’re speaking to. Correct: I put your cheese in a separate bag at the market.
+right-wrong-544,B1,"You’re milk is in the fridge, and mine is still in the shopping bag.",Wrong,"Use “your” before a noun to say that something belongs to the person you’re speaking to. Correct: Your milk is in the fridge, and mine is still in the shopping bag."
+right-wrong-545,B1,"If you’re picture of the bee is ready, we can put it on the wall.",Wrong,"Use “your” before a noun to say that something belongs to the person you’re speaking to. Correct: If your picture of the bee is ready, we can put it on the wall."
+right-wrong-546,B1,"You’re peeling the apple for the pie, but I need a few slices for lunch.",Right,
+right-wrong-547,B1,Is you’re scientist coming to speak at the school fair?,Wrong,Use “your” before a noun to say that something belongs to the person you’re speaking to. Correct: Is your scientist coming to speak at the school fair?
+right-wrong-548,B1,"You’re door was open, so I left the parcel inside.",Wrong,"Use “your” before a noun to say that something belongs to the person you’re speaking to. Correct: Your door was open, so I left the parcel inside."
+right-wrong-549,B1,You’re close enough to reach the brake with one hand now.,Right,
+right-wrong-550,B1,You’re in the right place if you want to see the duck with the white spots.,Right,
+right-wrong-551,B1,It’s easier to peel the onion under the kitchen light.,Right,
+right-wrong-552,B1,"It’s my old belt, but the buckle is still in good shape.",Right,
+right-wrong-553,B1,The butterfly rested with it’s wings open on the wall.,Wrong,Use “its” without an apostrophe to show that something belongs to it. Correct: The butterfly rested with its wings open on the wall.
+right-wrong-554,B1,"The bag lost it’s handle, so I carried it under my arm.",Wrong,"Use “its” without an apostrophe to show that something belongs to it. Correct: The bag lost its handle, so I carried it under my arm."
+right-wrong-555,B1,It’s an adjustable chair that fits under my desk.,Right,
+right-wrong-556,B1,"The potato plant lost it’s leaves, but the roots were still healthy.",Wrong,"Use “its” without an apostrophe to show that something belongs to it. Correct: The potato plant lost its leaves, but the roots were still healthy."
+right-wrong-557,B1,It’s the child’s first evening away from home.,Right,
+right-wrong-558,B1,"The driver put the van in it’s usual space, and I locked the gate behind him.",Wrong,"Use “its” without an apostrophe to show that something belongs to it. Correct: The driver put the van in its usual space, and I locked the gate behind him."
+right-wrong-559,B1,The committee borrowed the idea for it’s next open day.,Wrong,Use “its” without an apostrophe to show that something belongs to it. Correct: The committee borrowed the idea for its next open day.
+right-wrong-560,B1,"When the brake lost it’s grip on the wheel, I stopped riding.",Wrong,"Use “its” without an apostrophe to show that something belongs to it. Correct: When the brake lost its grip on the wheel, I stopped riding."
+right-wrong-561,B1,The chair lost it’s shine after years in the sun.,Wrong,Use “its” without an apostrophe to show that something belongs to it. Correct: The chair lost its shine after years in the sun.
+right-wrong-562,B1,"It’s an owl in the apple tree, and there’s another one by the barn.",Right,
+right-wrong-563,B1,It’s easy to make fresh bread in this little oven.,Right,
+right-wrong-564,B1,"It’s market day, so the bus will stop on the main road.",Right,
+right-wrong-565,B1,The dog put it’s head down when it heard the thunder.,Wrong,Use “its” without an apostrophe to show that something belongs to it. Correct: The dog put its head down when it heard the thunder.
+right-wrong-566,B1,"It’s my smallest camera, but it takes the clearest photographs.",Right,
+right-wrong-567,B1,It’s been a year since the opening of the new factory.,Right,
+right-wrong-568,B1,"The child hugged the teddy, but one of it’s arms had come loose.",Wrong,"Use “its” without an apostrophe to show that something belongs to it. Correct: The child hugged the teddy, but one of its arms had come loose."
+right-wrong-569,B1,The wheel had a piece of string caught around it’s centre.,Wrong,Use “its” without an apostrophe to show that something belongs to it. Correct: The wheel had a piece of string caught around its centre.
+right-wrong-570,B1,It’s the camera that we use for photographs at school.,Right,
+right-wrong-571,B1,I left the table on its side during the move.,Right,
+right-wrong-572,B1,"The bus turned the corner, but its still visible from the gate.",Wrong,"“It’s” is short for “it is” or “it has”. Correct: The bus turned the corner, but it’s still visible from the gate."
+right-wrong-573,B1,Its the first butterfly of the year in our garden.,Wrong,“It’s” is short for “it is” or “it has”. Correct: It’s the first butterfly of the year in our garden.
+right-wrong-574,B1,"The teacher opened the box, and the toy fell out of its bag.",Right,
+right-wrong-575,B1,The glove came apart because its seam was worn through.,Right,
+right-wrong-576,B1,"We can take the next train, but its a much slower service.",Wrong,"“It’s” is short for “it is” or “it has”. Correct: We can take the next train, but it’s a much slower service."
+right-wrong-577,B1,The stone rolled out of its place beside the path.,Right,
+right-wrong-578,B1,"The cat is in the garden, but its hiding behind the shed again.",Wrong,"“It’s” is short for “it is” or “it has”. Correct: The cat is in the garden, but it’s hiding behind the shed again."
+right-wrong-579,B1,The hammer is missing a piece from its wooden handle.,Right,
+right-wrong-580,B1,We’ll walk to the shop if its too wet for the bicycle.,Wrong,“It’s” is short for “it is” or “it has”. Correct: We’ll walk to the shop if it’s too wet for the bicycle.
+right-wrong-581,B1,The rabbit rubbed its nose against the wire of the gate.,Right,
+right-wrong-582,B1,"The school changed its opening hours, and the buses now arrive earlier.",Right,
+right-wrong-583,B1,Its too cold to sit under the tree this morning.,Wrong,“It’s” is short for “it is” or “it has”. Correct: It’s too cold to sit under the tree this morning.
+right-wrong-584,B1,"The chef can finish the bread later, but its time to serve the soup.",Wrong,"“It’s” is short for “it is” or “it has”. Correct: The chef can finish the bread later, but it’s time to serve the soup."
+right-wrong-585,B1,Don’t tell Maya the secret until its time for her party.,Wrong,“It’s” is short for “it is” or “it has”. Correct: Don’t tell Maya the secret until it’s time for her party.
+right-wrong-586,B1,"The doctor opened the case, but its catch broke in her hand.",Right,
+right-wrong-587,B1,Its easier to carry the table with two people.,Wrong,“It’s” is short for “it is” or “it has”. Correct: It’s easier to carry the table with two people.
+right-wrong-588,B1,"The bus lost one of its mirrors, so the driver called for help.",Right,
+right-wrong-589,B1,Its a fair question about the cost of the trip.,Wrong,“It’s” is short for “it is” or “it has”. Correct: It’s a fair question about the cost of the trip.
+right-wrong-590,B1,The club changed its decision after the treasurer explained the costs.,Right,
+right-wrong-591,B1,Who’s school is running the book fair this year?,Wrong,Use “whose” to ask who something belongs to. Correct: Whose school is running the book fair this year?
+right-wrong-592,B1,"Who’s going to the market, and can I send an empty bag with them?",Right,
+right-wrong-593,B1,Who’s using the green pencil at the end of the table?,Right,
+right-wrong-594,B1,"Who’s asking about the promise, and what should I tell them?",Right,
+right-wrong-595,B1,Please raise your hand if you know who’s mistake it was.,Wrong,Use “whose” to ask who something belongs to. Correct: Please raise your hand if you know whose mistake it was.
+right-wrong-596,B1,"Who’s eggs are these, and did the farmer bring them this morning?",Wrong,"Use “whose” to ask who something belongs to. Correct: Whose eggs are these, and did the farmer bring them this morning?"
+right-wrong-597,B1,Who’s lost a glove near the back steps today?,Right,
+right-wrong-598,B1,"Who’s leaf is on the table, and where did they find it?",Wrong,"Use “whose” to ask who something belongs to. Correct: Whose leaf is on the table, and where did they find it?"
+right-wrong-599,B1,Who’s belt was hanging by the shower after the match?,Wrong,Use “whose” to ask who something belongs to. Correct: Whose belt was hanging by the shower after the match?
+right-wrong-600,B1,Turn on the hall light if you want to see who’s left a coat by the door.,Right,
+right-wrong-601,B1,Whose bringing an extra scarf for the walk tomorrow?,Wrong,“Who’s” is short for “who is” or “who has”. Correct: Who’s bringing an extra scarf for the walk tomorrow?
+right-wrong-602,B1,"Whose checking the bridge this morning, and is the road open?",Wrong,"“Who’s” is short for “who is” or “who has”. Correct: Who’s checking the bridge this morning, and is the road open?"
+right-wrong-603,B1,Whose owl was on the front of the school magazine?,Right,
+right-wrong-604,B1,"Whose going to make the final decision, and when do we need an answer?",Wrong,"“Who’s” is short for “who is” or “who has”. Correct: Who’s going to make the final decision, and when do we need an answer?"
+right-wrong-605,B1,Do you know whose coming to the library after school?,Wrong,“Who’s” is short for “who is” or “who has”. Correct: Do you know who’s coming to the library after school?
+right-wrong-606,B1,"Whose rabbit got into the vegetable patch, and can you get it out?",Right,
+right-wrong-607,B1,Whose taking a picture of that cloud above the hill?,Wrong,“Who’s” is short for “who is” or “who has”. Correct: Who’s taking a picture of that cloud above the hill?
+right-wrong-608,B1,"The cake on the left is mine, but whose cake is in the blue tin?",Right,
+right-wrong-609,B1,Whose pocket had the hole in the side?,Right,
+right-wrong-610,B1,We need to find out whose milk was left on the doorstep.,Right,
+right-wrong-611,B1,The blankets we’re still in the car at the end of the picnic.,Wrong,“Were” is a past-tense form of “be”. Correct: The blankets were still in the car at the end of the picnic.
+right-wrong-612,B1,"The buses we’re delayed, so I walked home along the river.",Wrong,"“Were” is a past-tense form of “be”. Correct: The buses were delayed, so I walked home along the river."
+right-wrong-613,B1,We’re on the form should I put my answer to this question?,Wrong,Use “where” to ask about a place. Correct: Where on the form should I put my answer to this question?
+right-wrong-614,B1,"His belts we’re too big, but he found a spare in the drawer.",Wrong,"“Were” is a past-tense form of “be”. Correct: His belts were too big, but he found a spare in the drawer."
+right-wrong-615,B1,We’re leaving the potato in the oven until the skin turns crisp.,Right,
+right-wrong-616,B1,"We’re taking an extra blanket, but it might not fit in the bag.",Right,
+right-wrong-617,B1,We’re keeping the book for another week with the library’s permission.,Right,
+right-wrong-618,B1,"We’re going up the mountain tomorrow, but the route may change.",Right,
+right-wrong-619,B1,We’re can I buy a local newspaper near here?,Wrong,Use “where” to ask about a place. Correct: Where can I buy a local newspaper near here?
+right-wrong-620,B1,"If the bus comes in the next ten minutes, we’re taking it to the station.",Right,
+right-wrong-621,B1,Both promises were written at the bottom of the letter.,Right,
+right-wrong-622,B1,"I’ve nearly finished the book, and were talking about it at lunch.",Wrong,"“We’re” is short for “we are”. Correct: I’ve nearly finished the book, and we’re talking about it at lunch."
+right-wrong-623,B1,Were can I find another leaf with a red edge?,Wrong,Use “where” to ask about a place. Correct: Where can I find another leaf with a red edge?
+right-wrong-624,B1,"We were happy with the idea, but the others wanted more time.",Right,
+right-wrong-625,B1,I’ll take a photograph if were lucky enough to see another butterfly.,Wrong,“We’re” is short for “we are”. Correct: I’ll take a photograph if we’re lucky enough to see another butterfly.
+right-wrong-626,B1,"The two belts were the same length, but one was much wider.",Right,
+right-wrong-627,B1,We were all outside the library at the start of the tour.,Right,
+right-wrong-628,B1,"The dogs were tired after the walk, and we left them by the fire.",Right,
+right-wrong-629,B1,Were did you buy that paper flower for the window?,Wrong,Use “where” to ask about a place. Correct: Where did you buy that paper flower for the window?
+right-wrong-630,B1,I’ll call you from the station once were on the train.,Wrong,“We’re” is short for “we are”. Correct: I’ll call you from the station once we’re on the train.
+right-wrong-631,B1,The scarves where in the bottom drawer at the shop.,Wrong,“Were” is a past-tense form of “be”. Correct: The scarves were in the bottom drawer at the shop.
+right-wrong-632,B1,"The tractor tyres where too wide for the track, so Dad took the long way.",Wrong,"“Were” is a past-tense form of “be”. Correct: The tractor tyres were too wide for the track, so Dad took the long way."
+right-wrong-633,B1,Where checking your answer against the one in the book.,Wrong,“We’re” is short for “we are”. Correct: We’re checking your answer against the one in the book.
+right-wrong-634,B1,"Where did you leave the camera, and can you bring it back?",Right,
+right-wrong-635,B1,Please show me where you found the note about the secret.,Right,
+right-wrong-636,B1,"The coat is still in the shop, but where did I leave the receipt?",Right,
+right-wrong-637,B1,Most of the seats on the train where empty this morning.,Wrong,“Were” is a past-tense form of “be”. Correct: Most of the seats on the train were empty this morning.
+right-wrong-638,B1,"Where is the spare blanket, and can I borrow it tonight?",Right,
+right-wrong-639,B1,Where was the duck with the white patch on its back?,Right,
+right-wrong-640,B1,The umbrellas where dry when we put them away.,Wrong,“Were” is a past-tense form of “be”. Correct: The umbrellas were dry when we put them away.
+right-wrong-641,B1,The owl was to far away for a good photograph.,Wrong,“Too” before an adjective or adverb means more than is needed. Correct: The owl was too far away for a good photograph.
+right-wrong-642,B1,"I left the dog to long in the garden, and it dug up the lawn.",Wrong,"“Too” before an adjective or adverb means more than is needed. Correct: I left the dog too long in the garden, and it dug up the lawn."
+right-wrong-643,B1,I walked back to the station for my other glove.,Right,
+right-wrong-644,B1,"To teachers were outside, but nobody was in the hall.",Wrong,"“Two” is the number 2. Correct: Two teachers were outside, but nobody was in the hall."
+right-wrong-645,B1,We walked to the library after the rain stopped.,Right,
+right-wrong-646,B1,"I went to the bakery for a cake, but it was closed for lunch.",Right,
+right-wrong-647,B1,Will you teach me to play that tune on the guitar?,Right,
+right-wrong-648,B1,"The front wheel was to badly bent, so we left the bicycle at the shop.",Wrong,"“Too” before an adjective or adverb means more than is needed. Correct: The front wheel was too badly bent, so we left the bicycle at the shop."
+right-wrong-649,B1,The bridge was to narrow for the bus.,Wrong,“Too” before an adjective or adverb means more than is needed. Correct: The bridge was too narrow for the bus.
+right-wrong-650,B1,We can take the path to the castle if the gate is open.,Right,
+right-wrong-651,B1,I went back too my first answer at the end of the test.,Wrong,Use “to” here for a destination or the person receiving something. Correct: I went back to my first answer at the end of the test.
+right-wrong-652,B1,"I packed too apples for lunch, but I gave one to Jo.",Wrong,"“Two” is the number 2. Correct: I packed two apples for lunch, but I gave one to Jo."
+right-wrong-653,B1,The teacher arrived too late for the first part of the meeting.,Right,
+right-wrong-654,B1,"I went back too the shop with my bicycle, and they replaced the bell.",Wrong,"Use “to” here for a destination or the person receiving something. Correct: I went back to the shop with my bicycle, and they replaced the bell."
+right-wrong-655,B1,I took my hat too school because we had football after lunch.,Wrong,Use “to” here for a destination or the person receiving something. Correct: I took my hat to school because we had football after lunch.
+right-wrong-656,B1,"The table was too wide for the hall, so we moved it by the back door.",Right,
+right-wrong-657,B1,This window is too small for the new frame.,Right,
+right-wrong-658,B1,"The shoe was too narrow, but the next size was too long.",Right,
+right-wrong-659,B1,I’ll need a coat too for the walk along the river.,Right,
+right-wrong-660,B1,I went back too the window when a cloud covered the sun.,Wrong,Use “to” here for a destination or the person receiving something. Correct: I went back to the window when a cloud covered the sun.
+right-wrong-661,B1,We borrowed two maps from the office by the car park.,Right,
+right-wrong-662,B1,"The whale swam two close to the boat, but it turned away in time.",Wrong,"“Too” before an adjective or adverb means more than is needed. Correct: The whale swam too close to the boat, but it turned away in time."
+right-wrong-663,B1,The castle had two doors into the kitchen.,Right,
+right-wrong-664,B1,"We got two the market early, but the bread had already sold out.",Wrong,"Use “to” here for a destination or the person receiving something. Correct: We got to the market early, but the bread had already sold out."
+right-wrong-665,B1,I gave the last onion two Maya because she was making soup.,Wrong,Use “to” here for a destination or the person receiving something. Correct: I gave the last onion to Maya because she was making soup.
+right-wrong-666,B1,"We had two eggs left, and I used both for breakfast.",Right,
+right-wrong-667,B1,It was two cold for a long walk on the beach.,Wrong,“Too” before an adjective or adverb means more than is needed. Correct: It was too cold for a long walk on the beach.
+right-wrong-668,B1,"The museum has two cafés, but only one is open today.",Right,
+right-wrong-669,B1,This blanket is two thin for a night outdoors.,Wrong,“Too” before an adjective or adverb means more than is needed. Correct: This blanket is too thin for a night outdoors.
+right-wrong-670,B1,We took two spare life jackets in case anyone needed one on the boat.,Right,
+right-wrong-671,B1,My horse is taller then the one by the gate.,Wrong,Use “than” to make a comparison. Correct: My horse is taller than the one by the gate.
+right-wrong-672,B1,"The brass key was heavier then the silver one, but it didn’t fit the lock.",Wrong,"Use “than” to make a comparison. Correct: The brass key was heavier than the silver one, but it didn’t fit the lock."
+right-wrong-673,B1,The clock was already an hour slow back then.,Right,
+right-wrong-674,B1,"I took off my wet coat, and then I sat by the fire.",Right,
+right-wrong-675,B1,The actor was younger then I’d expected from her photograph.,Wrong,Use “than” to make a comparison. Correct: The actor was younger than I’d expected from her photograph.
+right-wrong-676,B1,"I wrote down the first answer, and then I moved to the next page.",Right,
+right-wrong-677,B1,The mirror was still on the wall back then.,Right,
+right-wrong-678,B1,"I felt in my pocket, and then I remembered the key on the desk.",Right,
+right-wrong-679,B1,The child was taller then his older brother by the end of summer.,Wrong,Use “than” to make a comparison. Correct: The child was taller than his older brother by the end of summer.
+right-wrong-680,B1,The lamp was brighter then I’d expected from such a small bulb.,Wrong,Use “than” to make a comparison. Correct: The lamp was brighter than I’d expected from such a small bulb.
+right-wrong-681,B1,Our chef gets here earlier than everyone else in the kitchen.,Right,
+right-wrong-682,B1,"The journey took longer than the bus ride, but the view was better.",Right,
+right-wrong-683,B1,I checked my ticket again and than went to the gate.,Wrong,“Then” can point to a time or show what happens next. “Now and then” means occasionally. Correct: I checked my ticket again and then went to the gate.
+right-wrong-684,B1,"The new map is clearer than the old one, but it leaves out the footpaths.",Right,
+right-wrong-685,B1,"After I called the nurse, I signed in and than waited for the doctor.",Wrong,"“Then” can point to a time or show what happens next. “Now and then” means occasionally. Correct: After I called the nurse, I signed in and then waited for the doctor."
+right-wrong-686,B1,"This potato is bigger than the rest, so I’ll cut it in half.",Right,
+right-wrong-687,B1,This umbrella is stronger than the one in the hall.,Right,
+right-wrong-688,B1,"I looked at the photograph, and than I turned it over.",Wrong,"“Then” can point to a time or show what happens next. “Now and then” means occasionally. Correct: I looked at the photograph, and then I turned it over."
+right-wrong-689,B1,The farmer still visits the old market now and than.,Wrong,“Then” can point to a time or show what happens next. “Now and then” means occasionally. Correct: The farmer still visits the old market now and then.
+right-wrong-690,B1,"After I crossed the river, I stopped to check the map and than went on.",Wrong,"“Then” can point to a time or show what happens next. “Now and then” means occasionally. Correct: After I crossed the river, I stopped to check the map and then went on."
+right-wrong-691,B1,Will a little water affect the finish on this table?,Right,
+right-wrong-692,B1,"The new food had no affect on our cat, so we kept buying it.",Wrong,"Here, “effect” is a noun meaning a result or change. Correct: The new food had no effect on our cat, so we kept buying it."
+right-wrong-693,B1,Can a later bus affect the start of the school day?,Right,
+right-wrong-694,B1,"The storm may affect the bridge, so we’re taking a different route.",Right,
+right-wrong-695,B1,I changed my socks because the thicker ones had little affect on the pain from my shoe.,Wrong,"Here, “effect” is a noun meaning a result or change. Correct: I changed my socks because the thicker ones had little effect on the pain from my shoe."
+right-wrong-696,B1,"Strong winds can effect the beach, so we check the steps after every storm.",Wrong,"“Affect” is a verb meaning to influence or change something. Correct: Strong winds can affect the beach, so we check the steps after every storm."
+right-wrong-697,B1,Does freezing weather effect the bus service up the mountain?,Wrong,“Affect” is a verb meaning to influence or change something. Correct: Does freezing weather affect the bus service up the mountain?
+right-wrong-698,B1,"The new gate had an immediate effect, and the duck stopped getting into the garden.",Right,
+right-wrong-699,B1,Fresh herbs can have a big effect on the taste of soup.,Right,
+right-wrong-700,B1,I shut the window because noise from the factory was starting to effect our meeting.,Wrong,“Affect” is a verb meaning to influence or change something. Correct: I shut the window because noise from the factory was starting to affect our meeting.
+right-wrong-701,B1,Gran gave me some useful advice about keeping a promise.,Right,
+right-wrong-702,B1,"I asked for advice about the letter, and Jo helped me shorten it.",Right,
+right-wrong-703,B1,Can you advice me on the best way to cook an egg for this salad?,Wrong,“Advise” is a verb meaning to give advice. Correct: Can you advise me on the best way to cook an egg for this salad?
+right-wrong-704,B1,"Our neighbour can advice us about the fence, but we’ll do the work ourselves.",Wrong,"“Advise” is a verb meaning to give advice. Correct: Our neighbour can advise us about the fence, but we’ll do the work ourselves."
+right-wrong-705,B1,I asked for advice after the clock started losing time again.,Right,
+right-wrong-706,B1,"The scientist gave us some advise, so we tried the test a second time.",Wrong,"“Advice” is the noun for a suggestion about what to do. Correct: The scientist gave us some advice, so we tried the test a second time."
+right-wrong-707,B1,I advise you to keep the apple in a cool place.,Right,
+right-wrong-708,B1,"I can advise you on the route, but you’ll need a better map.",Right,
+right-wrong-709,B1,I took your advise about fixing the loose button.,Wrong,“Advice” is the noun for a suggestion about what to do. Correct: I took your advice about fixing the loose button.
+right-wrong-710,B1,We asked for advise before we spent any money on a new camera.,Wrong,“Advice” is the noun for a suggestion about what to do. Correct: We asked for advice before we spent any money on a new camera.
+right-wrong-711,B1,Fresh bread can lose its soft texture overnight.,Right,
+right-wrong-712,B1,"The clock’s back plate was lose, so I took it off.",Wrong,"“Loose” means not tight or not firmly attached. Correct: The clock’s back plate was loose, so I took it off."
+right-wrong-713,B1,A lose lid let the soup spill out of the jar.,Wrong,“Loose” means not tight or not firmly attached. Correct: A loose lid let the soup spill out of the jar.
+right-wrong-714,B1,"I didn’t want to lose the seeds, so I put them in a labelled box in the garden shed.",Right,
+right-wrong-715,B1,I don’t want to lose the bread if the bag splits again.,Right,
+right-wrong-716,B1,"Don’t loose your museum ticket, or you’ll have to queue again.",Wrong,"“Lose” means to stop having something or to be unable to find it. Correct: Don’t lose your museum ticket, or you’ll have to queue again."
+right-wrong-717,B1,You might loose sight of the owl in the dark.,Wrong,“Lose” means to stop having something or to be unable to find it. Correct: You might lose sight of the owl in the dark.
+right-wrong-718,B1,"I could loose my place in the queue, so I left my coat on the chair.",Wrong,"“Lose” means to stop having something or to be unable to find it. Correct: I could lose my place in the queue, so I left my coat on the chair."
+right-wrong-719,B1,The storm left a loose branch hanging from the tree.,Right,
+right-wrong-720,B1,The chef tied back her loose sleeves before she went near the stove.,Right,
+right-wrong-721,B1,I took a deep breath before my first question.,Right,
+right-wrong-722,B1,"I couldn’t breath in the hot room, so I moved my chair near the window.",Wrong,"“Breathe” is the verb for taking air in and letting it out. Correct: I couldn’t breathe in the hot room, so I moved my chair near the window."
+right-wrong-723,B1,It was hard to breath in the hot aeroplane cabin.,Wrong,“Breathe” is the verb for taking air in and letting it out. Correct: It was hard to breathe in the hot aeroplane cabin.
+right-wrong-724,B1,"I took a breath, and then I played the opening notes on my guitar.",Right,
+right-wrong-725,B1,I finally caught my breath when we stopped halfway through the journey.,Right,
+right-wrong-726,B1,"I was out of breathe, but I hadn’t spilled a drop of soup.",Wrong,"“Breath” is the noun. “Breathe” is the action. Correct: I was out of breath, but I hadn’t spilled a drop of soup."
+right-wrong-727,B1,It was easier to breathe at the back of the crowded bus.,Right,
+right-wrong-728,B1,"I held my breathe beside the hive, but Dad reached straight for the honey.",Wrong,"“Breath” is the noun. “Breathe” is the action. Correct: I held my breath beside the hive, but Dad reached straight for the honey."
+right-wrong-729,B1,In one breathe she told me about the broken shelf.,Wrong,“Breath” is the noun. “Breathe” is the action. Correct: In one breath she told me about the broken shelf.
+right-wrong-730,B1,The farmer opened the barn door so that we could breathe more easily.,Right,
+right-wrong-731,B1,A shadow passed across the window just before dawn.,Right,
+right-wrong-732,B1,"Sam passed me the camera, and I took a photograph of the garden.",Right,
+right-wrong-733,B1,A fox passed the end of our lane just before dusk.,Right,
+right-wrong-734,B1,"I walked passed the soup stall, but I went back for a bowl.",Wrong,"Here, “past” means beyond or on the other side of something. Correct: I walked past the soup stall, but I went back for a bowl."
+right-wrong-735,B1,We pulled in just passed the garage after the engine light came on.,Wrong,"Here, “past” means beyond or on the other side of something. Correct: We pulled in just past the garage after the engine light came on."
+right-wrong-736,B1,"I past the bag to the child, and she carried it to the bus.",Wrong,"“Passed” is the past tense of the verb “pass”. Correct: I passed the bag to the child, and she carried it to the bus."
+right-wrong-737,B1,I past the photograph round the table after lunch.,Wrong,“Passed” is the past tense of the verb “pass”. Correct: I passed the photograph round the table after lunch.
+right-wrong-738,B1,"We cycled past the shop, but I stopped to check my bicycle chain.",Right,
+right-wrong-739,B1,The map shows the road past the old mill.,Right,
+right-wrong-740,B1,I put the cat indoors after a large dog past our gate.,Wrong,“Passed” is the past tense of the verb “pass”. Correct: I put the cat indoors after a large dog passed our gate.
+right-wrong-741,B1,I liked everything on the plate accept the blue cheese.,Wrong,“Except” means leaving something or someone out. Correct: I liked everything on the plate except the blue cheese.
+right-wrong-742,B1,"Everyone accept Nina had a hat, so I lent her mine.",Wrong,"“Except” means leaving something or someone out. Correct: Everyone except Nina had a hat, so I lent her mine."
+right-wrong-743,B1,We can’t accept a photograph in place of the original form.,Right,
+right-wrong-744,B1,"I’ll accept the stone as a gift, but I won’t sell it.",Right,
+right-wrong-745,B1,We can’t accept his apology until he tells us the whole secret.,Right,
+right-wrong-746,B1,"I offered him the last egg, but he wouldn’t except it.",Wrong,"“Accept” means to agree to take or receive something. Correct: I offered him the last egg, but he wouldn’t accept it."
+right-wrong-747,B1,Every path except this one leads down to the river.,Right,
+right-wrong-748,B1,"All the birds except one duck flew off, so I moved a little closer.",Right,
+right-wrong-749,B1,Will you except this pencil in place of your old one?,Wrong,“Accept” means to agree to take or receive something. Correct: Will you accept this pencil in place of your old one?
+right-wrong-750,B1,I couldn’t except her version of the story because my memory of the day was so clear.,Wrong,“Accept” means to agree to take or receive something. Correct: I couldn’t accept her version of the story because my memory of the day was so clear.
+right-wrong-751,B1,I couldn’t decide weather to visit the factory on my day off.,Wrong,Use “whether” to introduce a choice or report uncertainty. Correct: I couldn’t decide whether to visit the factory on my day off.
+right-wrong-752,B1,"The weather was getting worse, so I put the tractor away.",Right,
+right-wrong-753,B1,This damp weather is bad for the bread in the outdoor stall.,Right,
+right-wrong-754,B1,"I had to decide weather to take the umbrella, but we were already late.",Wrong,"Use “whether” to introduce a choice or report uncertainty. Correct: I had to decide whether to take the umbrella, but we were already late."
+right-wrong-755,B1,The guide changed the route on the map because the weather had turned wet.,Right,
+right-wrong-756,B1,"The whether delayed several trains, so we waited inside the station.",Wrong,"“Weather” refers to conditions such as rain, wind or sunshine. Correct: The weather delayed several trains, so we waited inside the station."
+right-wrong-757,B1,I read most of the book during the wet whether last week.,Wrong,"“Weather” refers to conditions such as rain, wind or sunshine. Correct: I read most of the book during the wet weather last week."
+right-wrong-758,B1,"I wondered whether to bring the dog, but the owner had already said no.",Right,
+right-wrong-759,B1,We talked about whether to cut through the thick root.,Right,
+right-wrong-760,B1,The seed will be safe in the shed if the whether gets colder.,Wrong,"“Weather” refers to conditions such as rain, wind or sunshine. Correct: The seed will be safe in the shed if the weather gets colder."
+right-wrong-761,B1,Are we allowed to take food on the boat?,Right,
+right-wrong-762,B1,"Maya read her idea allowed, and the rest of the class made suggestions.",Wrong,"“Aloud” means out loud, so others can hear. Correct: Maya read her idea aloud, and the rest of the class made suggestions."
+right-wrong-763,B1,I read the factory notice allowed to the people at the back.,Wrong,"“Aloud” means out loud, so others can hear. Correct: I read the factory notice aloud to the people at the back."
+right-wrong-764,B1,"I was allowed to bring one leaf home, but I left the rest in the park.",Right,
+right-wrong-765,B1,The guard allowed us onto the train because we had valid tickets.,Right,
+right-wrong-766,B1,"I said the word ‘potato’ aloud, and everyone turned round.",Right,
+right-wrong-767,B1,We weren’t aloud to bring the cat into the shop.,Wrong,“Allowed” means given permission. Correct: We weren’t allowed to bring the cat into the shop.
+right-wrong-768,B1,"Dad aloud me to sit on the tractor, but he kept the keys.",Wrong,"“Allowed” means given permission. Correct: Dad allowed me to sit on the tractor, but he kept the keys."
+right-wrong-769,B1,Please read the instructions on the seed packet aloud.,Right,
+right-wrong-770,B1,We were aloud to look inside the aeroplane after the guide unlocked the door.,Wrong,“Allowed” means given permission. Correct: We were allowed to look inside the aeroplane after the guide unlocked the door.
+right-wrong-771,B1,Can you here the plane above that low cloud?,Wrong,“Hear” is the verb for noticing a sound. Correct: Can you hear the plane above that low cloud?
+right-wrong-772,B1,"Leave the letter here by the door, and I’ll post it on my way out.",Right,
+right-wrong-773,B1,The clock shows the time here in London.,Right,
+right-wrong-774,B1,"I could here a duck, but the reeds blocked my view.",Wrong,"“Hear” is the verb for noticing a sound. Correct: I could hear a duck, but the reeds blocked my view."
+right-wrong-775,B1,Please bring the bicycle here once you’ve checked the brake.,Right,
+right-wrong-776,B1,"We can eat hear by the museum, or we can walk back to the café.",Wrong,"“Here” refers to this place. Correct: We can eat here by the museum, or we can walk back to the café."
+right-wrong-777,B1,Put the lamp hear on the table beside the sofa.,Wrong,“Here” refers to this place. Correct: Put the lamp here on the table beside the sofa.
+right-wrong-778,B1,"You made a promise to come hear, but nobody saw you at the gate.",Wrong,"“Here” refers to this place. Correct: You made a promise to come here, but nobody saw you at the gate."
+right-wrong-779,B1,Did you hear my hammer from the other side of the wall?,Right,
+right-wrong-780,B1,I could hear the train long before it came into view.,Right,
+right-wrong-781,B1,The last part of the journey was quiet and uneventful.,Right,
+right-wrong-782,B1,"I closed the door quiet firmly, but the latch still didn’t catch.",Wrong,"“Quite” is an adverb that changes the strength of the word after it. Correct: I closed the door quite firmly, but the latch still didn’t catch."
+right-wrong-783,B1,The garden feels quiet warm in the afternoon sun.,Wrong,“Quite” is an adverb that changes the strength of the word after it. Correct: The garden feels quite warm in the afternoon sun.
+right-wrong-784,B1,"The room stayed quiet, and I read the newspaper from front to back.",Right,
+right-wrong-785,B1,The room went quiet when she announced her decision.,Right,
+right-wrong-786,B1,"The garden was quite, but I spotted a flower moving in the breeze.",Wrong,"“Quiet” describes someone or something making little or no noise. Correct: The garden was quiet, but I spotted a flower moving in the breeze."
+right-wrong-787,B1,The scientist kept quite throughout the whole discussion.,Wrong,“Quiet” describes someone or something making little or no noise. Correct: The scientist kept quiet throughout the whole discussion.
+right-wrong-788,B1,"The plan was quite simple, but it took us hours to carry out.",Right,
+right-wrong-789,B1,The river looked quite high from the footbridge.,Right,
+right-wrong-790,B1,We kept quite while Dad dug around the root.,Wrong,“Quiet” describes someone or something making little or no noise. Correct: We kept quiet while Dad dug around the root.
+right-wrong-791,B1,These stairs lead to the reading room above the library.,Right,
+right-wrong-792,B1,"The smell of soup lead us into the café, but all the tables were taken.",Wrong,"“Led” is the past tense of “lead”. Correct: The smell of soup led us into the café, but all the tables were taken."
+right-wrong-793,B1,The crack in the mirror lead me to the loose hook behind it.,Wrong,“Led” is the past tense of “lead”. Correct: The crack in the mirror led me to the loose hook behind it.
+right-wrong-794,B1,"An old photograph can lead to a good conversation, so I brought one along.",Right,
+right-wrong-795,B1,Please lead the group through the gate if you have the key.,Right,
+right-wrong-796,B1,"Anna led the horse out of the field, and I shut the gate behind her.",Right,
+right-wrong-797,B1,Can you led us to the answer on the last page?,Wrong,“Lead” is the base form of the verb meaning to guide. Correct: Can you lead us to the answer on the last page?
+right-wrong-798,B1,"I can led you to the mirror, but the lights are off upstairs.",Wrong,"“Lead” is the base form of the verb meaning to guide. Correct: I can lead you to the mirror, but the lights are off upstairs."
+right-wrong-799,B1,The shopkeeper led me towards the rack of winter coats.,Right,
+right-wrong-800,B1,The map can led us back to the road if our first plan fails.,Wrong,“Lead” is the base form of the verb meaning to guide. Correct: The map can lead us back to the road if our first plan fails.
+right-wrong-801,B1,I kept my foot on the break with the keys still in my pocket.,Wrong,A “brake” is the part used to slow or stop a vehicle. Correct: I kept my foot on the brake with the keys still in my pocket.
+right-wrong-802,B1,"I put on the break, and my hat slid off the seat.",Wrong,"A “brake” is the part used to slow or stop a vehicle. Correct: I put on the brake, and my hat slid off the seat."
+right-wrong-803,B1,One hard pull could break the lever on the front brake.,Right,
+right-wrong-804,B1,"The door handle was loose, and I didn’t want to break it.",Right,
+right-wrong-805,B1,The whale didn’t break the surface until the boat moved away.,Right,
+right-wrong-806,B1,"We took a short brake by the gate, but the fox had already gone.",Wrong,"Here, “break” means to damage something or to take a short rest. Correct: We took a short break by the gate, but the fox had already gone."
+right-wrong-807,B1,Don’t brake the zip on your walking shoe.,Wrong,"Here, “break” means to damage something or to take a short rest. Correct: Don’t break the zip on your walking shoe."
+right-wrong-808,B1,"The gardener called for a brake, so I put the seed tray down.",Wrong,"Here, “break” means to damage something or to take a short rest. Correct: The gardener called for a break, so I put the seed tray down."
+right-wrong-809,B1,The doctor put on the brake at the end of our lane.,Right,
+right-wrong-810,B1,We had to replace the brake after the bus reached the station.,Right,
+right-wrong-811,B1,The towers of the castle stands high above the town.,Wrong,Use “stand” so the verb agrees with its subject. Correct: The towers of the castle stand high above the town.
+right-wrong-812,B1,"Our plan depends on the ferry, but the two boats are out of service.",Right,
+right-wrong-813,B1,The hat with the red ribbon belongs to Asha.,Right,
+right-wrong-814,B1,"The strings on this guitar feels loose, but the sound is surprisingly clear.",Wrong,"Use “feel” so the verb agrees with its subject. Correct: The strings on this guitar feel loose, but the sound is surprisingly clear."
+right-wrong-815,B1,I’m borrowing the book because the last two chapters looks useful.,Wrong,Use “look” so the verb agrees with its subject. Correct: I’m borrowing the book because the last two chapters look useful.
+right-wrong-816,B1,"The top shelf need another bracket, and we have one in the shed.",Wrong,"Use “needs” so the verb agrees with its subject. Correct: The top shelf needs another bracket, and we have one in the shed."
+right-wrong-817,B1,The scientist with the blue glasses work in the room by the stairs.,Wrong,Use “works” so the verb agrees with its subject. Correct: The scientist with the blue glasses works in the room by the stairs.
+right-wrong-818,B1,"One of these gloves are mine, but the other one belongs to Jo.",Wrong,"Use “is” so the verb agrees with its subject. Correct: One of these gloves is mine, but the other one belongs to Jo."
+right-wrong-819,B1,The basket of apples smells sweet.,Right,
+right-wrong-820,B1,"When the hospital opens its main entrance, the side doors is usually still locked.",Wrong,"Use “are” so the verb agrees with its subject. Correct: When the hospital opens its main entrance, the side doors are usually still locked."
+right-wrong-821,B1,Both promises sound reasonable to me.,Right,
+right-wrong-822,B1,"The mirror hangs on the wall, but the two pictures stand on the shelf.",Right,
+right-wrong-823,B1,Does the bicycle with the blue seat belong to you?,Right,
+right-wrong-824,B1,"The legs of the table needs sanding, so I’ll do them first.",Wrong,"Use “need” so the verb agrees with its subject. Correct: The legs of the table need sanding, so I’ll do them first."
+right-wrong-825,B1,We need to take the tractor back inside because the tyres are too wide for this track.,Right,
+right-wrong-826,B1,"One mistake costs a point, but two cost us the round.",Right,
+right-wrong-827,B1,The window above the stairs don’t open all the way.,Wrong,Use “doesn’t” so the verb agrees with its subject. Correct: The window above the stairs doesn’t open all the way.
+right-wrong-828,B1,"The stones along the path fit together, but the last one sticks out.",Right,
+right-wrong-829,B1,The two handles on my bag feels weak after the trip.,Wrong,Use “feel” so the verb agrees with its subject. Correct: The two handles on my bag feel weak after the trip.
+right-wrong-830,B1,The farmer usually brings the cows in when the evenings gets cold.,Wrong,Use “get” so the verb agrees with its subject. Correct: The farmer usually brings the cows in when the evenings get cold.
+right-wrong-831,B1,The answers on the other side of this sheet looks the same.,Wrong,Use “look” so the verb agrees with its subject. Correct: The answers on the other side of this sheet look the same.
+right-wrong-832,B1,"The whale near the rocks have a mark on its back, and the others have dark fins.",Wrong,"Use “has” so the verb agrees with its subject. Correct: The whale near the rocks has a mark on its back, and the others have dark fins."
+right-wrong-833,B1,One of these bicycles needs a new front wheel.,Right,
+right-wrong-834,B1,"The stalls at the market closes at six, but the café stays open a little longer.",Wrong,"Use “close” so the verb agrees with its subject. Correct: The stalls at the market close at six, but the café stays open a little longer."
+right-wrong-835,B1,The flowers grow well where the soil stays damp.,Right,
+right-wrong-836,B1,"The train leaves at ten, but its doors close a minute early.",Right,
+right-wrong-837,B1,A visitor from the local school wants to speak to you.,Right,
+right-wrong-838,B1,"The paths up the mountain starts in different places, but both finish here.",Wrong,"Use “start” so the verb agrees with its subject. Correct: The paths up the mountain start in different places, but both finish here."
+right-wrong-839,B1,Both entrances to the castle was closed this morning.,Wrong,Use “were” so the verb agrees with its subject. Correct: Both entrances to the castle were closed this morning.
+right-wrong-840,B1,I’ll send you a jar of honey if the bees make enough this summer.,Right,
+right-wrong-841,B1,My answer includes both points from the notes.,Right,
+right-wrong-842,B1,"The rabbits in the small pen eats first, and the others have to wait.",Wrong,"Use “eat” so the verb agrees with its subject. Correct: The rabbits in the small pen eat first, and the others have to wait."
+right-wrong-843,B1,The hospital near the river takes patients from both towns.,Right,
+right-wrong-844,B1,"My coat and scarf was in the cupboard, but my gloves were missing.",Wrong,"Use “were” so the verb agrees with its subject. Correct: My coat and scarf were in the cupboard, but my gloves were missing."
+right-wrong-845,B1,The newspaper arrives early on days when the delivery van leaves on time.,Right,
+right-wrong-846,B1,"Your hats both fit, but the blue one suits you better.",Right,
+right-wrong-847,B1,The signs outside the station shows the wrong opening times.,Wrong,Use “show” so the verb agrees with its subject. Correct: The signs outside the station show the wrong opening times.
+right-wrong-848,B1,"This clock loses a minute a day, but the other two keep good time.",Right,
+right-wrong-849,B1,The letter from the tenants were on the desk this morning.,Wrong,Use “was” so the verb agrees with its subject. Correct: The letter from the tenants was on the desk this morning.
+right-wrong-850,B1,I buy the milk from a shop that opens before seven.,Right,
+right-wrong-851,B1,All the mistakes on this page comes from the first paragraph.,Wrong,Use “come” so the verb agrees with its subject. Correct: All the mistakes on this page come from the first paragraph.
+right-wrong-852,B1,"The front brake works, but the back pads are worn.",Right,
+right-wrong-853,B1,The leaves at the top of the tree is already turning yellow.,Wrong,Use “are” so the verb agrees with its subject. Correct: The leaves at the top of the tree are already turning yellow.
+right-wrong-854,B1,"The engines need more fuel, but there’s only one tank left.",Right,
+right-wrong-855,B1,The owl leaves the barn as soon as the mice come out.,Right,
+right-wrong-856,B1,"My pockets has holes in them, so I keep my keys in a bag.",Wrong,"Use “have” so the verb agrees with its subject. Correct: My pockets have holes in them, so I keep my keys in a bag."
+right-wrong-857,B1,Each of these books belong to the library.,Wrong,Use “belongs” so the verb agrees with its subject. Correct: Each of these books belongs to the library.
+right-wrong-858,B1,"The bridge has two lanes, but only the left one is open.",Right,
+right-wrong-859,B1,The lamps in the hall needs new bulbs.,Wrong,Use “need” so the verb agrees with its subject. Correct: The lamps in the hall need new bulbs.
+right-wrong-860,B1,You’ll find the hammer in a drawer that sticks in wet weather.,Right,
+right-wrong-861,B1,Did you took this photograph from the top of the hill?,Wrong,"Use the base form “take” after “do”, “does” or “did”. Correct: Did you take this photograph from the top of the hill?"
+right-wrong-862,B1,"Do you want honey in your tea, or should I leave it plain?",Right,
+right-wrong-863,B1,Did the book arrive in the post this morning?,Right,
+right-wrong-864,B1,"I didn’t found any bread at the market, but the shop had some.",Wrong,"Use the base form “find” after “do”, “does” or “did”. Correct: I didn’t find any bread at the market, but the shop had some."
+right-wrong-865,B1,Did you fed the cat before you left for work?,Wrong,"Use the base form “feed” after “do”, “does” or “did”. Correct: Did you feed the cat before you left for work?"
+right-wrong-866,B1,"I didn’t saw the stone, but I heard it hit the window.",Wrong,"Use the base form “see” after “do”, “does” or “did”. Correct: I didn’t see the stone, but I heard it hit the window."
+right-wrong-867,B1,Does this shelf holds more than ten books?,Wrong,"Use the base form “hold” after “do”, “does” or “did”. Correct: Does this shelf hold more than ten books?"
+right-wrong-868,B1,"The tractor didn’t start, so we checked the battery.",Right,
+right-wrong-869,B1,Did your teacher explain the first question at the end of class?,Right,
+right-wrong-870,B1,We didn’t notice the hole in the bag until the apples started falling out.,Right,
+right-wrong-871,B1,You should writes your idea at the top of the page.,Wrong,"After a modal verb, use the base form “write” without “to”. Correct: You should write your idea at the top of the page."
+right-wrong-872,B1,"We could make cheese on toast, but there’s no bread left.",Right,
+right-wrong-873,B1,You can press the green button on the side of the machine.,Right,
+right-wrong-874,B1,"Could you closed the door, or shall I come down and do it?",Wrong,"After a modal verb, use the base form “close” without “to”. Correct: Could you close the door, or shall I come down and do it?"
+right-wrong-875,B1,We’ll walk down to the river if the path is dry.,Right,
+right-wrong-876,B1,"We might to buy some cheese, but we don’t need a whole block.",Wrong,"After a modal verb, use the base form “buy” without “to”. Correct: We might buy some cheese, but we don’t need a whole block."
+right-wrong-877,B1,You must makes a decision by the end of the day.,Wrong,"After a modal verb, use the base form “make” without “to”. Correct: You must make a decision by the end of the day."
+right-wrong-878,B1,"I could picked a few apples for lunch, and Dad could make a pie.",Wrong,"After a modal verb, use the base form “pick” without “to”. Correct: I could pick a few apples for lunch, and Dad could make a pie."
+right-wrong-879,B1,We should not moves the bench under that tree.,Wrong,"After a modal verb, use the base form “move” without “to”. Correct: We should not move the bench under that tree."
+right-wrong-880,B1,Can you bring me the leaf you found on the path?,Right,
+right-wrong-881,B1,Could you to hold the camera more steadily this time?,Wrong,"After a modal verb, use the base form “hold” without “to”. Correct: Could you hold the camera more steadily this time?"
+right-wrong-882,B1,"You can tie the rope to this post, or I can get a longer one.",Right,
+right-wrong-883,B1,May I see your ticket for the afternoon show?,Right,
+right-wrong-884,B1,"We can take the boat, but we’ll need to leave quite soon.",Right,
+right-wrong-885,B1,"If you stand still, you might see the duck come out of the reeds.",Right,
+right-wrong-886,B1,"You should wears a scarf, or you might get cold on the way home.",Wrong,"After a modal verb, use the base form “wear” without “to”. Correct: You should wear a scarf, or you might get cold on the way home."
+right-wrong-887,B1,Can you heard the aeroplane from inside the house?,Wrong,"After a modal verb, use the base form “hear” without “to”. Correct: Can you hear the aeroplane from inside the house?"
+right-wrong-888,B1,"We could drew the whole leaf, but the small lines are hard to see.",Wrong,"After a modal verb, use the base form “draw” without “to”. Correct: We could draw the whole leaf, but the small lines are hard to see."
+right-wrong-889,B1,You must say your name clearly to the actor at the door.,Right,
+right-wrong-890,B1,We can visit the castle when the road opens again.,Right,
+right-wrong-891,B1,I forgot to called the doctor this morning.,Wrong,Use the base form “call” after the infinitive marker “to”. Correct: I forgot to call the doctor this morning.
+right-wrong-892,B1,"I tried to taking a picture of the cloud, but the sun was in my eyes.",Wrong,"Use the base form “take” after the infinitive marker “to”. Correct: I tried to take a picture of the cloud, but the sun was in my eyes."
+right-wrong-893,B1,I promised meet Maya at the beach at noon.,Wrong,This verb is followed by the infinitive “to meet”. Correct: I promised to meet Maya at the beach at noon.
+right-wrong-894,B1,"I need to finds my umbrella, but it isn’t by the door.",Wrong,"Use the base form “find” after the infinitive marker “to”. Correct: I need to find my umbrella, but it isn’t by the door."
+right-wrong-895,B1,We stopped to look at a flower that was growing out of the wall.,Right,
+right-wrong-896,B1,"I went outside to see the cloud, but it had already moved away.",Right,
+right-wrong-897,B1,We need to buy a piece of rope for the garden gate.,Right,
+right-wrong-898,B1,"I offered to chop the onion, and Jo handed me a sharp knife.",Right,
+right-wrong-899,B1,I went to the bakery to buy bread for the picnic.,Right,
+right-wrong-900,B1,I promised bring the newspaper when I came back from town.,Wrong,This verb is followed by the infinitive “to bring”. Correct: I promised to bring the newspaper when I came back from town.
+right-wrong-901,B1,I tried to corrected the mistake with a clean pencil.,Wrong,Use the base form “correct” after the infinitive marker “to”. Correct: I tried to correct the mistake with a clean pencil.
+right-wrong-902,B1,"I forgot buy another egg, so I changed the recipe.",Wrong,"This verb is followed by the infinitive “to buy”. Correct: I forgot to buy another egg, so I changed the recipe."
+right-wrong-903,B1,I went downstairs to heat the soup for lunch.,Right,
+right-wrong-904,B1,"We decided to break the journey in Leeds, but the hotel was full.",Right,
+right-wrong-905,B1,I offered to helping at the market after my shift ended.,Wrong,Use the base form “help” after the infinitive marker “to”. Correct: I offered to help at the market after my shift ended.
+right-wrong-906,B1,"I need to collect my bag, but the hall is already locked.",Right,
+right-wrong-907,B1,We went to the hospital to visit Gran after lunch.,Right,
+right-wrong-908,B1,"I came down to greet the visitor, but she had already gone.",Right,
+right-wrong-909,B1,The actor hopes get home in time for dinner.,Wrong,This verb is followed by the infinitive “to get”. Correct: The actor hopes to get home in time for dinner.
+right-wrong-910,B1,We agreed to asking our teacher once the class had finished.,Wrong,Use the base form “ask” after the infinitive marker “to”. Correct: We agreed to ask our teacher once the class had finished.
+right-wrong-911,B1,I enjoy walking the dog along the river in the evening.,Right,
+right-wrong-912,B1,"I remember putting the key on this shelf, but it isn’t there now.",Right,
+right-wrong-913,B1,Would you mind moving your bicycle away from the door?,Right,
+right-wrong-914,B1,"I regret making that mistake, but I can fix it this afternoon.",Right,
+right-wrong-915,B1,I miss to walk on the beach after the visitors have gone.,Wrong,Use the -ing form “walking” after the first verb or verb phrase here. Correct: I miss walking on the beach after the visitors have gone.
+right-wrong-916,B1,"We considered to follow the whale, but the boat stayed close to shore.",Wrong,"Use the -ing form “following” after the first verb or verb phrase here. Correct: We considered following the whale, but the boat stayed close to shore."
+right-wrong-917,B1,I prefer to bake the potato in its skin.,Right,
+right-wrong-918,B1,"I offered to move the chair, and the caretaker brought a trolley.",Right,
+right-wrong-919,B1,I kept to drop the blanket on the walk home.,Wrong,Use the -ing form “dropping” after the first verb or verb phrase here. Correct: I kept dropping the blanket on the walk home.
+right-wrong-920,B1,We discussed to open the factory on Sunday after the staff asked for a weekend tour.,Wrong,Use the -ing form “opening” after the first verb or verb phrase here. Correct: We discussed opening the factory on Sunday after the staff asked for a weekend tour.
+right-wrong-921,B1,I finished to slice the bread for our sandwiches.,Wrong,Use the -ing form “slicing” after the first verb or verb phrase here. Correct: I finished slicing the bread for our sandwiches.
+right-wrong-922,B1,"I don’t mind to make the cake, but I’ll need some help with the oven.",Wrong,"Use the -ing form “making” after the first verb or verb phrase here. Correct: I don’t mind making the cake, but I’ll need some help with the oven."
+right-wrong-923,B1,I suggest booking a ticket for the earlier train.,Right,
+right-wrong-924,B1,"Dad kept to rock the boat, so I asked him to sit still.",Wrong,"Use the -ing form “rocking” after the first verb or verb phrase here. Correct: Dad kept rocking the boat, so I asked him to sit still."
+right-wrong-925,B1,I put off to call the school until I had the correct date.,Wrong,Use the -ing form “calling” after the first verb or verb phrase here. Correct: I put off calling the school until I had the correct date.
+right-wrong-926,B1,"Maya enjoyed drawing the butterfly, and I liked mixing the colours.",Right,
+right-wrong-927,B1,I avoided walking beside the river in heavy rain.,Right,
+right-wrong-928,B1,"The actor finished to read her lines, and we took a break.",Wrong,"Use the -ing form “reading” after the first verb or verb phrase here. Correct: The actor finished reading her lines, and we took a break."
+right-wrong-929,B1,I suggested to ask the driver about the route.,Wrong,Use the -ing form “asking” after the first verb or verb phrase here. Correct: I suggested asking the driver about the route.
+right-wrong-930,B1,I remember wearing that scarf on the day we moved house.,Right,
+right-wrong-931,B1,We saw the mountain from the hotel window at sunrise.,Right,
+right-wrong-932,B1,"The engine made a sharp noise, and then it stopped.",Right,
+right-wrong-933,B1,Maya finded her other shoe under the bed yesterday.,Wrong,The correct past-tense form here is “found”. Correct: Maya found her other shoe under the bed yesterday.
+right-wrong-934,B1,"The potato fell off the plate, but I caught it in my hand.",Right,
+right-wrong-935,B1,We goed back to the station after we missed the train.,Wrong,The correct past-tense form here is “went”. Correct: We went back to the station after we missed the train.
+right-wrong-936,B1,"I losed my bag on the bus, but the driver found it later.",Wrong,"The correct past-tense form here is “lost”. Correct: I lost my bag on the bus, but the driver found it later."
+right-wrong-937,B1,I forgetted the key on my way out this morning.,Wrong,The correct past-tense form here is “forgot”. Correct: I forgot the key on my way out this morning.
+right-wrong-938,B1,"She readed the question, and I wrote down my answer.",Wrong,"The correct past-tense form here is “read”. Correct: She read the question, and I wrote down my answer."
+right-wrong-939,B1,I met our visitor by the entrance just before noon.,Right,
+right-wrong-940,B1,The rope snapped because I pulled too hard on it.,Right,
+right-wrong-941,B1,The doctor patient explained the next step to me.,Wrong,Use the adverb “patiently” to describe how the action happens. Correct: The doctor patiently explained the next step to me.
+right-wrong-942,B1,"It was a practical idea, but we needed more time.",Right,
+right-wrong-943,B1,The rabbit quiet slipped through a hole in the hedge.,Wrong,Use the adverb “quietly” to describe how the action happens. Correct: The rabbit quietly slipped through a hole in the hedge.
+right-wrong-944,B1,"The aeroplane landed smoothly, and we were at the gate a few minutes later.",Right,
+right-wrong-945,B1,I careful checked the board before I left the station.,Wrong,Use the adverb “carefully” to describe how the action happens. Correct: I carefully checked the board before I left the station.
+right-wrong-946,B1,"The wind blew fierce across the mountain, so we turned back.",Wrong,"Use the adverb “fiercely” to describe how the action happens. Correct: The wind blew fiercely across the mountain, so we turned back."
+right-wrong-947,B1,The library was unusually busy in the middle of the afternoon.,Right,
+right-wrong-948,B1,"Our neighbour kind offered to help, but we had almost finished.",Wrong,"Use the adverb “kindly” to describe how the action happens. Correct: Our neighbour kindly offered to help, but we had almost finished."
+right-wrong-949,B1,Her answer was clear and easy to follow.,Right,
+right-wrong-950,B1,I quick corrected the mistake after Jo pointed it out.,Wrong,Use the adverb “quickly” to describe how the action happens. Correct: I quickly corrected the mistake after Jo pointed it out.
+right-wrong-951,B1,The cheese tasted sharp with the sweet fruit.,Right,
+right-wrong-952,B1,"The egg looked strangely, so we used another one.",Wrong,"Use the adjective “strange” after “look” to describe the thing itself. Correct: The egg looked strange, so we used another one."
+right-wrong-953,B1,The station was almost empty at the end of the evening.,Right,
+right-wrong-954,B1,"The school bell rang loudly, and the children ran outside.",Right,
+right-wrong-955,B1,I shut the window careful while the bee was still outside.,Wrong,Use the adverb “carefully” to describe how the action happens. Correct: I shut the window carefully while the bee was still outside.
+right-wrong-956,B1,"The cat climbed easily onto the wall, but the dog couldn’t follow.",Right,
+right-wrong-957,B1,The flower smelled sweet in the warm room.,Right,
+right-wrong-958,B1,"The farmer slow closed the gate, and the sheep moved back.",Wrong,"Use the adverb “slowly” to describe how the action happens. Correct: The farmer slowly closed the gate, and the sheep moved back."
+right-wrong-959,B1,We quick left the beach at the first sign of rain.,Wrong,Use the adverb “quickly” to describe how the action happens. Correct: We quickly left the beach at the first sign of rain.
+right-wrong-960,B1,We spoke softly because the museum guide was still talking.,Right,
+right-wrong-961,B1,I had a idea for the end of the story.,Wrong,Use “an” before a vowel sound. Correct: I had an idea for the end of the story.
+right-wrong-962,B1,"A leaf blew in through the window, and I picked it up.",Right,
+right-wrong-963,B1,Maya asked an teacher for help with the form.,Wrong,Use “a” before a consonant sound. Correct: Maya asked a teacher for help with the form.
+right-wrong-964,B1,"I brought blanket, but we left it in the car.",Wrong,"This singular countable noun needs an article. Use “a” here. Correct: I brought a blanket, but we left it in the car."
+right-wrong-965,B1,The farmer put out a bowl of water when the dog lay down by the gate.,Right,
+right-wrong-966,B1,"I tried an guitar in the shop, but the strings felt too stiff.",Wrong,"Use “a” before a consonant sound. Correct: I tried a guitar in the shop, but the strings felt too stiff."
+right-wrong-967,B1,I put a spoonful of honey in the cup.,Right,
+right-wrong-968,B1,"I opened the window at the back of the room, and the noise stopped.",Right,
+right-wrong-969,B1,I bought map from the shop by the river.,Wrong,This singular countable noun needs an article. Use “a” here. Correct: I bought a map from the shop by the river.
+right-wrong-970,B1,I wanted to speak to an teacher before I sent the form.,Wrong,Use “a” before a consonant sound. Correct: I wanted to speak to a teacher before I sent the form.
+right-wrong-971,B1,A scientist came to our class with a box of rocks.,Right,
+right-wrong-972,B1,"I have an secret, but I can’t tell you today.",Wrong,"Use “a” before a consonant sound. Correct: I have a secret, but I can’t tell you today."
+right-wrong-973,B1,There is a old hospital at the top of the hill.,Wrong,Use “an” before a vowel sound. Correct: There is an old hospital at the top of the hill.
+right-wrong-974,B1,"The picture brought back an happy memory, and I showed it to my sister.",Wrong,"Use “a” before a consonant sound. Correct: The picture brought back a happy memory, and I showed it to my sister."
+right-wrong-975,B1,I took a photograph after butterfly landed on the wall.,Wrong,This singular countable noun needs an article. Use “a” here. Correct: I took a photograph after a butterfly landed on the wall.
+right-wrong-976,B1,"A bee got into the room, so I opened the back door.",Right,
+right-wrong-977,B1,The root of the plant grew through a hole in the pot.,Right,
+right-wrong-978,B1,"We heard a knock at the door, but nobody was on the step.",Right,
+right-wrong-979,B1,A shoe was lying in the middle of the path.,Right,
+right-wrong-980,B1,I borrowed a coat because the wind was getting colder.,Right,
+right-wrong-981,B1,How much tickets do we need for Saturday?,Wrong,Use “many” with plural countable nouns. Correct: How many tickets do we need for Saturday?
+right-wrong-982,B1,"There were much drivers waiting by the gate, so we parked farther down the road.",Wrong,"Use “many” with plural countable nouns. Correct: There were many drivers waiting by the gate, so we parked farther down the road."
+right-wrong-983,B1,I put a few seeds in each pot by the window.,Right,
+right-wrong-984,B1,"I let in a few air, but the window was hard to open.",Wrong,"Use “a little” with an uncountable noun here. Correct: I let in a little air, but the window was hard to open."
+right-wrong-985,B1,I bought the guitar because I still had a few money left after the trip.,Wrong,Use “a little” with an uncountable noun here. Correct: I bought the guitar because I still had a little money left after the trip.
+right-wrong-986,B1,"We needed a few help, so we asked our neighbour to hold the door.",Wrong,"Use “a little” with an uncountable noun here. Correct: We needed a little help, so we asked our neighbour to hold the door."
+right-wrong-987,B1,I have several letters to post this morning.,Right,
+right-wrong-988,B1,"There was very little space outside the hospital, so we parked round the corner.",Right,
+right-wrong-989,B1,I gave the horse some water after the ride.,Right,
+right-wrong-990,B1,I packed two pair of shoes because I was staying for a week.,Wrong,"When counting more than one, use the plural form. Correct: I packed two pairs of shoes because I was staying for a week."
+right-wrong-991,B1,There were a few foxes near the railway line last winter.,Right,
+right-wrong-992,B1,"One of the roots was very thick, but the rest were easy to pull up.",Right,
+right-wrong-993,B1,Would you like a piece of cake with your tea?,Right,
+right-wrong-994,B1,"I found three pencil, but only one had a sharp point.",Wrong,"When counting more than one, use the plural form. Correct: I found three pencils, but only one had a sharp point."
+right-wrong-995,B1,I bought an apple because I had only a few money left.,Wrong,Use “a little” with an uncountable noun here. Correct: I bought an apple because I had only a little money left.
+right-wrong-996,B1,"We found several fox tracks, but we didn’t see the animal.",Right,
+right-wrong-997,B1,I could see much bees near the flowers.,Wrong,Use “many” with plural countable nouns. Correct: I could see many bees near the flowers.
+right-wrong-998,B1,"We had two hammers, so we didn’t need to borrow one.",Right,
+right-wrong-999,B1,How many milk is left in the blue jug?,Wrong,Use “much” with an uncountable noun here. Correct: How much milk is left in the blue jug?
+right-wrong-1000,B1,I gave the horse a little water after we got back to the farm.,Right,
+right-wrong-1001,B1,Our youngest visitor was still in primary school.,Right,
+right-wrong-1002,B1,"The bus is cheaper than the train, but it takes nearly twice as long.",Right,
+right-wrong-1003,B1,The last question was more easier than the first one.,Wrong,Use the comparative “easier” on its own here. Correct: The last question was easier than the first one.
+right-wrong-1004,B1,"Our new neighbour is older than me, but she already knows more people on the street.",Right,
+right-wrong-1005,B1,I brought a more bigger bag because the small one wouldn’t close.,Wrong,Use the comparative “bigger” on its own here. Correct: I brought a bigger bag because the small one wouldn’t close.
+right-wrong-1006,B1,"It was the most strangest secret in the group, but I kept it to myself.",Wrong,"Use the superlative “strangest” with “the”. Correct: It was the strangest secret in the group, but I kept it to myself."
+right-wrong-1007,B1,Our new plan is much simpler than the one on the board.,Right,
+right-wrong-1008,B1,"This window is wider than the old one, so the room gets more light.",Right,
+right-wrong-1009,B1,This is the clearestest map in the guidebook.,Wrong,Use the superlative “clearest” with “the”. Correct: This is the clearest map in the guidebook.
+right-wrong-1010,B1,I used a more smaller key because the first one wouldn’t fit.,Wrong,Use the comparative “smaller” on its own here. Correct: I used a smaller key because the first one wouldn’t fit.
+right-wrong-1011,B1,Please leave her some honey in the jar on the table.,Right,
+right-wrong-1012,B1,"Jo asked me a question, and I gave her the short answer.",Right,
+right-wrong-1013,B1,The mechanic showed we the new engine in the workshop.,Wrong,Use the object pronoun “us” here. Correct: The mechanic showed us the new engine in the workshop.
+right-wrong-1014,B1,"She handed me the belt, but it was too long for me.",Right,
+right-wrong-1015,B1,Pass the rope to he when he reaches the top of the wall.,Wrong,Use the object pronoun “him” here. Correct: Pass the rope to him when he reaches the top of the wall.
+right-wrong-1016,B1,"Him changed the plan at the last minute, but the rest of us stayed put.",Wrong,"Use the subject pronoun “he” for the person doing the action. Correct: He changed the plan at the last minute, but the rest of us stayed put."
+right-wrong-1017,B1,The gardener asked I to check the root for damage.,Wrong,Use the object pronoun “me” here. Correct: The gardener asked me to check the root for damage.
+right-wrong-1018,B1,"Maya wanted to catch the early train, so I went with her.",Right,
+right-wrong-1019,B1,Please hand them the seed packet from the top shelf.,Right,
+right-wrong-1020,B1,I showed Jo and she my idea after the meeting ended.,Wrong,Use the object pronoun “her” here. Correct: I showed Jo and her my idea after the meeting ended.
+right-wrong-1021,B1,I left Amirs hat beside the till in the café.,Wrong,Add an apostrophe and “s” to the singular owner: “Amir’s”. Correct: I left Amir’s hat beside the till in the café.
+right-wrong-1022,B1,"Dad’s newspaper was still on the table, so I took it out to him.",Right,
+right-wrong-1023,B1,The shopkeeper’s shelf was full of jars without labels.,Right,
+right-wrong-1024,B1,"I used some of Joels cheese, but I left him enough for lunch.",Wrong,"Add an apostrophe and “s” to the singular owner: “Joel’s”. Correct: I used some of Joel’s cheese, but I left him enough for lunch."
+right-wrong-1025,B1,I looked at the scientist’s notes while she changed the slide.,Right,
+right-wrong-1026,B1,"The drivers phone rang, but he left it in his bag.",Wrong,"Add an apostrophe and “s” to the singular owner: “driver’s”. Correct: The driver’s phone rang, but he left it in his bag."
+right-wrong-1027,B1,The plant’s last leaf fell onto the windowsill.,Right,
+right-wrong-1028,B1,"Mayas honey was in the blue jar, so I left it alone.",Wrong,"Add an apostrophe and “s” to the singular owner: “Maya’s”. Correct: Maya’s honey was in the blue jar, so I left it alone."
+right-wrong-1029,B1,We stood by the bridge’s stone wall at the end of the tour.,Right,
+right-wrong-1030,B1,I held the drivers bag while he opened the boot.,Wrong,Add an apostrophe and “s” to the singular owner: “driver’s”. Correct: I held the driver’s bag while he opened the boot.
+right-wrong-1031,B1,I tightened the bicycles back wheel before the trip.,Wrong,Add an apostrophe and “s” to the singular owner: “bicycle’s”. Correct: I tightened the bicycle’s back wheel before the trip.
+right-wrong-1032,B1,"The lamp’s shade was torn, so I turned that side towards the wall.",Right,
+right-wrong-1033,B1,I borrowed Ninas umbrella from the stand by the entrance.,Wrong,Add an apostrophe and “s” to the singular owner: “Nina’s”. Correct: I borrowed Nina’s umbrella from the stand by the entrance.
+right-wrong-1034,B1,"I found Leos hat in the hall, but the gloves were still missing.",Wrong,"Add an apostrophe and “s” to the singular owner: “Leo’s”. Correct: I found Leo’s hat in the hall, but the gloves were still missing."
+right-wrong-1035,B1,I cleaned the car’s mirror after mud splashed onto it.,Right,
+right-wrong-1036,B1,"The farmer’s gate was open, but the cows stayed in the field.",Right,
+right-wrong-1037,B1,Asha’s table was just large enough for the four of us.,Right,
+right-wrong-1038,B1,"The sheds door was locked, so I left the tools outside.",Wrong,"Add an apostrophe and “s” to the singular owner: “shed’s”. Correct: The shed’s door was locked, so I left the tools outside."
+right-wrong-1039,B1,We left the museums guidebook in the café.,Wrong,Add an apostrophe and “s” to the singular owner: “museum’s”. Correct: We left the museum’s guidebook in the café.
+right-wrong-1040,B1,The child held her mother’s hand as they crossed the road.,Right,
+right-wrong-1041,B1,I placed the apple beside my sister’s lunch.,Right,
+right-wrong-1042,B1,"The car’s engine stalled, but we managed to push it to the side.",Right,
+right-wrong-1043,B1,Lucys scarf was hanging over the back of a chair.,Wrong,Add an apostrophe and “s” to the singular owner: “Lucy’s”. Correct: Lucy’s scarf was hanging over the back of a chair.
+right-wrong-1044,B1,"The driver’s key was on the table, so I took it out to the van.",Right,
+right-wrong-1045,B1,I dusted Evas shelf while she packed the books.,Wrong,Add an apostrophe and “s” to the singular owner: “Eva’s”. Correct: I dusted Eva’s shelf while she packed the books.
+right-wrong-1046,B1,"The cats bowl was empty, so I added a little more food.",Wrong,"Add an apostrophe and “s” to the singular owner: “cat’s”. Correct: The cat’s bowl was empty, so I added a little more food."
+right-wrong-1047,B1,I didn’t tell anyone Bens secret during the trip.,Wrong,Add an apostrophe and “s” to the singular owner: “Ben’s”. Correct: I didn’t tell anyone Ben’s secret during the trip.
+right-wrong-1048,B1,"The bicycle’s back wheel was bent, but I managed to get home.",Right,
+right-wrong-1049,B1,I wrote down our teacher’s question at the end of the lesson.,Right,
+right-wrong-1050,B1,We waited beside the castles gate until it opened.,Wrong,Add an apostrophe and “s” to the singular owner: “castle’s”. Correct: We waited beside the castle’s gate until it opened.
+right-wrong-1051,B1,The boat’s rope had come loose from the post.,Right,
+right-wrong-1052,B1,"The lamps switch had broken, so I unplugged it and used another lamp.",Wrong,"Add an apostrophe and “s” to the singular owner: “lamp’s”. Correct: The lamp’s switch had broken, so I unplugged it and used another lamp."
+right-wrong-1053,B1,The schools main gate was closed during the holidays.,Wrong,Add an apostrophe and “s” to the singular owner: “school’s”. Correct: The school’s main gate was closed during the holidays.
+right-wrong-1054,B1,"Our neighbour’s dog got through the fence, and I took it back to her.",Right,
+right-wrong-1055,B1,I found Ellas glove while I was tidying the hall.,Wrong,Add an apostrophe and “s” to the singular owner: “Ella’s”. Correct: I found Ella’s glove while I was tidying the hall.
+right-wrong-1056,B1,"The chef’s apron was still clean, but her shoes were covered in flour.",Right,
+right-wrong-1057,B1,I put Ravis ticket in the front of the folder.,Wrong,Add an apostrophe and “s” to the singular owner: “Ravi’s”. Correct: I put Ravi’s ticket in the front of the folder.
+right-wrong-1058,B1,"Noras pocket had a hole in it, so I held her keys.",Wrong,"Add an apostrophe and “s” to the singular owner: “Nora’s”. Correct: Nora’s pocket had a hole in it, so I held her keys."
+right-wrong-1059,B1,The coach’s boat has a bright blue stripe along the side.,Right,
+right-wrong-1060,B1,I sharpened Lena’s pencil after the tip snapped.,Right,
+right-wrong-1061,B1,An owl sat in my neighbours’ tree all afternoon.,Right,
+right-wrong-1062,B1,"The two guides bags stayed in the library, and they came back for them after lunch.",Wrong,"For a plural owner ending in “s”, put the apostrophe after that “s”: “guides’”. Correct: The two guides’ bags stayed in the library, and they came back for them after lunch."
+right-wrong-1063,B1,Both riders horses needed water after the long ride.,Wrong,"For a plural owner ending in “s”, put the apostrophe after that “s”: “riders’”. Correct: Both riders’ horses needed water after the long ride."
+right-wrong-1064,B1,"The twins’ mirror was beside the window, but mine hung above the desk.",Right,
+right-wrong-1065,B1,I collected the pupils’ pencils after they finished the test.,Right,
+right-wrong-1066,B1,"Both boys pockets were full of stones, so I asked them to empty them.",Wrong,"For a plural owner ending in “s”, put the apostrophe after that “s”: “boys’”. Correct: Both boys’ pockets were full of stones, so I asked them to empty them."
+right-wrong-1067,B1,The two judges’ decision came at the end of the show.,Right,
+right-wrong-1068,B1,"The two farmers dogs chased the fox, but it slipped under the gate.",Wrong,"For a plural owner ending in “s”, put the apostrophe after that “s”: “farmers’”. Correct: The two farmers’ dogs chased the fox, but it slipped under the gate."
+right-wrong-1069,B1,The sisters’ memory of the trip was much clearer than mine.,Right,
+right-wrong-1070,B1,I waited by the door until both visitors bags had been checked.,Wrong,"For a plural owner ending in “s”, put the apostrophe after that “s”: “visitors’”. Correct: I waited by the door until both visitors’ bags had been checked."
+right-wrong-1071,B1,The two gardeners’ tools were under the tree.,Right,
+right-wrong-1072,B1,"The twins’ book was damaged, but the library repaired it for them.",Right,
+right-wrong-1073,B1,Both drivers windows were open on the hot afternoon.,Wrong,"For a plural owner ending in “s”, put the apostrophe after that “s”: “drivers’”. Correct: Both drivers’ windows were open on the hot afternoon."
+right-wrong-1074,B1,"The actors’ coats were on the rack, and one actor lent me hers.",Right,
+right-wrong-1075,B1,We hung both boys coats by the fire after they came in from the rain.,Wrong,"For a plural owner ending in “s”, put the apostrophe after that “s”: “boys’”. Correct: We hung both boys’ coats by the fire after they came in from the rain."
+right-wrong-1076,B1,"The chefs’ knives were on the table, but their bowls were still in the cupboard.",Right,
+right-wrong-1077,B1,A fox ran between the two campers tents in the middle of the night.,Wrong,"For a plural owner ending in “s”, put the apostrophe after that “s”: “campers’”. Correct: A fox ran between the two campers’ tents in the middle of the night."
+right-wrong-1078,B1,"The pupils’ pencil cases were on the table, so I handed them out.",Right,
+right-wrong-1079,B1,I chopped both cooks onions for the soup.,Wrong,"For a plural owner ending in “s”, put the apostrophe after that “s”: “cooks’”. Correct: I chopped both cooks’ onions for the soup."
+right-wrong-1080,B1,The two neighbours gardens got more light after the tree came down.,Wrong,"For a plural owner ending in “s”, put the apostrophe after that “s”: “neighbours’”. Correct: The two neighbours’ gardens got more light after the tree came down."
+right-wrong-1081,B1,I left the childrens’ tickets on the kitchen table.,Wrong,"This plural doesn’t end in “s”, so add an apostrophe and “s”: “children’s”. Correct: I left the children’s tickets on the kitchen table."
+right-wrong-1082,B1,"The womens coats were missing two buttons, so I fetched a needle.",Wrong,"This plural doesn’t end in “s”, so add an apostrophe and “s”: “women’s”. Correct: The women’s coats were missing two buttons, so I fetched a needle."
+right-wrong-1083,B1,The men’s boat was tied to the far end of the dock.,Right,
+right-wrong-1084,B1,"The childrens shoes were still wet, so I laid them by the door.",Wrong,"This plural doesn’t end in “s”, so add an apostrophe and “s”: “children’s”. Correct: The children’s shoes were still wet, so I laid them by the door."
+right-wrong-1085,B1,I shut the children’s garden gate before the dog got out.,Right,
+right-wrong-1086,B1,"The men’s stone wall had a gap, so we put a board across it.",Right,
+right-wrong-1087,B1,A bee landed on the children’s picnic blanket.,Right,
+right-wrong-1088,B1,"The mens’ onion crop was small, but we bought a bag.",Wrong,"This plural doesn’t end in “s”, so add an apostrophe and “s”: “men’s”. Correct: The men’s onion crop was small, but we bought a bag."
+right-wrong-1089,B1,The childrens bike needed a new front wheel.,Wrong,"This plural doesn’t end in “s”, so add an apostrophe and “s”: “children’s”. Correct: The children’s bike needed a new front wheel."
+right-wrong-1090,B1,The men’s hens laid fewer eggs after the weather turned cold.,Right,
+right-wrong-1091,B1,Three horse’s stood in the shade at the far end of the field.,Wrong,An ordinary plural does not need an apostrophe. Correct: Three horses stood in the shade at the far end of the field.
+right-wrong-1092,B1,"Both beaches were busy, so we walked around the headland instead.",Right,
+right-wrong-1093,B1,I wrote down a few memories’ of the old house.,Wrong,An ordinary plural does not need an apostrophe. Correct: I wrote down a few memories of the old house.
+right-wrong-1094,B1,"Three rabbit’s ran across the yard, and the dog watched from the steps.",Wrong,"An ordinary plural does not need an apostrophe. Correct: Three rabbits ran across the yard, and the dog watched from the steps."
+right-wrong-1095,B1,We dropped both plans after we saw the price of the materials.,Right,
+right-wrong-1096,B1,"Two wheel’s came loose, but the cart stopped on the grass.",Wrong,"An ordinary plural does not need an apostrophe. Correct: Two wheels came loose, but the cart stopped on the grass."
+right-wrong-1097,B1,The shop repairs bicycles at the back of the building.,Right,
+right-wrong-1098,B1,"I opened two window’s, but the room was still hot.",Wrong,"An ordinary plural does not need an apostrophe. Correct: I opened two windows, but the room was still hot."
+right-wrong-1099,B1,The storm flooded three garden’s on our street.,Wrong,An ordinary plural does not need an apostrophe. Correct: The storm flooded three gardens on our street.
+right-wrong-1100,B1,The path dried quickly once the clouds cleared.,Right,
+right-wrong-1101,B1,We counted four butterflies near the hedge in the afternoon.,Right,
+right-wrong-1102,B1,"Two whales surfaced near the boat, and we watched them from the deck.",Right,
+right-wrong-1103,B1,These scarves are made from leftover wool.,Right,
+right-wrong-1104,B1,"There were three umbrellas by the door, but none belonged to me.",Right,
+right-wrong-1105,B1,Two hospital’s closed their doors after the new one opened.,Wrong,An ordinary plural does not need an apostrophe. Correct: Two hospitals closed their doors after the new one opened.
+right-wrong-1106,B1,"We saw three rabbits, but they disappeared into the hedge.",Right,
+right-wrong-1107,B1,I put both letters in the same envelope.,Right,
+right-wrong-1108,B1,"Several visitor’s arrived early, so I opened the hall.",Wrong,"An ordinary plural does not need an apostrophe. Correct: Several visitors arrived early, so I opened the hall."
+right-wrong-1109,B1,The shop had three guitar’s for sale in the window.,Wrong,An ordinary plural does not need an apostrophe. Correct: The shop had three guitars for sale in the window.
+right-wrong-1110,B1,I recognised both actor’s once they stepped into the light.,Wrong,An ordinary plural does not need an apostrophe. Correct: I recognised both actors once they stepped into the light.
+right-wrong-1111,B1,I’ve put the letter on your desk for tomorrow morning.,Right,
+right-wrong-1112,B1,"I couldnt get into the library, so I left the book in the return box.",Wrong,"In “couldn’t”, the apostrophe marks the missing letter or letters. Correct: I couldn’t get into the library, so I left the book in the return box."
+right-wrong-1113,B1,I cant draw the old town from memory.,Wrong,"In “can’t”, the apostrophe marks the missing letter or letters. Correct: I can’t draw the old town from memory."
+right-wrong-1114,B1,"The chef’s ready to start, but the kitchen isn’t open yet.",Right,
+right-wrong-1115,B1,I didnt press the button until the light turned green.,Wrong,"In “didn’t”, the apostrophe marks the missing letter or letters. Correct: I didn’t press the button until the light turned green."
+right-wrong-1116,B1,"We’ve got some rope, but it won’t reach the other side.",Right,
+right-wrong-1117,B1,The factory’s closed for repairs this week.,Right,
+right-wrong-1118,B1,"I havent found my blue glove, but I’ve got the black pair.",Wrong,"In “haven’t”, the apostrophe marks the missing letter or letters. Correct: I haven’t found my blue glove, but I’ve got the black pair."
+right-wrong-1119,B1,The dog’s back in its basket under the stairs.,Right,
+right-wrong-1120,B1,I wont make a promise unless I’m sure about the date.,Wrong,"In “won’t”, the apostrophe marks the missing letter or letters. Correct: I won’t make a promise unless I’m sure about the date."
+right-wrong-1121,B1,The clock isnt working properly this morning.,Wrong,"In “isn’t”, the apostrophe marks the missing letter or letters. Correct: The clock isn’t working properly this morning."
+right-wrong-1122,B1,"I’ll sew the button on tonight, and you can wear the coat tomorrow.",Right,
+right-wrong-1123,B1,I’m looking for an old newspaper from the week of the flood.,Right,
+right-wrong-1124,B1,"The shelf’s too high for me, so I’ll get a chair.",Right,
+right-wrong-1125,B1,We shouldnt go into the garden until the rain stops.,Wrong,"In “shouldn’t”, the apostrophe marks the missing letter or letters. Correct: We shouldn’t go into the garden until the rain stops."
+right-wrong-1126,B1,"The child’s asleep, but we’ll wake her before dinner.",Right,
+right-wrong-1127,B1,I havent planted the last seed yet.,Wrong,"In “haven’t”, the apostrophe marks the missing letter or letters. Correct: I haven’t planted the last seed yet."
+right-wrong-1128,B1,"That tree wont block the window, but it might shade the patio.",Wrong,"In “won’t”, the apostrophe marks the missing letter or letters. Correct: That tree won’t block the window, but it might shade the patio."
+right-wrong-1129,B1,You’ll find a chair at the end of the hall.,Right,
+right-wrong-1130,B1,I couldnt carry the cake because the box had split.,Wrong,"In “couldn’t”, the apostrophe marks the missing letter or letters. Correct: I couldn’t carry the cake because the box had split."
