@@ -6,7 +6,11 @@
   const key = 'aea:home-practice:v1';
   const subjects = window.AEA_SUBJECTS.homeSubjects.subjects;
   const subject = path => subjects.find(s => s.path === path);
-  const destination = s => new URL(s.area === 'maths' ? 'maths/number/index.html?from=en' : s.path, root);
+  const destination = s => {
+    const url=new URL(s.area === 'maths' ? 'maths/number/index.html?from=en' : s.path, root);
+    if(session?.scoringTrial) url.searchParams.set('scoring','trial');
+    return url;
+  };
   let session;
   try { session = JSON.parse(sessionStorage.getItem(key)); } catch {}
   const save = () => sessionStorage.setItem(key, JSON.stringify(session));
@@ -27,7 +31,9 @@
   function finish(){
     session.finished = true;
     save();
-    location.replace(home.href + '#practice-finished');
+    const url=new URL(home);
+    if(session.scoringTrial) url.searchParams.set('scoring','trial');
+    url.hash='practice-finished'; location.replace(url);
   }
   function deal(first){
     const pool = session.selected.filter(path => subject(path) && !session.unavailable.includes(path));
@@ -51,6 +57,7 @@
     if(!selected.length) return;
     session = {id:Date.now().toString(36), selected, round:0, bag:[], unavailable:[],
       current:null, finished:false, answers:0, correct:0, points:0, local:{}};
+    if(window.AEA_POINTS?.trial){ session.scoringTrial=true; session.rp=0; }
     deal(true);
   }
   function next(){ if(active()) deal(false); }
@@ -63,16 +70,17 @@
   function local(){
     return session.local[session.current] ||= {};
   }
-  function mark(ok, points){
+  function mark(ok, points, rp){
     if(!active()) return;
     session.answers++; session.correct += Number(ok); session.points += points;
+    if(rp!=null) session.rp=(session.rp||0)+rp;
     save();
   }
   function unavailableMessage(){
     return session.unavailable.length ? 'No questions available for this selection in ' +
       session.unavailable.map(path => subject(path).name).join(', ') + '.' : '';
   }
-  function controls(head, detail, timed=false){
+  function controls(head, detail, timed=false, onSkip){
     const label = head.querySelector('.g-eyebrow');
     const title = ['Main Game', subject(session.current).name, detail].filter(Boolean).join(' · ');
     const bar = document.createElement('div');
@@ -83,7 +91,7 @@
       bar.append(name);
     }
     const timer = document.createElement('span'); bar.append(timer);
-    for(const [text, action] of [['Skip', next], ['Finish', finish]]){
+    for(const [text, action] of [['Skip', ()=>{ onSkip?.(); next(); }], ['Finish', finish]]){
       const button = document.createElement('button');
       button.type = 'button'; button.className = 'btn'; button.textContent = text;
       button.onclick = () => { if(active()) action(); };
@@ -135,12 +143,14 @@
   }
   function result(){
     if(location.hash !== '#practice-finished' || !session?.finished) return null;
-    const score = session.answers ? session.correct+' of '+session.answers+' answers correct · '+session.points+' points' : 'No answers recorded';
+    const points=session.rp==null ? session.points+' points' : session.points+' GP · '+session.rp+' RP';
+    const score = session.answers ? session.correct+' of '+session.answers+' answers correct · '+points : 'No answers recorded';
     const message = [score,
       unavailableMessage()].filter(Boolean).join('. ');
     history.replaceState(history.state, '', location.pathname + location.search);
     sessionStorage.removeItem(key);
     return message;
   }
-  window.AEA_MIX = {start, active, next, unavailable, controls, local, save, mark, pickGame, retry, result};
+  window.AEA_MIX = {start, active, next, unavailable, controls, local, save, mark, pickGame, retry, result,
+    get score(){ return active() ? session : null; }};
 })();

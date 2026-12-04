@@ -21,6 +21,7 @@ const NEW_UI = !!(window.AEA_SHELL && window.AEA_SHELL.crumbs);
 // Generated games (Science, 3 Nov 2026): a page can load a module before this file that makes questions by rules from
 // data tables (en/engine/chem.js sets window.AEA_GEN). See GENERATED GAMES and SYLLABUS TOPICS below. Every other page: null.
 const GEN = window.AEA_GEN || null;
+const scoringTrial = SIDE==='en' && !GEN && window.AEA_POINTS?.trial;
 // Chinese side: instructions in ONE language at a time (26 Oct; teacher: both languages together "look super messy").
 // The English / 中文 switch next to the points bar (account.js) saves 'en' or 'zh' in aea:ui-lang and sets
 // <html data-ui="en|zh">; the CSS then hides the other language. Chinese is the default. The words being learned
@@ -452,6 +453,11 @@ const P = (function(){
     return {code, name:LEVEL_NAMES[code]||'', zh:LEVEL_ZH[code]||'', pct: b>=5 ? 100 : Math.round((r-b)*100), next: LEVEL_NAMES[LEVEL_CODES[b+1]]||'', nextZh: LEVEL_ZH[LEVEL_CODES[b+1]]||''}; };
   // opts.noRate (Learn the words): the answer moves the word on and earns points, but does not count towards the student's level
   const record = (game, item, ok, opts) => {
+    // Puzzles and arcade targets report directly here rather than through Stats.
+    if(scoringTrial?.visible && scoringTrial.supports(game)){
+      scoringTrial.record(game,Number(ok),1,false,opts?.variant);
+      return;
+    }
     try{
       data=load();
       // Must-know (8 Nov 2026) has a level of its own (MUST_LEVEL): its answers move that, not this topic's level
@@ -773,7 +779,41 @@ function Deck(items){   // items: a list, or a function giving the list (read ag
       const pos=Math.min(queue.length, 3+Math.floor(Math.random()*3)); queue.splice(pos,0,item); }
   };
 }
-function Stats(game){
+function trialSessionScore(){
+  return scoringTrial?.visible && (mix?.score || collection?.score);
+}
+function Stats(game,rule=game){
+  if(scoringTrial?.visible && scoringTrial.supports(rule)){
+    CUR_GAME=game;
+    const sessionScore=trialSessionScore();
+    const score=sessionScore || {answers:0,correct:0,points:0};
+    function draw(){
+      const el=document.getElementById('stats');
+      if(!el) return;
+      const correct=game==='match' && !sessionScore ? ['Sets of 3',score.correct] :
+        [game==='notes' && !sessionScore?'Notes correct':'Correct',score.correct,'/'+score.answers];
+      el.innerHTML=gStats(scoringTrial.unscored(rule) ? [correct] : [correct,['GP',score.points]]);
+    }
+    function submit(item, right, count, skip=false, variant, extraWrong=0){
+      const ok=!skip && right===count && !extraWrong;
+      if(game==='tf' && item.w) variant='word';
+      if(game==='gk' && (CFG.only==='quiz' || item.sharedKnowledge)) variant='shared';
+      const change=scoringTrial.record(rule,right,count,skip,variant,extraWrong);
+      if(!sessionScore){
+        score.answers+=count+extraWrong; score.correct+=right; score.points+=change.gp;
+      }
+      if(!ok && !skip) lastMiss={game,item};
+      collection?.mark?.(ok,change.gp,change.rp);
+      if(mix?.active()) mix.mark(ok,change.gp,change.rp);
+      draw();
+    }
+    function group(card,item,count){
+      const claim=singleSubmission(card,()=>submit(item,0,count,true));
+      return (right,extraWrong=0)=>{ if(claim()) submit(item,right,count,false,undefined,extraWrong); };
+    }
+    return {draw,group,hit:(item,right=1,count=1,variant)=>submit(item,right,count,false,variant),
+      miss:(item,right=0,count=1)=>submit(item,right,count),skip:item=>submit(item,0,1,true)};
+  }
   const s={answered:0,correct:0,streak:0,best:store.get('streak:'+game,0)}; CUR_GAME=game;
   s.hit=(item)=>{ if(qf) qf.n++; s.answered++; s.correct++; s.streak++; if(s.streak>s.best){ s.best=s.streak; store.set('streak:'+game,s.best);} s.draw(); P.record(game,item,true); drawLevelBox(); };
   s.miss=(item)=>{ if(qf) qf.n++; s.answered++; s.streak=0; s.draw(); P.record(game,item,false); lastMiss={game, item}; drawLevelBox(); };
@@ -1190,11 +1230,12 @@ function genColumns(){
 // "Your level: Advanced" in small type, then the level bar, which is also the line between the levels and the games
 function levelLine(){
   const t=P.topic(), n=t?t.n:0, zh=SIDE==='zh';   // the Chinese topic menus use it too (26 Oct), with the Chinese added
+  const readingPoints=scoringTrial?.readingHtml() || '';
   if(n<P.CAL){ const left=P.CAL-n;
-    return `<div class="lvl-line"><p class="lvl-k">${T('Your level','你的水平')}: <span class="lvl-now">${T('finding it','正在评估')}</span> <span class="lvl-more">(${T(`${left} more answer${left===1?'':'s'}`, `还需 ${left} 题`)})</span></p>
+    return `<div class="lvl-line"><p class="lvl-k">${T('Your level','你的水平')}: <span class="lvl-now">${T('finding it','正在评估')}</span> <span class="lvl-more">(${T(`${left} more answer${left===1?'':'s'}`, `还需 ${left} 题`)})</span>${readingPoints}</p>
       <span class="lvl-bar lvl-divider" role="img" aria-label="Finding your level: ${n} of ${P.CAL} answers"><i style="width:${n*100/P.CAL}%"></i></span></div>`; }
   const L=P.label(t.r), tip=L.next?`${L.pct}% of the way to ${L.next}`:'Top level';
-  return `<div class="lvl-line"><p class="lvl-k">${T('Your level','你的水平')}: <span class="lvl-now">${zh&&L.zh ? T(esc(L.name), L.zh) : esc(L.name)}</span></p>
+  return `<div class="lvl-line"><p class="lvl-k">${T('Your level','你的水平')}: <span class="lvl-now">${zh&&L.zh ? T(esc(L.name), L.zh) : esc(L.name)}</span>${readingPoints}</p>
     <span class="lvl-bar lvl-divider" role="img" aria-label="${esc(tip)}" title="${esc(tip)}"><i style="width:${L.pct}%"></i></span></div>`;
 }
 // One game on a menu: its name, what it is, and the student's best streak (greyed when the level has too few items)
@@ -1298,8 +1339,9 @@ function gameLayout(game, note, o){
 }
 function sidePanel(game){
   const keys=keysFor(game.key), free=!inCircuit && !classRun;
+  const roundTitle=trialSessionScore() ? 'This session' : isArcade(game) || ['wordsearch','zhwordsearch','crossword','zhcrossword'].includes(game.key) ? T('This game','本局') : T('This round','本轮');
   return `<aside class="g-side" aria-label="${TX('About this game','关于这个游戏')}">
-    <section class="g-box g-round" aria-labelledby="gRoundH"><h2 id="gRoundH">${isArcade(game) || ['wordsearch','zhwordsearch','crossword','zhcrossword'].includes(game.key) ? T('This game','本局') : T('This round','本轮')}</h2><dl class="g-stats" id="stats"></dl></section>
+    <section class="g-box g-round" aria-labelledby="gRoundH"><h2 id="gRoundH">${roundTitle}</h2><dl class="g-stats" id="stats"></dl></section>
     <section class="g-box g-tools" id="gTools" aria-label="${TX('Settings','设置')}" hidden></section>
     ${LEVELS.length ? `<section class="g-box g-level" id="gLevelBox" aria-labelledby="gLevelH">${levelBoxInner()}</section>` : ''}
     ${keys ? `<section class="g-box g-keys" aria-labelledby="gKeysH"><h2 id="gKeysH">${T('Keys','按键')}</h2><ul>${keys.map(([k,t])=>`<li><kbd>${keyT(k)}</kbd> ${keyT(t)}</li>`).join('')}</ul></section>` : ''}
@@ -1318,8 +1360,8 @@ function levelBoxInner(){
     cap=zh ? T(`Your level: ${esc(L.name)}${L.next?` · ${L.pct}% of the way to ${esc(L.next)}`:''}`, `你的水平：${L.zh||esc(L.name)}${L.next?` · 距离下一级还有 ${100-L.pct}%`:''}`)
       : `Your level: ${esc(L.name)}${L.next?` · ${L.pct}% of the way to ${esc(L.next)}`:''}`; }
   const lv=collection ? esc(collection.levelsLabel()) : b==null ? T('Every level','所有级别') : zh && LEVEL_ZH[LEVEL_CODES[b]] ? T(nameHtml(bandName(b)), LEVEL_ZH[LEVEL_CODES[b]]) : nameHtml(bandName(b));
-  return `<h2 id="gLevelH">${T('Playing at','当前级别')}</h2><p class="g-lvl"><span>${lv}</span>${free && !zh?`<a href="#">${T('Change','更改')}</a>`:''}</p>
-    <span class="g-bar" aria-hidden="true"><i style="width:${Math.round(bar)}%"></i></span><p class="g-cap">${cap}</p>`;
+  const heading=`<h2 id="gLevelH">${T('Playing at','当前级别')}</h2><p class="g-lvl"><span>${lv}</span>${free && !zh?`<a href="#">${T('Change','更改')}</a>`:''}</p>`;
+  return scoringTrial?.visible ? heading+scoringTrial.readingHtml() : heading+`<span class="g-bar" aria-hidden="true"><i style="width:${Math.round(bar)}%"></i></span><p class="g-cap">${cap}</p>`;
 }
 function drawLevelBox(){ if(!NEW_UI) return; const el=document.getElementById('gLevelBox'); if(el) el.innerHTML=levelBoxInner(); }
 // More in this subject: two more from the game's own column, then others, then an arcade game (four in all). Arcade games
@@ -1397,15 +1439,25 @@ function manualNext(card, next, label, ms){
 }
 const wordNote = w => w ? `<span class="wd"><b>${esc(w.w)}</b>${w.pos?` (${esc(w.pos)})`:''}: ${esc(w.def)}</span>` : '';
 
-function mcCard({instr, promptHtml, options, answer, onResult, optClass, cardClass}){
+// Submitting and skipping share one guard, including while the answer feedback is visible.
+function singleSubmission(card,onSkip){
+  let submitted=false;
+  function claim(){
+    if(submitted) return false;
+    submitted=true; return true;
+  }
+  if(onSkip) card.addEventListener('aea:skip-question',()=>{ if(claim()) onSkip(); },{once:true});
+  return claim;
+}
+function mcCard({instr, promptHtml, options, answer, onResult, onSkip, optClass, cardClass}){
   const opts = shuffle(options);
   const card = showCard(`<p class="instr">${instr}</p>${promptHtml}
     <div class="opts${optClass?' '+optClass:''}">${opts.map((o,i)=>`<button class="opt" data-v="${esc(o)}"><kbd>${i+1}</kbd><span>${esc(o)}</span></button>`).join('')}</div>
     <div class="fb"></div>`);
   if(cardClass) card.classList.add(cardClass);
-  const btns=[...card.querySelectorAll('.opt')]; let answered=false;
+  const btns=[...card.querySelectorAll('.opt')], claim=singleSubmission(card,onSkip);
   const choose = b => {
-    if(answered) return; answered=true;
+    if(!claim()) return;
     const ok=b.dataset.v===answer;
     btns.forEach(x=>{ x.disabled=true; if(x.dataset.v===answer) x.classList.add('ok'); else if(x===b) x.classList.add('no'); else x.classList.add('dim'); });
     onResult(ok, card, card.querySelector('.fb'));
@@ -1416,9 +1468,10 @@ function mcCard({instr, promptHtml, options, answer, onResult, optClass, cardCla
 const fbOk = (fb, html) => fb.innerHTML=`<div class="feedback ok"><span class="verdict">${T('Correct.','答对了！')}</span>${String(html||'').replace(/<span><\/span>/g,'')}</div>`;
 const fbNo = (fb, answer, html) => fb.innerHTML=`<div class="feedback no"><span class="verdict">${T(`Not quite.${answer?` The answer is ${esc(answer)}.`:''}`, `不对。${answer?`答案是 ${esc(answer)}。`:''}`)}</span>${String(html||'').replace(/<span><\/span>/g,'')}</div>`;
 // After an answer: right → move on by itself; wrong → explain, wait, and bring the item back later.
-function settle(ok, card, st, deck, item, next, ms){   // ms: how long before moving on after a right answer (default AUTO_MS)
+function settle(ok, card, st, deck, item, next, ms, mark){   // ms: how long before moving on after a right answer (default AUTO_MS)
   listenReveal(card);   // Listen switch: the words appear once the student has answered
-  if(ok){ st.hit(item); autoNext(card, next, ms); } else { st.miss(item); deck.retry(item); manualNext(card, next, undefined, ms); }
+  if(mark) mark(); else if(ok) st.hit(item); else st.miss(item);
+  if(ok) autoNext(card, next, ms); else { deck.retry(item); manualNext(card, next, undefined, ms); }
 }
 
 // ---------- VOCABULARY: Save the mouse (hangman with the logo mouse, 31 Oct, teacher) ----------
@@ -1759,7 +1812,9 @@ function playCrossword(zh){
     const settle=()=>{ let fresh=-1;
       words.forEach((x,i)=>{ if(solved.has(i) || !x.cells.every(k=>val[k]===ans[k])) return; solved.add(i); fresh=i;
         x.cells.forEach(k=>bad.delete(k));
-        P.record(key, x.w, !x.cells.some(k=>rev.has(k)));
+        const hinted=x.cells.some(k=>rev.has(k));
+        if(scoringTrial?.visible) scoringTrial.record(key,1,1,false,hinted?'hint':undefined);
+        else P.record(key,x.w,!hinted);
         const li=items.find(l=>+l.dataset.i===i); if(li){ li.classList.add('pop'); } });
       drawList(); stats();
       if(solved.size===words.length) return finish();
@@ -1824,7 +1879,7 @@ function playCrossword(zh){
       if(k==null){ say(T('That word is already right.','这个单词已经对了。')); return; }
       val[k]=ans[k]; rev.add(k); bad.delete(k); helped=true; say(''); settle(); draw(); focus(); };
     card.querySelector('.xw-give').onclick=()=>{ if(done) return; gaveUp=true;
-      words.forEach((x,i)=>{ if(!solved.has(i)) P.record(key, x.w, false); });
+      if(!scoringTrial?.visible) words.forEach((x,i)=>{ if(!solved.has(i)) P.record(key, x.w, false); });
       val.forEach((v,k)=>{ if(ans[k] && v!==ans[k]){ val[k]=ans[k]; shown.add(k); } }); bad.clear();
       finish(); };
     const finish=()=>{
@@ -1850,6 +1905,7 @@ function playMatch(mode, withZh){
   const game=withZh ? {key:'zhmatch', name:'Match the meaning', items:zhWords} : GAMES.find(g=>g.key===(mode==='syn'?'syn':'match'));
   const PER=5, REFILL_AT=3;
   const p=game.items(), deck=Deck(withZh ? zhWords : p), st=Stats(game.key);
+  const trialMatch=game.key==='match' && scoringTrial?.visible;
   if(withZh) zhShell(T('Match the meaning','单词配释义'), T('Tap a word, then its English meaning. Matched pairs turn grey; after three, new pairs appear.','点击单词，再点击它的英文释义。配好的会变灰，配好三对后会出现新的单词。'));
   else shell(game, mode==='def'?'Tap a word, then its meaning. Matched pairs turn grey; after three, new pairs take their place.'
     : mode==='mix'?'Tap a word, then its meaning or the group of words that means something similar. Matched pairs turn grey; after three, new pairs take their place.'
@@ -1880,6 +1936,11 @@ function playMatch(mode, withZh){
   };
   paint(first);
   let sel=null; const wrongOn=new Set();
+  let skipped=false;
+  if(trialMatch) card.addEventListener('aea:skip-question',()=>{
+    skipped=true;
+    if(spentL.size<REFILL_AT) st.skip();
+  },{once:true});
   const toast=(m,bad)=>{ const t=card.querySelector('#toast'); t.textContent=m; t.className='toast'+(bad?' no':''); };
   const refill=()=>{
     const eL=[...spentL], eR=[...spentR]; eL.forEach(i=>L[i]=null); eR.forEach(i=>R[i]=null); spentL.clear(); spentR.clear();
@@ -1889,19 +1950,24 @@ function playMatch(mode, withZh){
     if(sel){ sel.classList.remove('sel'); sel=null; }
     paint(fresh); };
   card.addEventListener('click', e=>{
+    if(skipped || spentL.size>=REFILL_AT) return;
     const t=e.target.closest('.tile'); if(!t||t.disabled||t.classList.contains('done')||t.classList.contains('spent')) return;
     if(!sel||sel.dataset.side===t.dataset.side){ if(sel) sel.classList.remove('sel'); sel=t; t.classList.add('sel'); return; }
     const a=sel,b=t; a.classList.remove('sel'); sel=null;
     const left=a.dataset.side==='L'?a:b, right_=a.dataset.side==='R'?a:b, id=left.dataset.id;
     if(a.dataset.id===b.dataset.id){
       [a,b].forEach(x=>{x.classList.add('done'); x.disabled=true;});
-      if(wrongOn.has(id)){ wrongOn.delete(id); st.miss(byId[id]); } else st.hit(byId[id]);
+      spentL.add(+left.dataset.slot); spentR.add(+right_.dataset.slot);
+      const complete=spentL.size===REFILL_AT;
+      if(trialMatch){
+        if(complete) st.hit(byId[id],1,1,kindOf(byId[id]));
+      } else if(wrongOn.delete(id)) st.miss(byId[id]); else st.hit(byId[id]);
       toast(TX('Correct: ','答对了：')+byId[id].w);
       if(qfDue()) return qfNext(()=>{}, 300);   // Daily Circuit quick-fire: three pairs, then another game
-      later(()=>{ spentL.add(+left.dataset.slot); spentR.add(+right_.dataset.slot);
-        if(spentL.size>=REFILL_AT) refill(); else paint(); }, 450);
+      // The third pair scores on acceptance, even if the round ends before the tiles are replaced.
+      later(()=>{ if(complete) refill(); else if(spentL.size<REFILL_AT) paint(); }, 450);
     } else {
-      if(!wrongOn.has(id)){ wrongOn.add(id); deck.retry(byId[id]); if(collection) collection.missedPair(byId[id]); }
+      if(!trialMatch && !wrongOn.has(id)){ wrongOn.add(id); deck.retry(byId[id]); if(collection) collection.missedPair(byId[id]); }
       toast(TX('Not a match. Try again.','不配对，再试一次。'), true);
       [a,b].forEach(x=>{ x.classList.remove('shake'); void x.offsetWidth; x.classList.add('shake'); later(()=>x.classList.remove('shake'),400); });
     }
@@ -1921,11 +1987,12 @@ function playMeaning(){
   shell(game,'Correct answers move on by themselves.'); st.draw();
   const step=()=>{
     const w=deck.next(), ds=distractors(w, p.length>=8?p:S.words, 3), toDef=Math.random()<.5;
+    const onSkip=st.skip && (()=>st.skip(w));
     if(toDef) mcCard({instr:'Choose the meaning', promptHtml:`<p class="prompt-word">${esc(w.w)}${w.pos?` <small>${esc(w.pos)}</small>`:''}</p>`,
-      options:[w.def,...ds.map(x=>x.def)], answer:w.def, optClass:'long',
+      options:[w.def,...ds.map(x=>x.def)], answer:w.def, optClass:'long', onSkip,
       onResult:(ok,card,fb)=>{ ok?fbOk(fb, w.ex?`<span class="wd"><i>${esc(w.ex)}</i></span>`:''):fbNo(fb,'',`${wordNote(w)}${w.ex?`<span class="wd"><i>${esc(w.ex)}</i></span>`:''}`); settle(ok,card,st,deck,w,step); }});
     else mcCard({instr:'Choose the word', promptHtml:`<p class="prompt-def">${esc(w.def)}</p>`,
-      options:[w.w,...ds.map(x=>x.w)], answer:w.w,
+      options:[w.w,...ds.map(x=>x.w)], answer:w.w, onSkip,
       onResult:(ok,card,fb)=>{ ok?fbOk(fb, w.ex?`<span class="wd"><i>${esc(w.ex)}</i></span>`:''):fbNo(fb,w.w,`${wordNote(w)}${w.ex?`<span class="wd"><i>${esc(w.ex)}</i></span>`:''}`); settle(ok,card,st,deck,w,step); }});
   };
   step();
@@ -1940,6 +2007,7 @@ function playGap(){
     mcCard({instr:g.pt?`Choose the word that fits · ${esc(g.pt)}`:'Choose the word that fits the gap',
       promptHtml:`<p class="sentence">${esc(parts[0])}<span class="slot">&nbsp;</span>${esc(parts[1]||'')}</p>`,
       options:[g.ans,...g.wrong], answer:g.ans,
+      onSkip:st.skip && (()=>st.skip(g)),
       onResult:(ok,card,fb)=>{
         const s=card.querySelector('.slot'); s.textContent=g.ans; s.classList.add(ok?'ok':'no');
         if(ok) fbOk(fb,`<span>${rich(g.why)}</span>`); else fbNo(fb,g.ans,`<span>${rich(g.why)}</span>${wordNote(byId[g.wid])}`);
@@ -1973,12 +2041,13 @@ function playBuild(){
       <div class="pool" id="pool">${pieces.map(p=>`<button class="piece r-${p.r}" data-k="${p.k}">${esc(p.t)}</button>`).join('')}</div>
       <div class="next-row check-row"><button class="btn" id="check" disabled>${T('Check','检查')}</button></div><div class="fb"></div>`);
     const ans=card.querySelector('#ans'), pool=card.querySelector('#pool'), check=card.querySelector('#check');
-    let placed=[], done=false;
+    const claim=singleSubmission(card,st.skip && (()=>st.skip(b)));
+    let placed=[];
     const sync=()=>{ check.disabled=!placed.length; };
-    pool.addEventListener('click',e=>{ const t=e.target.closest('.piece'); if(!t||done) return; placed.push(t.dataset.k); ans.appendChild(t); sync(); });
-    ans.addEventListener('click',e=>{ const t=e.target.closest('.piece'); if(!t||done) return; placed=placed.filter(k=>k!==t.dataset.k); pool.appendChild(t); sync(); });
+    pool.addEventListener('click',e=>{ const t=e.target.closest('.piece'); if(!t||t.disabled) return; placed.push(t.dataset.k); ans.appendChild(t); sync(); });
+    ans.addEventListener('click',e=>{ const t=e.target.closest('.piece'); if(!t||t.disabled) return; placed=placed.filter(k=>k!==t.dataset.k); pool.appendChild(t); sync(); });
     const doCheck=()=>{
-      if(done||!placed.length) return; done=true;
+      if(!placed.length||!claim()) return;
       const text=placed.map(k=>pieces.find(p=>p.k===k).t);
       const target=b.tiles.map(t=>t[0]);
       const same=(a,c)=>a.length===c.length && a.every((x,i)=>x===c[i]);
@@ -2070,6 +2139,7 @@ function playErr(){
       <div class="errtext">${html}</div>
       <div class="next-row check-row"><button class="btn" id="check">Check</button></div><div class="fb"></div>`);
     const hint=card.querySelector('#errHint'), btn=card.querySelector('#check'); let checked=false;
+    const mark=st.group?.(card,it,nErr);
     const upd=()=>{ if(checked) return; hint.textContent=showCount?`There ${nErr===1?'is 1 error':'are '+nErr+' errors'}. Tap each one.`:'Tap every word that is wrong.'; btn.textContent=`Check (${marked.size} marked)`; };
     current=upd; upd();
     card.querySelectorAll('.tok').forEach(b=>b.onclick=()=>{ if(checked) return; const i=+b.dataset.i;
@@ -2101,11 +2171,15 @@ function playErr(){
       const marks=falseMarks ? ` You also marked ${falseMarks} correct word${falseMarks>1?'s':''} as wrong.` : '';
       const verdict=ok ? 'All found.' : `${nearly?'Nearly!':'Not quite.'} You found ${found} of ${nErr}.${marks}`;
       card.querySelector('.fb').innerHTML=`<div class="feedback ${ok?'ok':nearly?'near':'no'}"><span class="verdict">${verdict}</span><ul class="errlist">${list}</ul></div>`;
-      if(partial && !ok){ partialCredit('error', it, found, falseMarks, nErr); return; }
-      // Two accepted words in one error still earn only one answer's points.
-      const part=k=>({id:it.id+'#'+(k+1), level:it.level, qs:nErr});
-      errors.forEach((error,k)=>{ if(got.has(k)) st.hit(part(k)); else st.miss(part(k)); });
-      for(let f=0; f<falseMarks; f++) st.miss({id:it.id, level:it.level, qs:nErr});
+      // A false selection in place of a missed error is one wrong part.
+      // Only false selections beyond the required number add further GP deductions.
+      if(mark) mark(found,Math.max(0,falseMarks-(nErr-found)));
+      else {
+        if(partial && !ok){ partialCredit('error', it, found, falseMarks, nErr); return; }
+        const part=k=>({id:it.id+'#'+(k+1), level:it.level, qs:nErr});
+        errors.forEach((error,k)=>{ if(got.has(k)) st.hit(part(k)); else st.miss(part(k)); });
+        for(let f=0; f<falseMarks; f++) st.miss({id:it.id, level:it.level, qs:nErr});
+      }
       listenReveal(card);
       if(ok){ autoNext(card, step); return; }
       lastMiss={game:'error', item:it};
@@ -2143,8 +2217,8 @@ function playTF(){
     const t = fromWords ? tfFromWord(wdeck.next(), pool) : deck.next(), item = fromWords ? t.w : t, from = fromWords ? wdeck : deck;
     const card=showCard(`<p class="instr">True or false?</p><p class="statement">${esc(t.s)}</p>
       <div class="tf-btns"><button class="tfb yes" data-v="1">True</button><button class="tfb no" data-v="0">False</button></div><div class="fb"></div>`);
-    let done=false;
-    const choose=v=>{ if(done) return; done=true; const ok=(v===1)===!!t.t;
+    const claim=singleSubmission(card,st.skip && (()=>st.skip(item)));
+    const choose=v=>{ if(!claim()) return; const ok=(v===1)===!!t.t;
       card.querySelectorAll('.tfb').forEach(b=>{ b.disabled=true; if(+b.dataset.v===(t.t?1:0)) b.classList.add('ok'); else b.classList.add('dim'); });
       const fb=card.querySelector('.fb'); ok?fbOk(fb,`<span>${rich(t.why)}</span>`):fbNo(fb,t.t?'True':'False',`<span>${rich(t.why)}</span>`);
       settle(ok,card,st,from,item,step); };
@@ -2168,8 +2242,8 @@ function playRW(){
       <p class="statement gram-s">${esc(t.s)}</p>
       <div class="tf-btns"><button class="tfb yes" data-v="1">Good Grammar</button><button class="tfb no" data-v="0">Bad Grammar</button></div><div class="fb"></div>`);
     card.classList.add('gram');
-    let done=false;
-    const choose=v=>{ if(done) return; done=true; const ok=(v===1)===t.ok;
+    const claim=singleSubmission(card,st.skip && (()=>st.skip(t)));
+    const choose=v=>{ if(!claim()) return; const ok=(v===1)===t.ok;
       card.querySelectorAll('.tfb').forEach(b=>{ b.disabled=true; if(+b.dataset.v===(t.ok?1:0)) b.classList.add('ok'); else b.classList.add('dim'); });
       const more=(!t.ok && t.fix ? `<span class="rw-fix">Correct: <b>${esc(t.fix)}</b></span>` : '')+(t.why?`<span>${rich(t.why)}</span>`:'');
       const fb=card.querySelector('.fb'); ok?fbOk(fb,more):fbNo(fb,'',`<span>The grammar is <b>${t.ok?'good':'bad'}</b>.</span>${more}`);
@@ -2191,7 +2265,8 @@ function playOwn(){
       <p class="extract">${textHtml}</p>
       ${o.qs.map((q,j)=>{ const opts=shuffle([q[0],...q[1]]); return `<div class="sub" data-j="${j}"><h4><b>${esc(words[j])}</b> means…</h4>
         <div class="opts">${opts.map((x,n)=>`<button class="opt" data-v="${esc(x)}"><kbd>${n+1}</kbd><span>${esc(x)}</span></button>`).join('')}</div><div class="why"></div></div>`;}).join('')}`);
-    const subs=[...card.querySelectorAll('.sub')]; let active=0, allRight=true;
+    const subs=[...card.querySelectorAll('.sub')], mark=st.group?.(card,o,subs.length);
+    let active=0, right=0;
     const hl=()=>card.querySelectorAll('.extract u').forEach(u=>u.classList.toggle('now', +u.dataset.k===active)); hl();
     subs.forEach((sub,j)=>{ const q=o.qs[j], btns=[...sub.querySelectorAll('.opt')];
       sub.addEventListener('pointerenter',()=>{ if(!sub.dataset.done){active=j; hl();} });
@@ -2199,11 +2274,13 @@ function playOwn(){
       sub._choose=b=>{ if(sub.dataset.done) return; sub.dataset.done='1';
         const ok=b.dataset.v===q[0], w=byId[o.ids[j]];
         btns.forEach(x=>{ x.disabled=true; if(x.dataset.v===q[0]) x.classList.add('ok'); else if(x===b) x.classList.add('no'); else x.classList.add('dim'); });
-        if(ok) st.hit(w||o); else { st.miss(w||o); allRight=false; }
+        if(ok) right++;
+        if(!mark){ if(ok) st.hit(w||o); else st.miss(w||o); }
         sub.querySelector('.why').innerHTML=(ok?'Correct. ':`In this extract it means “${esc(q[0])}”. `)+(w?`<b>${esc(w.w)}</b>: ${esc(w.def)}`:'');
         const n=subs.findIndex(s=>!s.dataset.done); if(n>=0){ active=n; hl(); return; }
         active=-1; hl();
-        if(allRight) autoNext(card,step); else { deck.retry(o); manualNext(card,step,'Next extract →'); } };
+        if(mark) mark(right);
+        if(right===subs.length) autoNext(card,step); else { deck.retry(o); manualNext(card,step,'Next extract →'); } };
       btns.forEach(b=>b.onclick=()=>sub._choose(b)); });
     keyHandler=e=>{ const n=parseInt(e.key,10); if(active>=0&&n>=1&&n<=4){ const b=subs[active].querySelectorAll('.opt')[n-1]; if(b) subs[active]._choose(b);} };
   };
@@ -2237,6 +2314,7 @@ function playRead(){
       <div class="bank" role="group" aria-label="Word bank">${bank.map(x=>`<button class="bank-w" type="button" data-b="${x.i}"><kbd>${x.i+1}</kbd><span>${esc(x.t)}</span></button>`).join('')}</div>
       <div class="next-row"><button class="btn" id="ctCheck" disabled>Check</button></div><div class="fb"></div>`);
     card.classList.add('ct-card');
+    const mark=st.group?.(card,r,gaps.length);
     const slots=[...card.querySelectorAll('.gapslot')], chips=[...card.querySelectorAll('.bank-w')], check=card.querySelector('#ctCheck');
     const firstEmpty=()=>filled.findIndex(x=>x==null);
     const draw=()=>{
@@ -2271,7 +2349,8 @@ function playRead(){
       const near=got>0 && got*2>=n;
       if(got===n) fbOk(fb, `<span>All ${n} gaps right.</span>`);
       else { fb.innerHTML=`<div class="feedback ${near?'near':'no'}"><span class="verdict">${near?'Nearly!':'Not quite.'} ${got} of ${n} right.</span><span>The right words are shown in the text.</span>${notes}</div>`; deck.retry(r); }
-      marks.forEach(([ok, item])=>ok ? st.hit(item) : st.miss(item));
+      if(mark) mark(got);
+      else marks.forEach(([ok, item])=>ok ? st.hit(item) : st.miss(item));
       manualNext(card, step, 'Next text →'); };
     check.onclick=()=>doCheck();
     circuitFinish=()=>doCheck(true);
@@ -2315,6 +2394,7 @@ function playCloze(key){
       ${typed ? '' : '<div class="cz-pick" role="group"></div>'}
       <div class="next-row check-row"><span class="pick-n"></span><button class="btn" type="button" id="czCheck">Check</button></div><div class="fb"></div>`);
     card.classList.add('ct-card', 'cz-card', 'cz-'+key);
+    const mark=st.group?.(card,r,n);
     const chk=card.querySelector('#czCheck'), pn=card.querySelector('.pick-n');
     const slots=[...card.querySelectorAll('.cz-slot')], ins=[...card.querySelectorAll('.cz-in')], panel=card.querySelector('.cz-pick');
     const filled=i=>typed ? !!ins[i].value.trim() : chosen[i]!=null;
@@ -2371,7 +2451,8 @@ function playCloze(key){
       else { const near=got>0 && got*2>=done;
         fb.innerHTML=`<div class="feedback ${near?'near':'no'}"><span class="verdict">${near?'Nearly!':'Not quite.'} ${got} of ${done} right.</span><span>The right ${typed?'answers are':'words are'} shown in the text.</span>${more}</div>`;
         deck.retry(r); }
-      marks.forEach(([ok, item])=>ok ? st.hit(item) : st.miss(item));
+      if(mark) mark(got);
+      else marks.forEach(([ok, item])=>ok ? st.hit(item) : st.miss(item));
       if(got<done) lastMiss={game:key, item:{id:r.id, level:r.level}};   // Report: the whole text
       manualNext(card, step, 'Next text →'); };
     chk.onclick=()=>doCheck();
@@ -2398,7 +2479,7 @@ function playQuestion(){
     // The command word is marked where it starts the question, or a sentence in it (7 Nov 2026: many questions start with a
     // short situation, e.g. "Club attendance fell after… Suggest one possible reason.")
     const qHtml=q.cmd ? esc(q.q).replace(new RegExp('(^|[.?!:;”’"]\\s+)('+esc(q.cmd).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![a-z])','i'),'$1<mark>$2</mark>') : esc(q.q);
-    mcCard({instr:'Exam question', promptHtml:`<div class="exam-q">${qHtml}</div>`, options:q.opts, answer:q.opts[q.a], optClass:'long',
+    mcCard({instr:'Exam question', promptHtml:`<div class="exam-q">${qHtml}</div>`, options:q.opts, answer:q.opts[q.a], optClass:'long', onSkip:st.skip && (()=>st.skip(q)),
       onResult:(ok,card,fb)=>{ ok?fbOk(fb,`<span>${rich(q.why)}</span>`):fbNo(fb,'',`<span>${rich(q.why)}</span>`); settle(ok,card,st,deck,q,step); }});
   };
   step();
@@ -2442,6 +2523,7 @@ function playGK(must){
   const step=()=>{
     const q=deck.next(), long=q.opts.some(o=>String(o).length>32);
     mcCard({instr:must ? T('Must-know','必知常识') : 'General knowledge', promptHtml:`<p class="gk-q">${esc(q.q)}</p>`, options:q.opts, answer:q.opts[0], optClass:long?'long':'',
+      onSkip:st.skip && (()=>st.skip(q)),
       onResult:(ok,card,fb)=>{ const why=q.why?`<span>${rich(q.why)}</span>`:'';
         ok?fbOk(fb,why):fbNo(fb,q.opts[0],why); settle(ok,card,st,deck,q,step,AUTO_MS*2); }});   // time to read the fact
   };
@@ -2452,7 +2534,7 @@ function playGK(must){
 // Columns: id, level, title, passage, question, correct, wrong1, wrong2, wrong3, explanation, source
 // More questions on the same passage (optional): question2, correct2, wrong1_2, wrong2_2, wrong3_2, explanation2, and so on.
 function playPassage(){
-  const game=GAMES.find(g=>g.key==='passage'), st=Stats('passage');
+  const game=GAMES.find(g=>g.key==='passage'), st=Stats('passage',scoringTrial?.passageKey);
   shell(game, NEW_UI ? (CFG.only==='passage' && CFG.blurb ? esc(CFG.blurb) : 'Read the passage, then choose the best answers.') : ''); const items=readingTop(); if(!items) return; const deck=Deck(items), nq=items.reduce((n,r)=>n+r.qs.length,0);
   if(NEW_UI){ st.draw(); return passageBoth(st, deck); }
   document.querySelector('.feed').insertAdjacentHTML('beforebegin', `<p class="hint">${items.length} passage${items.length===1?'':'s'}${nq>items.length?`, ${nq} questions`:''}. Read carefully, then choose the best answer.</p>`); st.draw();
@@ -2464,9 +2546,14 @@ function playPassage(){
       mcCard({instr:`${esc(r.title)}${r.level?` · ${esc(levelName(r.level))}`:''}${many?` · Question ${i+1} of ${r.qs.length}`:''}`,
         promptHtml:`<div class="passage">${paras}</div><p class="question">${esc(q.q)}</p>`, options:q.opts, answer:q.opts[0], optClass:'long', cardClass:'reading',
         onResult:(ok,card,fb)=>{ ok?fbOk(fb, q.why?`<span>${rich(q.why)}</span>`:''):fbNo(fb,'', `<span>The answer is: <b>${esc(q.opts[0])}</b></span>${q.why?`<span>${rich(q.why)}</span>`:''}`);
-          if(ok){ got++; st.hit(item); } else { st.miss(item); if(!missed){ missed=true; deck.retry(r); } }
+          if(ok) got++;
+          else if(!missed){ missed=true; deck.retry(r); }
+          if(!st.group){ if(ok) st.hit(item); else st.miss(item); }
           const last=i+1>=r.qs.length;
-          if(last) passageDone(fb, got, r.qs.length);
+          if(last){
+            if(st.group) st.group(card,r,r.qs.length)(got);
+            passageDone(fb, got, r.qs.length);
+          }
           if(ok && !last) autoNext(card,next); else manualNext(card,next, last?'Next passage →':'Next question →'); }});
     };
     ask(0);
@@ -2494,6 +2581,7 @@ function passageBoth(st, deck){
         <div class="cr-why" hidden></div></section>`).join('')}
         <div class="cr-actions"><p class="cr-end" aria-live="polite"></p><button class="btn cr-go" type="button" disabled>Confirm</button></div></div></div>`);
     card.classList.add('cr-card');
+    const mark=st.group?.(card,r,qs.length);
     const go=card.querySelector('.cr-go'), btns=[...card.querySelectorAll('.cr-q .opt')], secs=[...card.querySelectorAll('.cr-q')];
     const choose=b=>{ if(checked) return; const qi=+b.dataset.q; picks[qi]=+b.dataset.o;
       btns.filter(x=>+x.dataset.q===qi).forEach(x=>x.setAttribute('aria-pressed', x===b ? 'true' : 'false'));
@@ -2512,10 +2600,11 @@ function passageBoth(st, deck){
       end.className='cr-end '+(all ? 'ok' : 'no');
       end.innerHTML=all ? `<b>Well done!</b> ${qs.length===2 ? 'You got both questions right.' : qs.length>2 ? `You got all ${qs.length} questions right.` : 'You got it right.'}`
         : qs.length>1 ? `You got ${got} of ${qs.length} right. This passage will come back later.` : 'Not quite. This passage will come back later.';
-      // Each question is one answer (the points shown in the line above, by earned())
       let miss=null;
+      if(mark) mark(got);
       qs.forEach((q,qi)=>{ const item={id:r.id+(qi?'#'+(qi+1):''), level:r.level, qs:qs.length};
-        if(oks[qi]) st.hit(item); else { st.miss(item); if(!miss) miss={game:'passage', item}; } });
+        if(!mark){ if(oks[qi]) st.hit(item); else st.miss(item); }
+        if(!oks[qi] && !miss) miss={game:'passage', item}; });
       lastMiss=null; if(!all) deck.retry(r);
       go.textContent='Next passage →'; go.disabled=false; go.onclick=next; go.focus({preventScroll:true});
       if(miss) reportButton(card, card.querySelector('.cr-actions'), miss);
@@ -2547,7 +2636,7 @@ function readingTop(){
   const choice=readingChoice(), change=`<a href="${esc(CFG.back||'../index.html')}">Change level</a>`;
   const items = choice===ALL_LEVELS ? all : all.filter(x=>x.level && levelName(x.level)===choice);
   const lv=NEW_UI && document.getElementById('gLevel');
-  if(lv){ lv.innerHTML=`<div><dt>Level</dt><dd><b>${choice===ALL_LEVELS ? 'All levels' : nameHtml(choice)}</b><a href="${esc(CFG.back||'../index.html')}">Change</a></dd></div>`; lv.hidden=false; }
+  if(lv){ lv.innerHTML=`<div><dt>Level</dt><dd><b>${choice===ALL_LEVELS ? 'All levels' : nameHtml(choice)}</b><a href="${esc(CFG.back||'../index.html')}">Change</a>${scoringTrial?.readingHtml() || ''}</dd></div>`; lv.hidden=false; }
   else document.getElementById('feed').insertAdjacentHTML('beforebegin', `<p class="hint read-lv">${choice===ALL_LEVELS?'All levels':`Level: ${esc(choice)}`}. ${change}</p>`);
   if(!items.length){ document.getElementById('feed').innerHTML=`<p class="notice">There are no ${esc(choice)} passages in ${esc(CFG.name||'this activity')} yet. ${change} to choose another.</p>`; return null; }
   return items;
@@ -2574,6 +2663,7 @@ function playNotes(){
       <div class="cr-qs"><section class="cr-q cr-notes">${task}</section></div></div>`
       : `<p class="instr">${esc(r.title)}${r.level?` · ${esc(levelName(r.level))}`:''}</p><div class="passage">${paras}</div>${task}`);
     card.classList.add(NEW_UI ? 'cr-card' : 'reading');
+    const mark=st.group?.(card,r,r.count);
     const btns=[...card.querySelectorAll('.opt')], chk=card.querySelector('#check'), pn=card.querySelector('#pickN'); let done=false;
     const toggle=b=>{ if(done) return; const i=+b.dataset.i;
       if(picked.has(i)) picked.delete(i); else { if(picked.size>=r.count) return; picked.add(i); }
@@ -2585,7 +2675,8 @@ function playNotes(){
       const why=r.why ? `<div class="why">${r.why.split(/\n\s*\n/).map(p=>`<p>${rich(p.trim()).replace(/\n/g,'<br>')}</p>`).join('')}</div>` : '';
       const fb=card.querySelector('.fb'); ok ? fbOk(fb, why) : fbNo(fb, '', `<span>You found ${got} of ${r.count}. The notes with a dashed green border were missed.</span>${why}`);
       const item={id:r.id, level:r.level};
-      if(ok){ st.hit(item); } else { st.miss(item); deck.retry(r); }
+      if(mark) mark(got); else if(ok) st.hit(item); else st.miss(item);
+      if(!ok) deck.retry(r);
       passageDone(fb, ok?1:0, 1, ok?'You found all three notes.':''); manualNext(card,step,'Next passage →');
       const row=NEW_UI && card.querySelector(':scope > .next-row'); if(row) card.querySelector('.cr-q').appendChild(row); };
     btns.forEach(b=>b.onclick=()=>toggle(b)); chk.onclick=check;
@@ -2612,13 +2703,13 @@ const memMax = r => { const n=levelNum(r.level); return POINTS.passage[n==null ?
 // called when the student is ready: it fills the right-hand side with the questions.
 function memCard(r, intro, ready){
   const paras=r.text.split(/\n\s*\n|\s*\|\|\s*/).map(p=>`<p>${esc(p.trim()).replace(/\n/g,'<br>')}</p>`).join('');
-  const max=memMax(r), par=MEM_PAR(r), t0=Date.now();
+  const max=scoringTrial?.visible && scoringTrial.unscored(CFG.format) ? 0 : memMax(r), par=MEM_PAR(r), t0=Date.now();
   const card=showCard(`<div class="cr mem"><article class="cr-pass mem-pass" aria-labelledby="crTitle"><p class="cr-k">Passage${r.level?` · ${esc(levelName(r.level))}`:''}</p>
       <h2 id="crTitle">${esc(r.title||'')}</h2><div class="cr-text">${paras}</div>
       <div class="mem-cover"><b>The passage is hidden.</b><span>Answer from memory.</span></div></article>
     <div class="cr-qs"><section class="cr-q mem-ready"><p class="cr-k">Read it, then remember it</p><h3>${intro}</h3>
-      <div class="mem-bonus" aria-live="off"><span class="mem-bonus-k">Speed bonus</span><b class="mem-bonus-n">+${max}</b><span class="mem-bar" aria-hidden="true"><i></i></span></div>
-      <p class="mem-note">The bonus goes down while the passage is open. Take as long as you need: there is no time limit.</p>
+      ${max ? `<div class="mem-bonus" aria-live="off"><span class="mem-bonus-k">Speed bonus</span><b class="mem-bonus-n">+${max}</b><span class="mem-bar" aria-hidden="true"><i></i></span></div>
+      <p class="mem-note">The bonus goes down while the passage is open. Take as long as you need: there is no time limit.</p>` : ''}
       <div class="cr-actions"><button class="btn cr-go mem-go" type="button">I’m ready: hide the passage</button></div></section></div></div>`);
   card.classList.add('cr-card');
   const n=card.querySelector('.mem-bonus-n'), bar=card.querySelector('.mem-bar i'), box=card.querySelector('.mem-bonus');
@@ -2627,8 +2718,8 @@ function memCard(r, intro, ready){
   const tick=()=>{ if(!on || !card.isConnected) return; const b=left(), f=Math.max(0, 1-(Date.now()-t0)/1000/par);
     n.textContent=b ? `+${b}` : 'Gone'; bar.style.width=(f*100).toFixed(1)+'%'; box.classList.toggle('low', f<.3); box.classList.toggle('gone', !b);
     if(f>0) later(tick, 250); };
-  tick();
-  const go=()=>{ if(!on) return; on=false; const bonus=left(), secs=Math.round((Date.now()-t0)/1000);
+  if(max) tick();
+  const go=()=>{ if(!on) return; on=false; const bonus=max ? left() : null, secs=Math.round((Date.now()-t0)/1000);
     card.querySelector('.mem-pass').classList.add('covered'); keyHandler=null;
     ready(card, bonus, secs); };
   card.querySelector('.mem-go').onclick=go; card.querySelector('.mem-go').focus({preventScroll:true});
@@ -2637,7 +2728,7 @@ function memCard(r, intro, ready){
 }
 const memTime = s => s<60 ? `${s} second${s===1?'':'s'}` : `${Math.floor(s/60)} min ${String(s%60).padStart(2,'0')} s`;
 // The line under the result: how long they read for, and the bonus (got: the bonus points earned; none: what to say if none)
-const memBonusLine = (bonus, secs, got, none) => `<span class="mem-sum">You read it in ${memTime(secs)}. ${!bonus ? 'No speed bonus this time.' : got ? `Speed bonus: <b>+${got}</b>.` : none}</span>`;
+const memBonusLine = (bonus, secs, got, none) => bonus==null ? '' : `<span class="mem-sum">You read it in ${memTime(secs)}. ${!bonus ? 'No speed bonus this time.' : got ? `Speed bonus: <b>+${got}</b>.` : none}</span>`;
 function memReveal(card){ const p=card.querySelector('.mem-pass'); if(p){ p.classList.remove('covered'); p.classList.add('shown'); } }
 
 function playRecall(){
@@ -2657,7 +2748,7 @@ function playRecall(){
           <button class="btn alt" type="button" id="recall-remove">Remove two answers</button>
           <button class="btn alt" type="button" id="recall-review" aria-describedby="recall-review-note">10 second review</button>
           <button class="btn" type="button" id="check" disabled>Check</button>
-          <p class="mem-note" id="recall-review-note" role="status">Reviewing makes this question worth 0 points.</p>
+          <p class="mem-note" id="recall-review-note" role="status">${bonus==null?'':'Reviewing makes this question worth 0 points.'}</p>
         </div><div class="fb"></div></section>`;
       const sec=side.querySelector('.cr-q'), chk=sec.querySelector('#check'), pn=sec.querySelector('.pick-n');
       const remove=sec.querySelector('#recall-remove'), review=sec.querySelector('#recall-review');
@@ -2687,7 +2778,7 @@ function playRecall(){
         if(document.activeElement===review) btns[0].focus({preventScroll:true});
         review.disabled=true;
         passage.classList.remove('covered');
-        reviewNote.textContent='Passage shown for 10 seconds. This question is worth 0 points.';
+        reviewNote.textContent=bonus==null?'Passage shown for 10 seconds.':'Passage shown for 10 seconds. This question is worth 0 points.';
         passage.scrollIntoView({block:'nearest'});
         const end=performance.now()+10000;
         const tick=()=>{
@@ -2696,7 +2787,7 @@ function playRecall(){
           if(ms<=0){
             passage.classList.add('covered');
             review.textContent='10 second review';
-            reviewNote.textContent='Review ended. This question is worth 0 points.';
+            reviewNote.textContent=bonus==null?'Review ended.':'Review ended. This question is worth 0 points.';
             return;
           }
           review.textContent=`Review: ${Math.ceil(ms/1000)}s`;
@@ -2709,7 +2800,7 @@ function playRecall(){
         btns.forEach(b=>{ const i=+b.dataset.i, good=r.right.includes(i); b.disabled=true; b.classList.add(picked.has(i) ? (good?'ok':'no') : (good?'missed':'dim')); });
         memReveal(card);
         const why=r.why ? `<div class="why">${r.why.split(/\n\s*\n/).map(p=>`<p>${rich(p.trim()).replace(/\n/g,'<br>')}</p>`).join('')}</div>` : '';
-        const fb=sec.querySelector('.fb'), line=reviewed
+        const fb=sec.querySelector('.fb'), line=reviewed && bonus!=null
           ? '<span class="mem-sum">0 points because you used the 10-second review.</span>'
           : memBonusLine(bonus, secs, ok ? bonus : 0, `The speed bonus (+${bonus}) needs every statement right.`);
         ok ? fbOk(fb, line+why) : fbNo(fb, '', `<span>You found ${got} of ${r.count}. The ones with a dashed green border were missed. The passage is shown again.</span>${line}${why}`);
@@ -2825,6 +2916,7 @@ function playEvidence(){
     const toggle=b=>{ if(done) return; const i=+b.dataset.i;
       if(picked.has(i)) picked.delete(i); else { if(picked.size>=n) return; picked.add(i); }
       b.setAttribute('aria-pressed', picked.has(i)); pn.innerHTML=chosen(picked.size); chk.disabled=picked.size!==n; };
+    const mark=st.group?.(card,r,n);
     const check=()=>{ if(done || picked.size!==n) return; done=true; card.querySelector('.check-row').remove();
       const got=[...picked].filter(i=>opts[i].ok).length, ok=got===n;
       btns.forEach(b=>{ const i=+b.dataset.i, good=opts[i].ok; b.disabled=true;
@@ -2833,7 +2925,7 @@ function playEvidence(){
       const fb=card.querySelector('.fb');
       if(ok) fbOk(fb, more);
       else fbNo(fb, '', `<span>${T(`You found ${got} of ${n}. ${n-got===1 ? 'The one' : 'The ones'} with a dashed green border ${n-got===1 ? 'was' : 'were'} missed.`, `你找到了 ${got} / ${n} 个。绿色虚线框的是漏掉的细节。`)}</span>${more}`);
-      settle(ok, card, st, deck, r, step, AUTO_MS*2); };
+      settle(ok, card, st, deck, r, step, AUTO_MS*2,mark && (()=>mark(got))); };
     btns.forEach(b=>b.onclick=()=>toggle(b)); chk.onclick=check;
     keyHandler=e=>{ const k=parseInt(e.key,10); if(k>=1 && k<=btns.length) toggle(btns[k-1]); else if(e.key==='Enter'){ e.preventDefault(); check(); } };
   };
@@ -3148,6 +3240,7 @@ function arcadeQuestions(n){
   const zh=SIDE==='zh', p=zh ? zhWords() : pick(S.words), deck=Deck(p), pool=zh ? zhPool(p) : p.length>=8 ? p : S.words;
   return ()=>{ const w=deck.next(); return {w, words:[w, ...distractors(w, pool, n-1)], retry:()=>deck.retry(w)}; };
 }
+const arcadeWordScoreHint = () => scoringTrial?.visible ? 'Each right word adds 3 to your arcade score.' : 'Each right word scores 3 points.';
 const arcadeName = g => SIDE==='zh' && g.zh ? T(g.name, g.zh) : g.name;
 function arcadeDef(el, w){ if(!el) return; el.textContent=w.def;
   if(SIDE==='zh' && ZH[w.id]){ const z=document.createElement('span'); z.className='arcade-zh'; z.lang='zh-CN'; z.textContent=ZH[w.id]; el.appendChild(z); } }
@@ -3239,7 +3332,7 @@ function playCheeseRun(){
   const ENDLESS=!inCircuit && !classRun, timed=!inCircuit && !ENDLESS;   // ENDLESS: played from the Games row
   const nextQ=arcadeQuestions(N), best=store.get('best:cheeserun',0);
   let score=0; const missed=[];
-  const chrHint=T(`${touch?'Tap the screen on the side you want the mouse to turn.':'Use the arrow keys or WASD (or click on the side you want to turn).'} ${ENDLESS?'Each right word scores 3 points. Eat a wrong word and the game is over. Biting your tail costs points. You can go through the walls.':'A wrong word makes the mouse shorter. You can go through the walls.'}`,
+  const chrHint=T(`${touch?'Tap the screen on the side you want the mouse to turn.':'Use the arrow keys or WASD (or click on the side you want to turn).'} ${ENDLESS?arcadeWordScoreHint()+' Eat a wrong word and the game is over. Biting your tail costs points. You can go through the walls.':'A wrong word makes the mouse shorter. You can go through the walls.'}`,
     `${touch?'点击屏幕上你想让小老鼠转向的那一边。':'用方向键或 WASD 转向（也可以点击想转向的那一边）。'}${ENDLESS?'每吃对一个单词得 3 分。吃错一个，游戏就结束。咬到尾巴会扣分。小老鼠可以穿过墙。':'吃错单词，小老鼠会变短。小老鼠可以穿过墙。'}`);
   if(NEW_UI) gameLayout(game, chrHint, {top:timed?timerBar():''});
   else frame({href:'#', label:CFG.name||'Back'}, `<div class="bar"><span class="title">${arcadeName(game)}</span><span class="spacer"></span><div class="stats" id="stats"></div></div>
@@ -3318,7 +3411,7 @@ function playCheeseRun(){
 
   function right(p){
     const gain=ENDLESS?3:1;
-    score+=gain; stats(); if(firstTry) P.record('cheeserun', q.w, true);
+    score+=gain; stats(); if(firstTry || scoringTrial?.visible) P.record('cheeserun', q.w, true);
     grow+=2; step=Math.max(115, step-4);
     say('✓ '+q.w.w);
     const now=performance.now();
@@ -3568,7 +3661,7 @@ function playMouseDash(){
   const ENDLESS=!inCircuit && !classRun, timed=!inCircuit && !ENDLESS;   // ENDLESS: played from the Games row
   const nextQ=arcadeQuestions(N), best=store.get('best:mousedash',0);
   let score=0; const missed=[];
-  const mdHint=T(`${touch?'Tap the screen to jump.':'Press Space (or the up arrow) to jump.'} Run through the word that matches the meaning and jump over the others.${ENDLESS?' Each right word scores 3 points. Run into a wrong word, or jump over the right one, and the game is over.':''}`,
+  const mdHint=T(`${touch?'Tap the screen to jump.':'Press Space (or the up arrow) to jump.'} Run through the word that matches the meaning and jump over the others.${ENDLESS?' '+arcadeWordScoreHint()+' Run into a wrong word, or jump over the right one, and the game is over.':''}`,
     `${touch?'点击屏幕跳起来。':'按空格键（或上方向键）跳起来。'}冲过和意思相符的单词，跳过其他单词。${ENDLESS?'每冲过一个正确的单词得 3 分。撞上错误的单词，或者跳过正确的单词，游戏就结束。':''}`);
   if(NEW_UI) gameLayout(game, mdHint, {top:timed?timerBar():''});
   else frame({href:'#', label:CFG.name||'Back'}, `<div class="bar"><span class="title">${arcadeName(game)}</span><span class="spacer"></span><div class="stats" id="stats"></div></div>
@@ -3641,7 +3734,7 @@ function playMouseDash(){
 
   function munch(b, now){
     const gain=ENDLESS?3:1; b.state='eaten';
-    score+=gain; stats(); if(firstTry) P.record('mousedash', q.w, true);
+    score+=gain; stats(); if(firstTry || scoringTrial?.visible) P.record('mousedash', q.w, true);
     say('✓ '+q.w.w); arcadeSound('crunch');
     const cxp=b.x+b.bw/2, cyp=gy-b.bh/2;
     if(!calm) fx.push({kind:'crumbs', x:cxp, y:cyp, t0:now, bits:Array.from({length:10},(_,i)=>({a:i/10*Math.PI*2+Math.random()*0.5, d:H*(0.08+Math.random()*0.07), r:H*(0.008+Math.random()*0.007)}))});
@@ -3903,7 +3996,7 @@ function playWhack(){
   function tap(h){
     if(!started || paused || over || between || !h.up || performance.now()<stunnedTill) return;
     if(h.w===q.w){
-      score++; stats(); if(firstTry) P.record('whack', q.w, true);
+      score++; stats(); if(firstTry || scoringTrial?.visible) P.record('whack', q.w, true);
       h.mole.classList.add('hit'); say('✓ '+q.w.w);
       upMs=Math.max(PHONE?1600:1400, upMs-60); gap=Math.max(440, gap-15);
       between=true; holes.forEach(o=>{ if(o!==h && o.up) down(o); });
@@ -4019,7 +4112,7 @@ function playInvaders(){
     beam(x);
     if(x.w===q.w){
       x.state='hit'; x.el.classList.add('hit'); wave.done=true;
-      score++; stats(); if(firstTry) P.record('invaders', q.w, true); say('✓ '+q.w.w);
+      score++; stats(); if(firstTry || scoringTrial?.visible) P.record('invaders', q.w, true); say('✓ '+q.w.w);
       fall=Math.max(PHONE?6000:5500, fall-350);
       wave.words.forEach(o=>{ if(o!==x) o.el.classList.add('gone'); });
       later(newWave, 650);
@@ -5107,6 +5200,8 @@ function route(){
   // Cheese Run's old addresses (#play-snake until 11 Nov 2026, briefly #play-cheese-run): the address bar shows the new one
   if((location.hash==='#play-snake' || location.hash==='#play-cheese-run') && history.replaceState){ try{ history.replaceState(history.state, '', location.pathname+location.search+'#play-cheeserun'); }catch(e){} }
   let h=location.hash.replace(/^#/,''); if(h==='play-snake' || h==='play-cheese-run') h='play-cheeserun';
+  if(scoringTrial) scoringTrial.show(!h || Object.hasOwn(CATS,h) || CFG.only==='passage' || CFG.only==='quiz' || h==='play-syn' || (h.startsWith('play-') && scoringTrial.supports(h.slice(5))) ||
+    !!(collection && (h==='main-game' || h==='finished' || mix?.active())));
   const cg=/^class-(\d+)$/.exec(h);
   if(cg && (!CFG.only || CFG.only==='zh')){ if(!classRun || classRun.id!==+cg[1]) classOpen(+cg[1]); return; }
   if(classRun) leaveClass();
@@ -5179,5 +5274,10 @@ window.addEventListener('resize', ()=>{ const p=isPhone(); if(p!==PHONE && CFG.o
 route();
 }   // end of main()
 
-boot();
+if(scoringTrial){
+  scoringTrial.load(ROOT+'Master Lists/English game scoring rules.csv',parseCSV).then(boot).catch(error=>{
+    console.error(error);
+    $app.innerHTML='<p class="notice">Could not load the scoring rules. <a href="">Try again</a></p>';
+  });
+} else boot();
 })();

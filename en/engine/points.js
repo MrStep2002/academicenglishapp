@@ -12,8 +12,159 @@
   'use strict';
   var KEY = 'aea:points:v1', SKEY = 'aea:points:session', DOCK_EVERY = 5;
   var WEEKLY_TARGET = 200;   // points to aim for each week (Monday to Sunday), for each side. Change it here.
+  // Opt-in local trial. Its per-session records are excluded from account sync.
+  const readingFile = document.getElementById('app')?.dataset.reading?.split('/').pop();
+  const passageKey = {'close-reading.csv':'passage.close-reading','big-idea.csv':'passage.big-idea'}[readingFile];
+  const trial = trialRequested() ? scoringTrial() : null;
+  function trialRequested(){
+    if(!['localhost','127.0.0.1','[::1]'].includes(location.hostname)) return false;
+    const mode = new URLSearchParams(location.search).get('scoring');
+    const key = 'aea:preview:scoring-mode';
+    try {
+      if(mode==='trial') sessionStorage.setItem(key, 'trial');
+      if(mode==='off') sessionStorage.removeItem(key);
+      if(sessionStorage.getItem(key)!=='trial') return false;
+    } catch { return mode==='trial'; }
+    const english = new URL('../',document.currentScript.src).pathname;
+    if(!location.pathname.startsWith(english)) return false;
+    const cfg = document.getElementById('app')?.dataset;
+    return !!(document.querySelector('[data-home]') || cfg?.only==='quiz' || cfg?.only==='passage' ||
+      (cfg && !cfg.only && (cfg.collection || cfg.content) && !cfg.content?.includes('/science/')));
+  }
+  function scoringTrial(){
+    const tabKey = 'aea:preview:score-tab';
+    const unscored = new Set();
+    const gpOnly = new Set(['gk','must','cheeserun','mousedash','whack','invaders']);
+    const multipart = new Set(['error','wchoice','ocloze','wform','read','own','evidence','notes','passage.close-reading','passage.big-idea']);
+    let rules, visible = !!document.querySelector('[data-home]');
+    function owner(){
+      const account = JSON.parse(localStorage.getItem('aea:account'));
+      return account?.name ? 'student-' + encodeURIComponent(account.name) : 'guest';
+    }
+    function sessionKey(){
+      let tab = sessionStorage.getItem(tabKey);
+      // A new window opened by this tab can inherit a copy of its sessionStorage.
+      try { if(tab && window.opener?.sessionStorage.getItem(tabKey) === tab) tab = null; } catch {}
+      if(!tab){ tab = crypto.randomUUID(); sessionStorage.setItem(tabKey, tab); }
+      return 'aea:preview:scores:' + owner() + ':' + tab;
+    }
+    async function load(url, parse){
+      const res = await fetch(url, {cache:'no-cache'});
+      if(!res.ok) throw Error('Scoring sheet is unavailable');
+      const data = new Map(parse(await res.text()).map(row => [row['rule id'], row]));
+      for(const [id,row] of data) if(row.status==='On hold') unscored.add(id.split('.')[0]);
+      function value(id, field){
+        const cell = data.get(id)?.[field];
+        if(!cell || !/^-?\d+$/.test(cell)) throw Error('Check '+field+' in '+id);
+        return Number(cell);
+      }
+      function award(id){ return {gp:value(id,'game points'), rp:value(id,'reading points')}; }
+      const base = Object.fromEntries(['gap','meaning','rw','build','question','mouse',...multipart].map(game=>[game,award(game+'.base')]));
+      for(const game of gpOnly) base[game]=award(game==='gk'?'gk.topic.base':game+'.base');
+      const perfect = Object.fromEntries(['error','notes','passage.close-reading','passage.big-idea'].map(game=>[game,award(game+'.perfect')]));
+      base.tf = award('tf.statement.base');
+      base.match = award('match.definition.base');
+      base.crossword = award('crossword.no-hint.base');
+      rules = {base, tfWord:award('tf.word.base'), matchSynonyms:award('match.synonyms.base'), perfect,
+        sharedGK:award('gk.shared.base'), hintedClue:award('crossword.hint.base'),
+        single:award('shared.single-wrong'), mixedRP:value('shared.mixed','reading points'),
+        fifth:value('shared.fifth-wrong','game points')};
+    }
+    function supports(game){ return unscored.has(game) || (!!rules && Object.hasOwn(rules.base,game)); }
+    function record(game, correct, count, skip, variant, extraWrong=0){
+      if(unscored.has(game)) return {gp:0,rp:0};
+      let base = rules.base[game];
+      if(game==='tf' && variant==='word') base = rules.tfWord;
+      if(game==='match' && variant==='syn') base = rules.matchSynonyms;
+      if(game==='gk' && variant==='shared') base = rules.sharedGK;
+      if(game==='crossword' && variant==='hint') base = rules.hintedClue;
+      const missed = count - correct + extraWrong, ok = !skip && missed === 0;
+      let gp, rp;
+      if(skip){ gp = -base.gp * count; rp = -base.rp * count; }
+      else if(!multipart.has(game)){ ({gp,rp} = ok ? base : rules.single); }
+      else {
+        gp = (correct - missed) * base.gp;
+        rp = ok ? count * base.rp : correct ? rules.mixedRP : -count * base.rp;
+        const bonus = rules.perfect[game];
+        if(ok && bonus){ gp += bonus.gp; rp += bonus.rp; }
+      }
+      if(gpOnly.has(game)) rp=0;
+      if(ok && !gp && !rp) return {gp,rp};
+      const key = sessionKey();
+      const run = JSON.parse(localStorage.getItem(key)) || {gp:0, rp:0, wrong:0};
+      if(!ok && ++run.wrong === DOCK_EVERY){ gp += rules.fifth; run.wrong = 0; }
+      gp = Math.max(-run.gp, gp);
+      const now = new Date(), today = dayKey(now);
+      run.days = daysFor(run);
+      run.days[today] = (run.days[today] || 0) + gp;
+      run.gp += gp; run.rp += rp;
+      run.last = {gp, rp, at:now.getTime()};
+      if(gpOnly.has(game)) run.last.gpOnly = true;
+      localStorage.setItem(key, JSON.stringify(run));
+      render('en', 0);
+      return {gp,rp};
+    }
+    function daysFor(run){
+      // The first preview retained only the last play date for each session.
+      if(run.days) return run.days;
+      return run.gp && Number.isFinite(run.last?.at) ? {[dayKey(new Date(run.last.at))]:run.gp} : {};
+    }
+    function snapshot(){
+      const key = sessionKey(), prefix = key.slice(0,key.lastIndexOf(':')+1);
+      const now = new Date(), today = dayKey(now), monday = weekStart(now);
+      const score = {d:0, w:0, t:0, rp:0, days:{}, last:null};
+      for(let i=0;i<localStorage.length;i++){
+        const k = localStorage.key(i);
+        if(!k?.startsWith(prefix)) continue;
+        const run = JSON.parse(localStorage.getItem(k));
+        if(!run) continue;
+        score.t += run.gp; score.rp += run.rp;
+        for(const [date, amount] of Object.entries(daysFor(run))){
+          score.days[date] = (score.days[date] || 0) + amount;
+          if(date===today) score.d += amount;
+          if(date>=monday && date<=today) score.w += amount;
+        }
+        if(k === key) score.last = run.last;
+      }
+      return score;
+    }
+    function readingHtml(){
+      if(!visible) return '';
+      return '<span class="reading-points" data-reading-points title="Reading Points"><b>'+fmt(snapshot().rp)+'</b> RP</span>';
+    }
+    function flash(el, last, field, label){
+      el.querySelector('.score-delta')?.remove();
+      const remaining = last && 1400 - (Date.now()-last.at);
+      if(remaining > 0){
+        const n = last[field], pop = document.createElement('span');
+        pop.className = 'score-delta '+(n<0?'down':n>0?'up':'');
+        pop.setAttribute('role','status');
+        pop.textContent = (n<0?'−':n>0?'+':'')+Math.abs(n)+' '+label;
+        el.appendChild(pop); setTimeout(()=>pop.remove(),remaining);
+      }
+    }
+    function paintReading(score){
+      for(const el of document.querySelectorAll('[data-reading-points]')){
+        el.querySelector('b').textContent = fmt(score.rp);
+        flash(el,score.last?.gpOnly ? null : score.last,'rp','RP');
+      }
+    }
+    window.addEventListener('storage', e=>{
+      if(e.key==='aea:account'){ sessionStorage.removeItem(tabKey); }
+      if(visible && (e.key==='aea:account' || e.key?.startsWith('aea:preview:scores:'))) render('en',0);
+    });
+    window.addEventListener('pageshow', e=>{ if(e.persisted && visible) render('en',0); });
+    document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && visible) render('en',0); });
+    return {load,supports,unscored:game=>unscored.has(game),record,snapshot,readingHtml,paintReading,flash,passageKey, get visible(){ return visible; },
+      show(on){ visible = on; render('en',0); }};
+  }
   var pad = function(n){ return (n < 10 ? '0' : '') + n; };
   var dayKey = function(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+  function weekStart(now){
+    const mon = new Date(now);
+    mon.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+    return dayKey(mon);
+  }
   function load(){
     var d; try { d = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { d = {}; }
     ['en', 'zh', 'maths'].forEach(function(s){ d[s] = d[s] || {}; d[s].days = d[s].days || {}; d[s].wrong = d[s].wrong || 0; });
@@ -37,9 +188,8 @@
   }
   // Session, today, this week (from Monday), this month, total
   function totals(side){
-    var d = load()[side], now = new Date(), today = dayKey(now), mon = new Date(now);
-    mon.setDate(now.getDate() - ((now.getDay() + 6) % 7));
-    var wk = dayKey(mon), month = today.slice(0, 7), out = {s: session()[side] || 0, d: 0, w: 0, m: 0, t: 0, wrong: d.wrong};
+    var d = load()[side], now = new Date(), today = dayKey(now);
+    var wk = weekStart(now), month = today.slice(0, 7), out = {s: session()[side] || 0, d: 0, w: 0, m: 0, t: 0, wrong: d.wrong};
     Object.keys(d.days).forEach(function(k){ var p = d.days[k].p || 0; out.t += p;
       if (k === today) out.d += p; if (k >= wk && k <= today) out.w += p; if (k.slice(0, 7) === month) out.m += p; });
     return out;
@@ -52,8 +202,8 @@
     return out;
   }
   var fmt = function(n){ return Number(n).toLocaleString('en-GB'); };
-  function barHtml(side){
-    var t = totals(side), zh = (document.documentElement.dataset.siteSide || side) === 'zh';
+  function barHtml(side, t = totals(side)){
+    var zh = (document.documentElement.dataset.siteSide || side) === 'zh';
     // Maths keeps its own points on both editions. The edition decides which labels to show.
     var L = function(en, z){ return zh ? '<span class="t-en">' + en + '</span><span class="t-zh" lang="zh">' + z + '</span>' : en; };
     var v = function(label, n, title){ return '<span class="pts-v" title="' + title + '"><i>' + label + '</i><b>' + fmt(n) + '</b></span>'; };
@@ -64,8 +214,17 @@
   // Fill every points bar on the page; show +n or -1 for a moment
   function render(side, change){
     var bars = document.querySelectorAll('[data-points-bar]');
+    const score = trial?.visible ? trial.snapshot() : null;
+    if(score) trial.paintReading(score);
     Array.prototype.forEach.call(bars, function(el){
       var s = el.getAttribute('data-points-bar') || side; if (s !== side && change) return;
+      el.toggleAttribute('data-scoring-trial', !!trial?.visible && s==='en');
+      if(score && s==='en'){
+        el.innerHTML = '<span class="gp-label" title="Game Points">GP</span>'+barHtml(s,score);
+        el.setAttribute('aria-label','Game Points: Day '+score.d+', Week '+score.w+', Total '+score.t);
+        trial.flash(el,score.last,'gp','GP');
+        return;
+      }
       el.innerHTML = barHtml(s);
       el.setAttribute('aria-label', (s === 'zh' ? 'Chinese version points' : s === 'maths' ? 'Maths points' : 'English points') + ': ' + el.textContent.replace(/\s+/g, ' '));
       if (change && s === side) { var pop = document.createElement('span'); pop.className = 'pts-pop ' + (change > 0 ? 'up' : 'down');
@@ -92,7 +251,7 @@
     document.head.appendChild(st);
   }
   style();
-  window.AEA_POINTS = {record: record, totals: totals, lastDays: lastDays, render: render, barHtml: barHtml, DOCK_EVERY: DOCK_EVERY, WEEKLY_TARGET: WEEKLY_TARGET};
+  window.AEA_POINTS = {record: record, totals: totals, lastDays: lastDays, render: render, barHtml: barHtml, DOCK_EVERY: DOCK_EVERY, WEEKLY_TARGET: WEEKLY_TARGET, trial};
 
   // The side the student played most recently (from the topics in their saved progress), English if none
   function lastSide(){

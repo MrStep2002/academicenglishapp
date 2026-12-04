@@ -1,0 +1,122 @@
+Game,Reading Points,Game Points,Mechanic (what the player does),Question source file(s),Where played
+Match the meaning,1,1,Pair a word with its definition.,words.csv; words-en.csv,Student · English topic games
+Match the meaning,1,1,Pair a word with a group of synonyms.,words.csv; words-en.csv,Student · English topic games
+Word or meaning,1,1,Choose the meaning of a word or the word for a meaning.,words.csv; words-en.csv,Student · English topic games
+True or false,1,1,Judge a written statement about the topic.,tf.csv,Student · English topic games
+True or false,1,1,Judge whether a word is paired with its real meaning.,words.csv; words-en.csv,Student · English topic games
+Fill the gap,1,1,Choose the missing word or form in one sentence.,gaps.csv,Student · English topic games
+Grammar Check,1,1,Decide whether the grammar of a sentence is correct.,right-wrong.csv,Student · English topic games
+Spot the error,1 per spot and a 2 bonus for 100%,1 per spot and a 2 bonus for 100%,Mark the words containing errors in a paragraph.,errors.csv,Student · English topic games
+Build the sentence,3,3,Put the tiles in sentence order and leave out the traps.,builds.csv; builds-en.csv,Student · English topic games
+Word choice,1 per spot,1 per spot,Choose from a separate set of options for each gap in a text.,word-choice.csv,Student · English topic games
+Open cloze,1 per spot,1 per spot,Type the missing word in each gap without a word bank.,open-cloze.csv,Student · English topic games
+Word formation,1 per spot,1 per spot,Change each given base word to the form the text needs.,word-formation.csv,Student · English topic games
+Complete the text,1 per spot,1 per spot,Fill the gaps in a paragraph using its shared word bank.,reads.csv,Student · English topic games
+In your own words,1 per spot,1 per spot,Choose the meaning of each marked word in its extract.,extracts.csv,Student · English topic games
+Find the evidence,2 per spot,2 per spot,Choose the details that support a statement.,evidence.csv,Student · English topic games
+Answer the question,2,2,Choose the answer that does what an exam question asks.,questions.csv,Student · English topic games
+General knowledge,1,1,Choose the answer to a question about the wider subject.,knowledge.csv,Student · English topic games
+General knowledge,1,1,Choose the answer to a general knowledge question.,content/general/knowledge.csv,Student · Every subject
+Must-know,1,1,Answer the general knowledge questions mixed into a quick-fire station.,content/general/knowledge.csv,Student · Daily Circuit (both editions)
+Close reading,2 per spot and 2 bonus for 100%,2 per spot and 2 bonus for 100%,Read a passage closely and answer its questions about meaning and detail.,content/english/reading-comprehension/close-reading.csv,Student · Reading Comprehension
+Big idea,2 per spot and 2 bonus for 100%,2 per spot and 2 bonus for 100%,Read the whole passage and choose the idea it is making.,content/english/reading-comprehension/big-idea.csv,Student · Reading Comprehension
+Note taking,2 per spot and 2 bonus for 100%,2 per spot and 2 bonus for 100%,Choose the notes from the passage that fit the given heading.,content/english/reading-comprehension/notes.csv,Student · Reading Comprehension
+Recall,,,"After the passage is hidden, select the true statements without help.",content/english/reading-comprehension/recall.csv,Student · Reading Comprehension
+Recall,,,"Use “Remove two answers”, then select the true statements without reopening the passage.",content/english/reading-comprehension/recall.csv,Student · Reading Comprehension
+Recall,,,Reopen the passage for a 10-second review before selecting statements.,content/english/reading-comprehension/recall.csv,Student · Reading Comprehension
+Total Recall,,,"Read a list, hide it, then type answers to the questions from memory.",content/english/reading-comprehension/total-recall.csv,Student · Reading Comprehension
+Listening,,,Listen to a spoken script and choose answers about what was said.,content/english/listening/listening.csv,Student · Listening (direct page)
+Save the mouse,1,1,Guess a word letter by letter from its clue; the Chinese edition also gives the translation.,words.csv; words-en.csv,Student · English and Chinese editions
+Word search,,1 per word if no hints used,Find the displayed English words in a letter grid.,words.csv; words-en.csv,Student · English and Chinese editions
+Word search,,1 per word if no hints used,"Work out each word from its English definition, then find it in the grid.",words.csv; words-en.csv,Student · English topic games
+Word search,,1 per word if no hints used,"Work out each English word from its Chinese clue, then find it in the grid.",words.csv,Student · Chinese edition
+Crossword,1 per clue if no hints used,1 per clue if no hints used,Fill intersecting words from English definitions.,words.csv; words-en.csv,Student · English and Chinese editions
+Crossword,1 per clue if no hints used,1 per clue if no hints used,Fill the grid with English words from Chinese clues.,words.csv,Student · Chinese edition
+Cheese Run,1 per correct answer,,Steer the mouse to the cheese labelled with the word matching the definition.,words.csv; words-en.csv,Student · English and Chinese editions
+Mouse Dash,1 per spot,,Run through the matching word and jump over the others.,words.csv; words-en.csv,Student · English and Chinese editions
+Whack-a-word,1 per spot,,Tap the word that fits the definition as words pop up.,words.csv; words-en.csv,Student · English and Chinese editions
+Word Invaders,1 per spot,,Shoot the descending word that fits the definition.,words.csv; words-en.csv,Student · English and Chinese editions
+中文 → English,1,,Choose the English word from its Chinese meaning.,words.csv,Student · Chinese edition
+Match the meaning,1,,"Pair a word with its English definition, with Chinese shown under the word.",words.csv,Student · Chinese edition
+Type it,2,,Type the English word from its definition and Chinese clue.,words.csv,Student · Chinese edition
+Build the sentence,3,,Use the Chinese prompt to put English sentence tiles in order.,builds.csv,Student · Chinese edition
+All-in English,1 per spot,,Choose the English details that support the English statement.,evidence.csv,Student · Chinese edition
+Translation,1,,Choose the English sentence that conveys the whole Chinese sentence.,translation.csv,Student · Chinese edition
+Learn the words / Review the words,1,,Study new words or revisit earlier ones; choose English words from Chinese prompts.,words.csv,Student · Chinese edition
+Choose the meaning,1,,Choose an English definition with the word and its Chinese translation visible.,words.csv,Student · Chinese edition (Circuit)
+True or false,1,,Decide whether the English meaning matches the word and its Chinese translation.,words.csv,Student · Chinese edition (Circuit)
+Speed round,1,,Choose English words from Chinese prompts against a 60-second clock.,words.csv,Student · Chinese edition (direct game)
+Survival,1,,Choose English meanings before time runs out; play with three lives.,words.csv,Student · Chinese edition (direct game)
+Words at this level,,,Turn a word card over to read the meaning or example; no answer is submitted.,words.csv; words-en.csv,Student · Subject word cards
+Tell us what you know,,,Rate your own familiarity with a word instead of answering a marked question.,words.csv; words-en.csv,Student · Subject self-rating
+Units,,,Match a physical quantity and its unit.,content/science/physics/quantities.csv; en/engine/phys.js,Student · Physics
+Equations,,,Choose the correct word equation or its rearranged form.,en/engine/phys.js,Student · Physics
+Calculate it,,,Use the given quantities and equation to choose a numerical answer with units.,en/engine/phys.js; content/science/physics/quantities.csv,Student · Physics
+EM spectrum,,,"Identify waves from their order, uses or hazards.",content/science/physics/waves.csv; content/science/physics/em-uses.csv; en/engine/phys.js,Student · Physics
+Inside the nucleus,,,"Interpret nuclide notation, predict a decay product or calculate half-life.",content/science/physics/nuclides.csv; en/engine/phys.js,Student · Physics
+Inside the atom,,,Choose particle counts or an electron arrangement from atomic data.,content/science/chemistry/elements.csv; en/engine/chem.js,Student · Chemistry
+Ion charge,,,Choose the ion an element forms or the electrons it loses or gains.,content/science/chemistry/elements.csv; en/engine/chem.js,Student · Chemistry
+Name it,,,Choose the compound name that matches a formula.,content/science/chemistry/ions.csv; content/science/chemistry/elements.csv; en/engine/chem.js,Student · Chemistry
+Formula it,,,Choose the formula that matches a compound name.,content/science/chemistry/ions.csv; content/science/chemistry/elements.csv; en/engine/chem.js,Student · Chemistry
+What’s made?,,,Choose the products of the stated acid reaction.,content/science/chemistry/reactions.csv; content/science/chemistry/ions.csv; en/engine/chem.js,Student · Chemistry
+Choose the answer,,,Work out a number question and choose the answer.,maths/engine/number.js,Student · Maths: Number
+True or false,,,Decide whether a calculation or numerical statement is correct.,maths/engine/number.js,Student · Maths: Number
+Type the answer,,,Work it out and enter the answer on the number pad.,maths/engine/number.js,Student · Maths: Number
+Which calculation?,,,Read a word problem and choose the calculation that would solve it.,maths/engine/number.js,Student · Maths: Number
+Spot the mistake,,,Identify the incorrect line in a worked solution.,maths/engine/number.js,Student · Maths: Number
+Whack-a-number,,,Tap the correct numerical answer as the targets appear.,maths/engine/number.js,Student · Maths: Number
+Speed round,,,Choose correct numerical answers against a 60-second clock.,maths/engine/number.js,Student · Maths: Number
+Quick Fire Maths,,,"Choose one of four answers to a mental calculation, including times tables.",maths/engine/mental.js,Student · Quick Fire Maths
+Quick Fire Maths,,,Tap the correct answer among six number tiles.,maths/engine/mental.js,Student · Quick Fire Maths
+Quick Fire Maths,,,Decide whether the displayed calculation is true or false.,maths/engine/mental.js,Student · Quick Fire Maths
+Quick Fire Maths,,,Enter the answer to a mental calculation on the number pad.,maths/engine/mental.js,Student · Quick Fire Maths
+Squaring Up,,,Teams uncover squares and answer questions from the teacher’s selected banks.,words.csv; words-en.csv; gaps.csv; tf.csv; right-wrong.csv; questions.csv; knowledge.csv,Classroom · Board game
+Categories,,,Teams choose questions by category and value and can wager team points.,words.csv; words-en.csv; gaps.csv; tf.csv; right-wrong.csv; questions.csv; knowledge.csv,Classroom · Board game
+Don’t Say It!,,,Describe a word or character for the team without saying the forbidden words.,taboo.csv; characters.csv,Classroom · Board game
+Hints,,,Guess a word or character as a sequence of hints is revealed.,taboo.csv; characters.csv,Classroom · Board game
+Crossword,,,Teams take turns solving a clue on a shared crossword.,words.csv; words-en.csv,Classroom · Board game
+Fill the gap,,,Supply the missing word in a projected sentence.,gaps.csv,Classroom · Starter
+Grammar Check,,,Judge the grammar and correct the sentence if needed.,right-wrong.csv,Classroom · Starter
+What does it mean?,,,Give the definition of the displayed word.,words.csv; words-en.csv,Classroom · Starter
+Which word?,,,Give the word for the displayed definition.,words.csv; words-en.csv,Classroom · Starter
+中文 → English,,,Write the English word for a Chinese prompt.,words.csv; words-en.csv,Classroom · Starter
+True or false,,,Judge an authored statement displayed on the board.,tf.csv,Classroom · Starter
+Anagram,,,Unscramble the letters of a topic word.,words.csv; words-en.csv,Classroom · Starter
+Missing vowels,,,Restore the vowels removed from a topic word.,words.csv; words-en.csv,Classroom · Starter
+Answer the question,,,Choose the response that answers the exam question.,questions.csv,Classroom · Starter
+General knowledge,,,Answer the quiz question on the board.,knowledge.csv,Classroom · Starter
+The Big Question,,,Respond to a question entered by the teacher.,Teacher-entered question (no file),Classroom · Starter
+Spot the error,,,Find and correct the errors in a projected paragraph.,errors.csv,Classroom · Starter
+Match Up,,,Pair the topic words with their meanings on the board.,words.csv; words-en.csv,Classroom · Starter
+Connecting Wall,,,Sort sixteen words into four related groups.,wall.csv,Classroom · Starter
+Gap Fill,,,Complete a paragraph from a word bank; the teacher can also supply the text.,reads.csv; teacher-entered text (optional),Classroom · Starter
+Wordsearch,,,Find words in the projected grid using a word list or meaning clues.,words.csv; words-en.csv,Classroom · Starter
+Crossword,,,Solve the crossword together; the teacher enters the answers.,words.csv; words-en.csv,Classroom · Starter
+Recall,,,"Read a passage together, hide it, then judge statements from memory.",content/english/reading-comprehension/recall.csv,Classroom · Starter
+Total Recall,,,"Read a list together, hide it, then answer its prompts from memory.",content/english/reading-comprehension/total-recall.csv,Classroom · Starter
+Timed round,,,Choose the English word from a Chinese prompt before time runs out.,y8media/data/words.js,Separate · Website Words (legacy)
+Choose,,,Choose the word or its meaning with optional Chinese support.,y8media/data/words.js,Separate · Website Words (legacy)
+Type it,,,Spell the word from its definition; hints are available.,y8media/data/words.js,Separate · Website Words (legacy)
+Build the sentence,,,Arrange the correct tiles and leave out the traps.,y8media/data/sentences.js,Separate · Website Words (legacy)
+Missing words,,,Choose the missing word in a sentence.,y8media/data/sentences.js,Separate · Website Words (legacy)
+Spot the error,,,Find the grammar errors in a paragraph.,y8media/data/sentences.js,Separate · Website Words (legacy)
+Timed vocab,,,Choose a word or its definition against a shortening time limit.,y8media/data/words.js,Separate · Website Words (legacy)
+New words / Review,,,Study a word and choose its meaning or recall the word from a definition.,representation/data/words.js,Separate · Representation (legacy)
+Mini-List / Quick Match,,,Study a short list and match words to their meanings.,representation/data/words.js,Separate · Representation (legacy)
+Word match,,,Pair English words with their Chinese meanings.,representation/data/words.js,Separate · Representation (legacy)
+Fill the gap,,,Choose the word missing from its example sentence.,representation/data/words.js,Separate · Representation (legacy)
+Grammar gaps,,,Choose the form that fits the sentence.,representation/data/practice.js,Separate · Representation (legacy)
+Build the sentence,,,Build the sentence from its pieces.,representation/data/practice.js,Separate · Representation (legacy)
+Spot the error,,,Identify errors in a piece of analysis.,representation/data/practice.js,Separate · Representation (legacy)
+Read it,,,Read a passage and choose the answer about it.,representation/data/reads.js,Separate · Representation (legacy)
+Odd one out,,,Choose the word that does not belong with the other three.,representation/data/words.js,Separate · Representation (legacy)
+True or false,,,Judge a statement or word–definition pair in the ordinary question mix.,representation/data/practice.js; representation/data/words.js,Separate · Representation (legacy)
+True or false (Blitz),,,Judge statements or word–definition pairs under time pressure with three lives.,representation/data/practice.js; representation/data/words.js,Separate · Representation (legacy)
+Speed round,,,Choose the word for a definition against a 60-second clock.,representation/data/words.js,Separate · Representation (legacy)
+Survival,,,"Choose meanings before the clock runs out, with three lives.",representation/data/words.js,Separate · Representation (legacy)
+Laser Calibration,,,Stop the moving needle in the target zone.,lockdown/index.html,Separate · Year 8: Lockdown
+Incoming Riddle,,,Solve the written riddle and enter its answer.,lockdown/index.html,Separate · Year 8: Lockdown
+Memory Lock,,,Reproduce the sequence of illuminated pads.,lockdown/index.html,Separate · Year 8: Lockdown
+Hangman,,,Guess the hidden word one letter at a time.,lockdown/index.html,Separate · Year 8: Lockdown
+Build the Puzzle,,,Fit the shapes into the square.,lockdown/index.html,Separate · Year 8: Lockdown
+Feed the Rabbit,,,Chase the rabbit and catch or feed it.,lockdown/index.html,Separate · Year 8: Lockdown

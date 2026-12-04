@@ -1,0 +1,56 @@
+Game,Variant,Outcome,Per,Reading Points,Game Points,Wrongs toward five,Status,How to apply,Marked together,Question source file(s),Rule ID
+Shared rules,,Wrong single answer,answer,-1,0,1,Agreed,One wrong single answer costs 1 RP in reading-eligible games. Count the miss toward the session GP deduction.,,,shared.single-wrong
+Shared rules,,Wrong part of a multi-part task,incorrect part,,,,Agreed,Deduct the base GP for one correct part in this game and variant for each wrong part. Use the mixed or all-wrong rule for RP.,,,shared.wrong-part
+Shared rules,,"Some parts right, some wrong",submission,0,,,Agreed,Award base GP for each correct part and apply the shared wrong-part rule for each incorrect part. A mixed submission earns no perfect bonus.,,,shared.mixed
+Shared rules,,All parts wrong,submission,,,,Agreed,Deduct the base RP per part multiplied by the number of required parts in a reading-eligible task. Exclude bonuses. Apply the shared wrong-part rule for GP.,,,shared.all-wrong
+Shared rules,,GP-only game,answer or skip,0,,,Agreed,"All outcomes give 0 RP in General knowledge, Must-know, Cheese Run, Mouse Dash, Whack-a-word and Word Invaders. Use the relevant GP and wrong-count rules.",,,shared.gp-only
+Shared rules,,Main Game Skip,skip,,,1,Agreed,"Deduct the sum of the skipped parts’ base GP and, for a reading-eligible task, their base RP. Count one wrong and apply the fifth-wrong GP deduction when due.",,,shared.skip
+Shared rules,,Every fifth wrong,five wrongs in one session,0,-1,,Agreed,"On every fifth wrong in this session, deduct 1 GP subject to the session floor. Skips count even at zero GP. Right answers between wrongs do not reset the count.",,,shared.fifth-wrong
+Shared rules,,Counting wrongs on a multi-part task,non-perfect submission,,,1,Agreed,"Count one wrong for a mixed or all-wrong submission, however many parts were wrong.",,,shared.multi-count
+Shared rules,,Perfect bonus on a Main Game Skip,skip,0,0,,Agreed,"The perfect bonus adds zero to the skip charge. Two parts worth 3 base points each carry a charge of 6 for that metric, subject to the session floor for GP.",,,shared.skip-bonus
+Shared rules,,End of a session,session,,,,Agreed,Changing games or refreshing the tab continues the same session. Closing the tab or signing out ends it. Each new session starts with 0 session GP and 0 wrongs toward five.,,,shared.session
+Shared rules,,Session GP floor,submission,,,,Agreed,"Apply the net GP change, including any fifth-wrong deduction, to the current session. The lowest session balance is zero. GP earned in earlier sessions is protected.",,,shared.gp-floor
+Shared rules,,Reading Points to displayed Reading Level,,,,,Deferred,Choose the display calculation later. A level such as 3.45 can show progress within Level 3. A threshold of 500 RP per level is an idea for a trial.,,,shared.reading-display
+Match the meaning,Definition,Base,set of 3 accepted pairs,1,1,,Agreed,"Award once when the third pair is accepted, including when that ends the round. Definitions and synonyms share the same count.",Three pairs across both variants,words.csv; words-en.csv,match.definition.base
+Match the meaning,Synonyms,Base,set of 3 accepted pairs,1,1,,Agreed,"Award once when the third pair is accepted, including when that ends the round. Definitions and synonyms share the same count.",Three pairs across both variants,words.csv; words-en.csv,match.synonyms.base
+Match the meaning,Definitions and synonyms,Pair rejected,mismatched pair,0,0,0,Agreed,Show the retry prompt. Keep the progress towards three matches. A later correct match of the same word counts normally.,,words.csv; words-en.csv,match.rejected-pair
+Word or meaning,,Base,answer,1,1,,Set,,One question,words.csv; words-en.csv,meaning.base
+True or false,Written statement,Base,answer,1,1,,Set,,One question,tf.csv,tf.statement.base
+True or false,Word and meaning,Base,answer,1,1,,Set,,One question,words.csv; words-en.csv,tf.word.base
+Fill the gap,,Base,answer,1,1,,Set,,One sentence,gaps.csv,gap.base
+Grammar Check,,Base,answer,1,1,,Set,,One question,right-wrong.csv,rw.base
+Spot the error,,Base,error spotted,1,1,,Set,Use the shared wrong-part rule for GP.,Whole paragraph,errors.csv,error.base
+Spot the error,,Perfect bonus,perfect submission,2,2,,Set,,Whole paragraph,errors.csv,error.perfect
+Build the sentence,,Base,sentence,3,3,,Set,,One sentence,builds.csv; builds-en.csv,build.base
+Word choice,,Base,gap,1,1,,Set,Use the shared wrong-part rule for GP.,Whole text,word-choice.csv,wchoice.base
+Open cloze,,Base,gap,1,1,,Set,Use the shared wrong-part rule for GP.,Whole text,open-cloze.csv,ocloze.base
+Word formation,,Base,gap,1,1,,Set,Use the shared wrong-part rule for GP.,Whole text,word-formation.csv,wform.base
+Complete the text,,Base,gap,1,1,,Set,Use the shared wrong-part rule for GP.,Whole text,reads.csv,read.base
+In your own words,,Base,marked word,1,1,,Set,Use the shared wrong-part rule for GP.,Whole extract,extracts.csv,own.base
+Find the evidence,,Base,detail,2,2,,Set,Use the shared wrong-part rule for GP.,Whole selection,evidence.csv,evidence.base
+Answer the question,,Base,answer,2,2,,Set,,One question,questions.csv,question.base
+General knowledge,Topic question bank,Base,answer,0,1,,Set,,One question,knowledge.csv,gk.topic.base
+General knowledge,Shared question bank,Base,answer,0,1,,Set,,One question,content/general/knowledge.csv,gk.shared.base
+Must-know,,Base,answer,0,1,,Set,,One question,content/general/knowledge.csv,must.base
+Close reading,,Base,question,2,2,,Set,Use the shared wrong-part rule for GP.,Whole passage,content/english/reading-comprehension/close-reading.csv,passage.close-reading.base
+Close reading,,Perfect bonus,perfect submission,2,2,,Set,,Whole passage,content/english/reading-comprehension/close-reading.csv,passage.close-reading.perfect
+Big idea,,Base,question,2,2,,Set,Use the shared wrong-part rule for GP.,Whole passage,content/english/reading-comprehension/big-idea.csv,passage.big-idea.base
+Big idea,,Perfect bonus,perfect submission,2,2,,Set,,Whole passage,content/english/reading-comprehension/big-idea.csv,passage.big-idea.perfect
+Note taking,,Base,note,2,2,,Set,"Use the shared wrong-part rule. Two correct notes and one wrong earn the GP for one note and 0 RP, before any fifth-wrong deduction.",Whole selection,content/english/reading-comprehension/notes.csv,notes.base
+Note taking,,Perfect bonus,perfect submission,2,2,,Set,,Whole selection,content/english/reading-comprehension/notes.csv,notes.perfect
+Recall,Unaided,Base,,0,0,0,On hold,No score changes in the trial.,Whole selection,content/english/reading-comprehension/recall.csv,recall.unaided.base
+Recall,Remove two answers,Base,,0,0,0,On hold,No score changes in the trial.,Whole selection,content/english/reading-comprehension/recall.csv,recall.remove-two.base
+Recall,10-second review,Base,,0,0,0,On hold,No score changes in the trial.,Whole selection,content/english/reading-comprehension/recall.csv,recall.review.base
+Total Recall,,Base,answer,0,0,0,On hold,No score changes in the trial.,Whole list,content/english/reading-comprehension/total-recall.csv,totalrecall.base
+Listening,,Base,question,0,0,0,On hold,No score changes in the trial.,Whole listening task,content/english/listening/listening.csv,listen.base
+Save the mouse,,Base,word,1,1,,Set,,One word,words.csv; words-en.csv,mouse.base
+Word search,"Word shown, No hint used",Base,word,0,0,0,On hold,No score changes in the trial.,One word,words.csv; words-en.csv,wordsearch.words.no-hint.base
+Word search,"Word shown, Hint used",Base,word,0,0,0,On hold,No score changes in the trial.,One word,words.csv; words-en.csv,wordsearch.words.hint.base
+Word search,"Definition clue, No hint used",Base,word,0,0,0,On hold,No score changes in the trial.,One word,words.csv; words-en.csv,wordsearch.clues.no-hint.base
+Word search,"Definition clue, Hint used",Base,word,0,0,0,On hold,No score changes in the trial.,One word,words.csv; words-en.csv,wordsearch.clues.hint.base
+Crossword,No hint used,Base,clue,1,1,,Set,,One clue,words.csv; words-en.csv,crossword.no-hint.base
+Crossword,Hint used,Base,clue,0,0,,Set,,One clue,words.csv; words-en.csv,crossword.hint.base
+Cheese Run,,Base,target,0,1,,Set,,One target,words.csv; words-en.csv,cheeserun.base
+Mouse Dash,,Base,target,0,1,,Set,,One target,words.csv; words-en.csv,mousedash.base
+Whack-a-word,,Base,target,0,1,,Set,,One target,words.csv; words-en.csv,whack.base
+Word Invaders,,Base,target,0,1,,Set,,One target,words.csv; words-en.csv,invaders.base

@@ -31,7 +31,13 @@
   const reportTopics = new Map();
   const mixed = () => window.AEA_MIX?.active();
   function checkpoint(){
-    if(!mixed()) return;
+    if(!mixed()){
+      if(window.AEA_POINTS?.trial?.visible && location.hash==='#main-game'){
+        const {answers,correct,points,rp}=session;
+        history.replaceState({...history.state,scoreTrialRun:{answers,correct,points,rp}},'');
+      }
+      return;
+    }
     window.AEA_MIX.local().collection = {...session, history:session.history.map(r=>({
       game:r.game, topic:r.topic, seen:[...r.seen]
     }))};
@@ -89,6 +95,7 @@
     ]);
     dashboardHtml=layout;
     sharedKnowledge=knowledge;
+    for(const question of sharedKnowledge) question.sharedKnowledge=true;
     full=build({});
     for(const field of Object.keys(full)) if(Array.isArray(full[field])) full[field]=banks.flatMap(b=>b[field]||[]);
     // The dictionary must point at the same word objects the games deal and mark.
@@ -163,7 +170,9 @@
     const label=api.progress.label(api.progress.rating());
     const level=n>=api.progress.CAL ? label.name : 'Finding it';
     const percent=n>=api.progress.CAL ? label.pct : n*100/api.progress.CAL;
-    document.querySelector('.business-current-level .lvl-now').textContent=level;
+    const levelName=document.querySelector('.business-current-level .lvl-now');
+    levelName.textContent=level;
+    if(window.AEA_POINTS?.trial?.visible) levelName.insertAdjacentHTML('afterend',window.AEA_POINTS.trial.readingHtml());
     $('business-progress-heading').querySelector('span').textContent=level;
     const bar=document.querySelector('.business-current-level .lvl-bar');
     bar.firstElementChild.style.width=percent+'%';
@@ -273,9 +282,10 @@
     if(location.hash!=='#main-game' && !mixed())return;
     clearInterval(matchTimer);
     const pools=[];
+    const trial=window.AEA_POINTS?.trial;
     for(const id of ids){
       apply(subject,[id],false);
-      const games=eligibleGames();
+      const games=eligibleGames().filter(g=>!trial?.visible || trial.supports(g.key));
       if(games.length)pools.push({id,games});
     }
     if(ids.length===topics.length && sharedKnowledge.some(included)){
@@ -305,15 +315,16 @@
     game.run();
     const title=topic==='general'?cfg.eyebrow+' General Knowledge':names([topic])[0];
     const head=document.querySelector('.g-head');
+    const skipQuestion=()=>document.querySelector('#feed .card')?.dispatchEvent(new Event('aea:skip-question'));
     let clock;
     if(mixed()){
-      window.AEA_MIX.controls(head,title,key==='match');
+      window.AEA_MIX.controls(head,title,key==='match',skipQuestion);
       checkpoint();
     } else {
       head.querySelector('.g-eyebrow').textContent='Main Game · '+title;
       const controls=document.createElement('div'); controls.className='business-session-controls';
       controls.innerHTML='<span class="business-clock"></span><button type="button" class="btn">Skip</button><a href="#finished" class="btn">Finish</a>';
-      controls.querySelector('button').onclick=nextRound;head.append(controls);
+      controls.querySelector('button').onclick=()=>{skipQuestion();nextRound();};head.append(controls);
       clock=controls.firstElementChild;
     }
     // Timed boards keep their five pairs and native three-pair refill.
@@ -349,11 +360,20 @@
       nextRound();return true;
     }
     if(hash==='main-game'){
-      session=newSession();nextRound();return true;
+      session=newSession();
+      if(window.AEA_POINTS?.trial?.visible) Object.assign(session,{rp:0},history.state?.scoreTrialRun);
+      nextRound();return true;
     }
     if(hash==='rate'){ratingDeck=[...subject.words];rate();return true;}
+    if(hash==='finished' && window.AEA_POINTS?.trial?.visible){
+      if(session){
+        const {answers,correct,points,rp}=session;
+        history.replaceState({...history.state,scoreTrialResult:{answers,correct,points,rp}},'');
+      } else session=history.state?.scoreTrialResult;
+    }
     if(hash==='finished' && session){
-      frame('Session complete','<div class="g-head"><div class="g-title"><p class="g-eyebrow">Main Game</p><h1>Session complete</h1></div></div><section class="g-box"><h2>Your practice</h2><p>'+session.correct+' of '+session.answers+' answers correct · '+session.points+' points</p><p><a class="btn" href="#main-game">Play again</a> <a class="btn" href="#">Back to <span data-subject-name></span></a></p></section>');return true;
+      const points=session.rp==null ? session.points+' points' : session.points+' GP · '+session.rp+' RP';
+      frame('Session complete','<div class="g-head"><div class="g-title"><p class="g-eyebrow">Main Game</p><h1>Session complete</h1></div></div><section class="g-box"><h2>Your practice</h2><p>'+session.correct+' of '+session.answers+' answers correct · '+points+'</p><p><a class="btn" href="#main-game">Play again</a> <a class="btn" href="#">Back to <span data-subject-name></span></a></p></section>');return true;
     }
     if(hash==='done'){
       frame('Five Minute Circuit','<div class="g-head"><div class="g-title"><p class="g-eyebrow" data-subject-name></p><h1>Five Minute Circuit</h1></div></div><div class="aea-page cc-page" id="subject-results" data-side="en" data-back="#"></div>');
@@ -369,8 +389,14 @@
     hideSynonyms(word){return sources.get(word)?.hide==='syn';},
     get wordsForProgress(){return full.words;},
     get advance(){return rotation ? advance : null;},
+    get score(){return rotation ? session : null;},
     retry(item){if(rotation?.game!=='match')scheduleRetry(item);},
     missedPair:scheduleRetry,
-    mark(ok,points){if(rotation){session.answers++;session.correct+=Number(ok);session.points+=points;checkpoint();}}
+    mark(ok,points,rp){
+      if(!rotation)return;
+      session.answers++;session.correct+=Number(ok);session.points+=points;
+      if(rp!=null) session.rp=(session.rp||0)+rp;
+      checkpoint();
+    }
   };
 })();

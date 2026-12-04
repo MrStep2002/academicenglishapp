@@ -97,12 +97,12 @@ function hello(d){
       ? `<p class="aea-mono" style="margin:0">${L('Your level', '你的水平')}: <b>${lvName(lv)}</b></p><div class="aea-bar" role="img" aria-label="${esc(lvTip(lv))}"><i style="width:${lv.pct}%"></i></div>`
       : `<p class="aea-mono" style="margin:0">${L('Your level', '你的水平')}</p><p style="margin:0;color:var(--sh-ink2)">${L(`It shows after ${CAL} answers in any subject.`, `在任一科目答 ${CAL} 题后显示。`)}</p>`}</div>`;
   }
-  const L_ = lv;
+  const L_ = lv, readingPoints = window.AEA_POINTS?.trial?.readingHtml() || '';
   return `<div><p class="aea-eyebrow" style="margin-bottom:6px">${esc(date)}</p>
       <h1 class="aea-h1">${when}${a && a.name ? ', ' + esc(a.name) : ''}</h1></div>
     <div class="aea-hello-lvl">${L_
-      ? `<p class="aea-mono" style="margin:0">Your level: <b>${esc(L_.name)}</b></p><div class="aea-bar" role="img" aria-label="${L_.next ? `${L_.pct}% of the way to ${esc(L_.next)}` : 'Top level'}"><i style="width:${L_.pct}%"></i></div>`
-      : `<p class="aea-mono" style="margin:0">Your level</p><p style="margin:0;color:var(--sh-ink2)">It shows after ${CAL} answers in any subject.</p>`}</div>`;
+      ? `<p class="aea-mono" style="margin:0">Your level: <b>${esc(L_.name)}</b>${readingPoints}</p><div class="aea-bar" role="img" aria-label="${L_.next ? `${L_.pct}% of the way to ${esc(L_.next)}` : 'Top level'}"><i style="width:${L_.pct}%"></i></div>`
+      : `<p class="aea-mono" style="margin:0">Your level${readingPoints}</p><p style="margin:0;color:var(--sh-ink2)">It shows after ${CAL} answers in any subject.</p>`}</div>`;
 }
 function practiceTile(week){
   const tile = HOME.querySelector('#home-practice-tile').content.firstElementChild.cloneNode(true);
@@ -134,9 +134,9 @@ function today(){
       : `${n}: ${done ? 'done' : isToday ? 'today, not done yet' : future ? 'still to come' : 'not done'}`;
     return `<li><span class="c${done ? ' done' : isToday ? ' today' : ''}" aria-hidden="true">${done ? svg(CHECK, 18, 3) : ''}</span><span class="d" aria-hidden="true">${L(n[0], ONE_ZH[i])}</span><span class="aea-sr">${say}</span></li>`; }).join('');
   // Points this week, Monday to Sunday
-  const P = window.AEA_POINTS, tot = P ? P.totals(SIDE) : {w: 0}, target = P ? P.WEEKLY_TARGET : 200;
+  const P = window.AEA_POINTS, trial = P?.trial?.snapshot(), tot = trial || (P ? P.totals(SIDE) : {w: 0}), target = P ? P.WEEKLY_TARGET : 200;
   const pdays = (((read('aea:points:v1') || {})[SIDE]) || {}).days || {};
-  const pts = NAMES.map((n, i)=>{ const x = new Date(mon); x.setDate(mon.getDate() + i); return (pdays[dayKey(x)] || {}).p || 0; });
+  const pts = NAMES.map((n, i)=>{ const x = new Date(mon); x.setDate(mon.getDate() + i); const date = dayKey(x); return trial ? (trial.days[date] || 0) : (pdays[date]?.p || 0); });
   const max = Math.max(1, ...pts), nowI = (now.getDay() + 6) % 7;
   const words = Object.values(progress().words), known = words.filter(w=>w && w.s >= 4).length, learning = words.filter(w=>w && w.s >= 1 && w.s < 4).length;
   return (catalog ? practiceTile(week) : dailyTile(week)) + `
@@ -204,7 +204,7 @@ function wirePractice(){
   }
   HOME.addEventListener('click', e=>{
     if(!e.target.closest('[data-home-play]')) return;
-    const choices = catalog.selected();
+    const choices = catalog.selected().filter(s=>!window.AEA_POINTS?.trial || s.topics);
     e.preventDefault();
     if(!choices.length){
       e.stopPropagation();
@@ -234,7 +234,7 @@ function wireHome(){
   try{ localStorage.setItem('aeaGuestPlay', '1'); }catch(e){}
   window.addEventListener('pageshow', e=>{ if(e.persisted) drawHome(); });
   window.addEventListener('aea:synced', drawHome);
-  window.addEventListener('storage', e=>{ if(!e.key || e.key===catalog?.selectionKey || /^aea:(progress|points|circuit|studying|lastgame|account|maths)/.test(e.key)) drawHome(); });
+  window.addEventListener('storage', e=>{ if(!e.key || (window.AEA_POINTS?.trial && e.key.startsWith('aea:preview:scores:')) || e.key===catalog?.selectionKey || /^aea:(progress|points|circuit|studying|lastgame|account|maths)/.test(e.key)) drawHome(); });
   // A link to a section (Got an idea?, All subjects) from another page: the page is drawn by now, so go there
   if(location.hash){ const el = document.getElementById(location.hash.slice(1)); if(el) setTimeout(()=>el.scrollIntoView(), 0); }
 }

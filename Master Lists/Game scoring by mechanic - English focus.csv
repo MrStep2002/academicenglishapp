@@ -1,0 +1,67 @@
+Game,Reading Points,Game Points,Mechanic (what the player does),Question source file(s),Where played
+Match the meaning,1,1,Pair a word with its definition.,words.csv; words-en.csv,Student · English topic games
+Match the meaning,1,1,Pair a word with a group of synonyms.,words.csv; words-en.csv,Student · English topic games
+Word or meaning,1,1,Choose the meaning of a word or the word for a meaning.,words.csv; words-en.csv,Student · English topic games
+True or false,1,1,Judge a written statement about the topic.,tf.csv,Student · English topic games
+True or false,1,1,Judge whether a word is paired with its real meaning.,words.csv; words-en.csv,Student · English topic games
+Fill the gap,1,1,Choose the missing word or form in one sentence.,gaps.csv,Student · English topic games
+Grammar Check,1,1,Decide whether the grammar of a sentence is correct.,right-wrong.csv,Student · English topic games
+Spot the error,1 per spot and a 2 bonus for 100%,1 per spot and a 2 bonus for 100%,Mark the words containing errors in a paragraph.,errors.csv,Student · English topic games
+Build the sentence,3,3,Put the tiles in sentence order and leave out the traps.,builds.csv; builds-en.csv,Student · English topic games
+Word choice,1 per spot,1 per spot,Choose from a separate set of options for each gap in a text.,word-choice.csv,Student · English topic games
+Open cloze,1 per spot,1 per spot,Type the missing word in each gap without a word bank.,open-cloze.csv,Student · English topic games
+Word formation,1 per spot,1 per spot,Change each given base word to the form the text needs.,word-formation.csv,Student · English topic games
+Complete the text,1 per spot,1 per spot,Fill the gaps in a paragraph using its shared word bank.,reads.csv,Student · English topic games
+In your own words,1 per spot,1 per spot,Choose the meaning of each marked word in its extract.,extracts.csv,Student · English topic games
+Find the evidence,2 per spot,2 per spot,Choose the details that support a statement.,evidence.csv,Student · English topic games
+Answer the question,2,2,Choose the answer that does what an exam question asks.,questions.csv,Student · English topic games
+General knowledge,0,1,Choose the answer to a question about the wider subject.,knowledge.csv,Student · English topic games
+General knowledge,0,1,Choose the answer to a general knowledge question.,content/general/knowledge.csv,Student · Every subject
+Must-know,0,1,Answer the general knowledge questions mixed into a quick-fire station.,content/general/knowledge.csv,Student · Daily Circuit (English edition)
+Close reading,2 per spot and 2 bonus for 100%,2 per spot and 2 bonus for 100%,Read a passage closely and answer its questions about meaning and detail.,content/english/reading-comprehension/close-reading.csv,Student · Reading Comprehension
+Big idea,2 per spot and 2 bonus for 100%,2 per spot and 2 bonus for 100%,Read the whole passage and choose the idea it is making.,content/english/reading-comprehension/big-idea.csv,Student · Reading Comprehension
+Note taking,2 per spot and 2 bonus for 100%,2 per spot and 2 bonus for 100%,Choose the notes from the passage that fit the given heading.,content/english/reading-comprehension/notes.csv,Student · Reading Comprehension
+Recall,,,"After the passage is hidden, select the true statements without help.",content/english/reading-comprehension/recall.csv,Student · Reading Comprehension
+Recall,,,"Use “Remove two answers”, then select the true statements without reopening the passage.",content/english/reading-comprehension/recall.csv,Student · Reading Comprehension
+Recall,,,Reopen the passage for a 10-second review before selecting statements.,content/english/reading-comprehension/recall.csv,Student · Reading Comprehension
+Total Recall,,,"Read a list, hide it, then type answers to the questions from memory.",content/english/reading-comprehension/total-recall.csv,Student · Reading Comprehension
+Listening,,,Listen to a spoken script and choose answers about what was said.,content/english/listening/listening.csv,Student · Listening (direct page)
+Save the mouse,1,1,Guess a word letter by letter from its clue.,words.csv; words-en.csv,Student · English edition
+Word search,,1 per word if no hints used,Find the displayed English words in a letter grid.,words.csv; words-en.csv,Student · English edition
+Word search,,1 per word if no hints used,"Work out each word from its English definition, then find it in the grid.",words.csv; words-en.csv,Student · English topic games
+Crossword,1 per clue if no hints used,1 per clue if no hints used,Fill intersecting words from English definitions.,words.csv; words-en.csv,Student · English edition
+Cheese Run,0,1 per correct answer,Steer the mouse to the cheese labelled with the word matching the definition.,words.csv; words-en.csv,Student · English edition
+Mouse Dash,0,1 per spot,Run through the matching word and jump over the others.,words.csv; words-en.csv,Student · English edition
+Whack-a-word,0,1 per spot,Tap the word that fits the definition as words pop up.,words.csv; words-en.csv,Student · English edition
+Word Invaders,0,1 per spot,Shoot the descending word that fits the definition.,words.csv; words-en.csv,Student · English edition
+Words at this level,,,Turn a word card over to read the meaning or example; no answer is submitted.,words.csv; words-en.csv,Student · Subject word cards
+Tell us what you know,,,Rate your own familiarity with a word instead of answering a marked question.,words.csv; words-en.csv,Student · Subject self-rating
+Squaring Up,,,Teams uncover squares and answer questions from the teacher’s selected banks.,words.csv; words-en.csv; gaps.csv; tf.csv; right-wrong.csv; questions.csv; knowledge.csv,Classroom · Board game
+Categories,,,Teams choose questions by category and value and can wager team points.,words.csv; words-en.csv; gaps.csv; tf.csv; right-wrong.csv; questions.csv; knowledge.csv,Classroom · Board game
+Don’t Say It!,,,Describe a word or character for the team without saying the forbidden words.,taboo.csv; characters.csv,Classroom · Board game
+Hints,,,Guess a word or character as a sequence of hints is revealed.,taboo.csv; characters.csv,Classroom · Board game
+Crossword,,,Teams take turns solving a clue on a shared crossword.,words.csv; words-en.csv,Classroom · Board game
+Fill the gap,,,Supply the missing word in a projected sentence.,gaps.csv,Classroom · Starter
+Grammar Check,,,Judge the grammar and correct the sentence if needed.,right-wrong.csv,Classroom · Starter
+What does it mean?,,,Give the definition of the displayed word.,words.csv; words-en.csv,Classroom · Starter
+Which word?,,,Give the word for the displayed definition.,words.csv; words-en.csv,Classroom · Starter
+True or false,,,Judge an authored statement displayed on the board.,tf.csv,Classroom · Starter
+Anagram,,,Unscramble the letters of a topic word.,words.csv; words-en.csv,Classroom · Starter
+Missing vowels,,,Restore the vowels removed from a topic word.,words.csv; words-en.csv,Classroom · Starter
+Answer the question,,,Choose the response that answers the exam question.,questions.csv,Classroom · Starter
+General knowledge,0,,Answer the quiz question on the board.,knowledge.csv,Classroom · Starter
+The Big Question,,,Respond to a question entered by the teacher.,Teacher-entered question (no file),Classroom · Starter
+Spot the error,,,Find and correct the errors in a projected paragraph.,errors.csv,Classroom · Starter
+Match Up,,,Pair the topic words with their meanings on the board.,words.csv; words-en.csv,Classroom · Starter
+Connecting Wall,,,Sort sixteen words into four related groups.,wall.csv,Classroom · Starter
+Gap Fill,,,Complete a paragraph from a word bank; the teacher can also supply the text.,reads.csv; teacher-entered text (optional),Classroom · Starter
+Wordsearch,,,Find words in the projected grid using a word list or meaning clues.,words.csv; words-en.csv,Classroom · Starter
+Crossword,,,Solve the crossword together; the teacher enters the answers.,words.csv; words-en.csv,Classroom · Starter
+Recall,,,"Read a passage together, hide it, then judge statements from memory.",content/english/reading-comprehension/recall.csv,Classroom · Starter
+Total Recall,,,"Read a list together, hide it, then answer its prompts from memory.",content/english/reading-comprehension/total-recall.csv,Classroom · Starter
+Laser Calibration,,,Stop the moving needle in the target zone.,lockdown/index.html,Separate · Year 8: Lockdown
+Incoming Riddle,,,Solve the written riddle and enter its answer.,lockdown/index.html,Separate · Year 8: Lockdown
+Memory Lock,,,Reproduce the sequence of illuminated pads.,lockdown/index.html,Separate · Year 8: Lockdown
+Hangman,,,Guess the hidden word one letter at a time.,lockdown/index.html,Separate · Year 8: Lockdown
+Build the Puzzle,,,Fit the shapes into the square.,lockdown/index.html,Separate · Year 8: Lockdown
+Feed the Rabbit,,,Chase the rabbit and catch or feed it.,lockdown/index.html,Separate · Year 8: Lockdown

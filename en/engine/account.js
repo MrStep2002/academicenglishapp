@@ -29,7 +29,10 @@ const setAccount = a => { try{ if(a) localStorage.setItem(ACCT, JSON.stringify(a
 const allKeys = test => { const out=[]; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k && test(k)) out.push(k); } }catch(e){} return out; };
 const snapshot = () => { const s={}; allKeys(isSynced).forEach(k=>{ s[k]=localStorage.getItem(k); }); return s; };
 const clearSynced = () => allKeys(isSynced).forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} });
-const clearSession = () => { try{ sessionStorage.removeItem('aea:points:session'); }catch(e){} };
+const clearSession = () => { try{
+  sessionStorage.removeItem('aea:points:session');
+  sessionStorage.removeItem('aea:preview:score-tab');
+}catch(e){} };
 // Progress saved on this device without a login: {points, words}, or null if there is none worth asking about
 function guestProgress(){
   const p = read('aea:points:v1') || {}, pr = read('aea:progress:v1') || {};
